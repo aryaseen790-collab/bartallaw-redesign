@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bartal Law — Homepage (embeddable single file)</title>
+</head>
+<body style="margin:0">
+
+<!-- ==================================================================== -->
+<!--  BARTAL LAW · HOMEPAGE                                               -->
+<!--                                                                      -->
+<!--  HOW TO EMBED IN WORDPRESS                                           -->
+<!--  Copy EVERYTHING between the two "COPY FROM HERE" / "COPY TO HERE"   -->
+<!--  markers below into a single Custom HTML block (or an Elementor      -->
+<!--  HTML widget) on the homepage. Nothing else is needed.               -->
+<!--                                                                      -->
+<!--  COLLISION SAFETY                                                    -->
+<!--  Everything lives inside #bartallaw-home-v2 and every class is       -->
+<!--  prefixed "blx-". Every CSS rule is scoped to that id, so the theme  -->
+<!--  cannot leak in and this cannot leak out. No global/body/html rules. -->
+<!--                                                                      -->
+<!--  RESPONSIVE                                                          -->
+<!--  Desktop >1080px · Tablet 768–1080px · Mobile <768px · Small <480px  -->
+<!-- ==================================================================== -->
+
+
+<!-- ============================ COPY FROM HERE ============================ -->
+
+<style id="blx-styles">
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Mulish:wght@400;500;600;700&display=swap');
+
+/* ---------------------------------------------------------------------
+   BARTAL LAW BRAND PALETTE — sampled from the live homepage
+   #29D5C5  bright turquoise   band backgrounds, accent half of headings
+   #007272  dark teal          nav, footer, dark buttons, headings
+   #FFDF01  yellow             primary pill buttons, step rings, rules
+   #1D63FF  blue               button labels on yellow, links, submit
+   #F5F5F5  light grey         alternating band
+   #4A4A4A  body text
+   --------------------------------------------------------------------- */
+
+#bartallaw-home-v2{
+  --blx-teal:#29D5C5;
+  --blx-teal-dark:#007272;
+  --blx-teal-darker:#005B5B;
+  --blx-yellow:#FFDF01;
+  --blx-yellow-dark:#E9CC00;
+  --blx-blue:#1D63FF;
+  --blx-grey:#F5F5F5;
+  --blx-grey-line:#E3E3E3;
+  --blx-text:#4A4A4A;
+  --blx-white:#FFFFFF;
+  --blx-star:#F79420;
+  --blx-green:#2FA84F;
+
+  --blx-head:'Poppins','Segoe UI',Helvetica,Arial,sans-serif;
+  --blx-body:'Mulish','Segoe UI',Helvetica,Arial,sans-serif;
+
+  --blx-wrap:1200px;
+  --blx-gut:clamp(18px,4vw,40px);
+  --blx-sec:clamp(56px,7vw,96px);
+  --blx-r:14px;
+  --blx-shadow:0 10px 30px rgba(0,0,0,.08);
+  --blx-shadow-lg:0 22px 55px rgba(0,0,0,.14);
+  --blx-ease:cubic-bezier(.22,.61,.36,1);
+
+  font-family:var(--blx-body);
+  font-size:17px;
+  line-height:1.7;
+  color:var(--blx-text);
+  background:var(--blx-white);
+  -webkit-font-smoothing:antialiased;
+  position:relative;
+  isolation:isolate;
+  overflow-x:clip;
+}
+
+/* --- scoped reset: only inside our root --- */
+#bartallaw-home-v2,
+#bartallaw-home-v2 *,
+#bartallaw-home-v2 *::before,
+#bartallaw-home-v2 *::after{box-sizing:border-box;}
+#bartallaw-home-v2 h1,#bartallaw-home-v2 h2,#bartallaw-home-v2 h3,
+#bartallaw-home-v2 h4,#bartallaw-home-v2 p,#bartallaw-home-v2 ul,
+#bartallaw-home-v2 ol,#bartallaw-home-v2 li,#bartallaw-home-v2 figure,
+#bartallaw-home-v2 blockquote,#bartallaw-home-v2 dl,#bartallaw-home-v2 dd{margin:0;padding:0;}
+#bartallaw-home-v2 ul,#bartallaw-home-v2 ol{list-style:none;}
+#bartallaw-home-v2 img,#bartallaw-home-v2 svg,#bartallaw-home-v2 iframe{display:block;max-width:100%;}
+#bartallaw-home-v2 img{height:auto;}
+#bartallaw-home-v2 button,#bartallaw-home-v2 input,#bartallaw-home-v2 textarea{font:inherit;color:inherit;}
+#bartallaw-home-v2 address{font-style:normal;}
+#bartallaw-home-v2 h1,#bartallaw-home-v2 h2,#bartallaw-home-v2 h3,#bartallaw-home-v2 h4{
+  font-family:var(--blx-head);font-weight:700;line-height:1.18;color:var(--blx-teal-dark);
+  letter-spacing:-.01em;text-wrap:balance;
+}
+#bartallaw-home-v2 a{color:var(--blx-blue);text-decoration:none;}
+#bartallaw-home-v2 a:hover{text-decoration:underline;}
+#bartallaw-home-v2 :focus-visible{outline:3px solid var(--blx-blue);outline-offset:3px;border-radius:6px;}
+
+#bartallaw-home-v2 .blx-wrap{width:100%;max-width:var(--blx-wrap);margin:0 auto;padding-left:var(--blx-gut);padding-right:var(--blx-gut);}
+#bartallaw-home-v2 .blx-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+
+/* --- section scaffold --- */
+#bartallaw-home-v2 .blx-section{padding:var(--blx-sec) 0;}
+#bartallaw-home-v2 .blx-band-teal{background:var(--blx-teal);}
+#bartallaw-home-v2 .blx-band-grey{background:var(--blx-grey);}
+
+#bartallaw-home-v2 .blx-h2{
+  font-size:clamp(28px,4.4vw,46px);
+  text-align:center;margin-bottom:14px;
+}
+#bartallaw-home-v2 .blx-h2 .blx-accent{color:var(--blx-teal);}
+#bartallaw-home-v2 .blx-band-teal .blx-h2{color:var(--blx-teal-dark);}
+#bartallaw-home-v2 .blx-band-teal .blx-h2 .blx-accent{color:var(--blx-white);}
+#bartallaw-home-v2 .blx-lede{
+  max-width:820px;margin:0 auto;text-align:center;font-size:clamp(15px,1.6vw,17px);
+}
+#bartallaw-home-v2 .blx-band-teal .blx-lede{color:#0A4B4B;}
+#bartallaw-home-v2 .blx-eyebrow{
+  text-align:center;font-family:var(--blx-head);font-weight:700;
+  font-size:clamp(13px,1.5vw,16px);color:var(--blx-white);margin-bottom:10px;
+}
+
+/* --- buttons --- */
+#bartallaw-home-v2 .blx-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 30px;border-radius:999px;border:2px solid transparent;
+  font-family:var(--blx-body);font-weight:700;font-size:15px;line-height:1.25;
+  text-align:center;cursor:pointer;text-decoration:none;
+  transition:transform .18s var(--blx-ease),background-color .18s var(--blx-ease),
+             color .18s var(--blx-ease),box-shadow .18s var(--blx-ease);
+}
+#bartallaw-home-v2 .blx-btn:hover{transform:translateY(-2px);text-decoration:none;}
+#bartallaw-home-v2 .blx-btn:active{transform:translateY(0);}
+#bartallaw-home-v2 .blx-btn-yellow{background:var(--blx-yellow);color:var(--blx-blue);box-shadow:0 6px 18px rgba(0,0,0,.14);}
+#bartallaw-home-v2 .blx-btn-yellow:hover{background:var(--blx-yellow-dark);color:var(--blx-blue);}
+#bartallaw-home-v2 .blx-btn-teal{background:var(--blx-teal-dark);color:var(--blx-white);}
+#bartallaw-home-v2 .blx-btn-teal:hover{background:var(--blx-teal-darker);color:var(--blx-white);}
+#bartallaw-home-v2 .blx-btn-blue{background:var(--blx-blue);color:var(--blx-white);}
+#bartallaw-home-v2 .blx-btn-blue:hover{background:#1550D8;color:var(--blx-white);}
+#bartallaw-home-v2 .blx-btn-outline{background:transparent;color:var(--blx-white);border-color:rgba(255,255,255,.7);}
+#bartallaw-home-v2 .blx-btn-outline:hover{background:rgba(255,255,255,.14);color:var(--blx-white);border-color:#fff;}
+#bartallaw-home-v2 .blx-btn-lg{padding:16px 34px;font-size:16px;}
+#bartallaw-home-v2 .blx-btnrow{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:34px;}
+
+/* ================= ANNOUNCEMENT BAR ================= */
+#bartallaw-home-v2 .blx-announce{background:var(--blx-teal);padding:11px 0;}
+#bartallaw-home-v2 .blx-announce p{
+  text-align:center;font-family:var(--blx-head);font-weight:700;
+  font-size:clamp(12px,1.5vw,14px);letter-spacing:.02em;text-transform:uppercase;
+  color:var(--blx-yellow);line-height:1.5;
+}
+#bartallaw-home-v2 .blx-announce a{color:var(--blx-blue);text-decoration:none;}
+#bartallaw-home-v2 .blx-announce a:hover{text-decoration:underline;}
+
+/* ================= HEADER ================= */
+#bartallaw-home-v2 .blx-header{
+  position:sticky;top:0;z-index:60;background:var(--blx-teal-dark);
+  transition:box-shadow .25s var(--blx-ease);
+}
+#bartallaw-home-v2 .blx-header.blx-stuck{box-shadow:0 6px 22px rgba(0,0,0,.22);}
+#bartallaw-home-v2 .blx-header-in{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:84px;}
+
+#bartallaw-home-v2 .blx-logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;flex:none;}
+#bartallaw-home-v2 .blx-logo:hover{text-decoration:none;}
+#bartallaw-home-v2 .blx-logo-mark{width:38px;height:38px;flex:none;}
+#bartallaw-home-v2 .blx-logo-txt{display:flex;flex-direction:column;line-height:1.05;}
+#bartallaw-home-v2 .blx-logo-name{font-family:var(--blx-head);font-weight:600;font-size:26px;color:#D8D8D8;letter-spacing:.01em;}
+#bartallaw-home-v2 .blx-logo-name b{font-weight:600;color:#E7C98A;}
+#bartallaw-home-v2 .blx-logo-sub{font-family:var(--blx-head);font-weight:700;font-size:10.5px;letter-spacing:.22em;color:#E7C98A;}
+
+#bartallaw-home-v2 .blx-nav{display:flex;align-items:center;gap:26px;}
+#bartallaw-home-v2 .blx-menu{display:flex;align-items:center;gap:4px;}
+#bartallaw-home-v2 .blx-menu a{
+  display:block;padding:10px 14px;border-radius:8px;
+  font-family:var(--blx-body);font-weight:600;font-size:16px;color:var(--blx-white);
+  text-decoration:none;transition:color .18s var(--blx-ease),background-color .18s var(--blx-ease);
+}
+#bartallaw-home-v2 .blx-menu a:hover{color:var(--blx-yellow);background:rgba(255,255,255,.08);text-decoration:none;}
+#bartallaw-home-v2 .blx-menu a.blx-on{color:var(--blx-yellow);}
+#bartallaw-home-v2 .blx-nav-cta{display:flex;gap:10px;flex:none;}
+#bartallaw-home-v2 .blx-nav-cta .blx-btn{padding:11px 22px;font-size:14px;}
+
+#bartallaw-home-v2 .blx-burger{
+  display:none;background:transparent;border:0;padding:10px;cursor:pointer;color:#fff;flex:none;
+}
+#bartallaw-home-v2 .blx-burger span{display:block;position:relative;width:26px;height:18px;}
+#bartallaw-home-v2 .blx-burger i,
+#bartallaw-home-v2 .blx-burger i::before,
+#bartallaw-home-v2 .blx-burger i::after{
+  position:absolute;left:0;width:26px;height:2.5px;border-radius:2px;background:currentColor;
+  transition:transform .22s var(--blx-ease),opacity .22s var(--blx-ease);
+}
+#bartallaw-home-v2 .blx-burger i{top:8px;}
+#bartallaw-home-v2 .blx-burger i::before{content:"";top:-8px;}
+#bartallaw-home-v2 .blx-burger i::after{content:"";top:8px;}
+#bartallaw-home-v2 .blx-burger[aria-expanded="true"] i{transform:rotate(45deg);}
+#bartallaw-home-v2 .blx-burger[aria-expanded="true"] i::before{opacity:0;}
+#bartallaw-home-v2 .blx-burger[aria-expanded="true"] i::after{transform:rotate(-90deg) translateX(8px);}
+
+/* ================= HERO ================= */
+#bartallaw-home-v2 .blx-hero{
+  position:relative;overflow:hidden;
+  min-height:clamp(420px,58vw,620px);
+  display:flex;align-items:center;
+  background:
+    linear-gradient(180deg,rgba(0,55,70,.42) 0%,rgba(0,55,70,.30) 45%,rgba(0,55,70,.55) 100%),
+    linear-gradient(140deg,#6FA8D6 0%,#9BC4E4 38%,#5E93C4 70%,#3C6E9E 100%);
+  background-size:cover;background-position:center;
+}
+#bartallaw-home-v2 .blx-hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(58% 46% at 50% 52%,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 70%);
+}
+/* NOTE: use padding-top/bottom only — a `padding: x 0` shorthand here would
+   cancel the horizontal gutter that .blx-wrap sets and push the hero content
+   to the screen edges on mobile. */
+#bartallaw-home-v2 .blx-hero-in{
+  position:relative;z-index:1;text-align:center;width:100%;
+  padding-top:clamp(56px,8vw,96px);padding-bottom:clamp(56px,8vw,96px);
+}
+#bartallaw-home-v2 .blx-hero h1{
+  font-family:var(--blx-head);font-style:italic;font-weight:800;
+  font-size:clamp(32px,5.6vw,62px);color:var(--blx-white);
+  text-shadow:0 3px 16px rgba(0,0,0,.5);margin-bottom:10px;
+}
+#bartallaw-home-v2 .blx-hero-sub{
+  font-family:var(--blx-head);font-style:italic;font-weight:600;
+  font-size:clamp(17px,2.6vw,30px);color:var(--blx-white);line-height:1.3;
+  text-shadow:0 2px 12px rgba(0,0,0,.5);max-width:900px;margin:0 auto;
+}
+#bartallaw-home-v2 .blx-hero .blx-btnrow{margin-top:34px;}
+
+/* ================= INTRO ================= */
+#bartallaw-home-v2 .blx-intro p{max-width:900px;margin:0 auto 20px;text-align:center;}
+#bartallaw-home-v2 .blx-intro p:last-of-type{margin-bottom:0;}
+
+/* ================= PREPARED-FOR CARDS ================= */
+#bartallaw-home-v2 .blx-cards{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:26px;
+  align-items:start;margin-top:44px;
+}
+#bartallaw-home-v2 .blx-card{
+  background:var(--blx-white);border-radius:var(--blx-r);
+  padding:34px 30px;box-shadow:var(--blx-shadow);height:100%;
+  transition:transform .22s var(--blx-ease),box-shadow .22s var(--blx-ease);
+}
+#bartallaw-home-v2 .blx-card:hover{transform:translateY(-5px);box-shadow:var(--blx-shadow-lg);}
+#bartallaw-home-v2 .blx-card h3{font-size:26px;margin-bottom:18px;}
+#bartallaw-home-v2 .blx-card li{
+  position:relative;padding-left:20px;margin-bottom:10px;font-size:16.5px;color:var(--blx-text);
+}
+#bartallaw-home-v2 .blx-card li::before{
+  content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;
+  background:var(--blx-teal-dark);
+}
+
+/* ================= ABOUT ================= */
+#bartallaw-home-v2 .blx-about{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,64px);align-items:center;}
+#bartallaw-home-v2 .blx-about h2{text-align:left;font-size:clamp(27px,3.9vw,42px);margin-bottom:22px;}
+#bartallaw-home-v2 .blx-about p{margin-bottom:18px;}
+#bartallaw-home-v2 .blx-about-media{position:relative;}
+#bartallaw-home-v2 .blx-about-media img{width:100%;border-radius:var(--blx-r);box-shadow:var(--blx-shadow-lg);object-fit:cover;aspect-ratio:4/5;}
+#bartallaw-home-v2 .blx-about-ph{
+  width:100%;aspect-ratio:4/5;border-radius:var(--blx-r);box-shadow:var(--blx-shadow-lg);
+  background:linear-gradient(150deg,#DFF7F4 0%,#BDEDE7 100%);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;
+  text-align:center;padding:24px;
+  font-family:var(--blx-head);font-weight:600;color:var(--blx-teal-dark);
+}
+
+/* ================= ASSOCIATIONS ================= */
+#bartallaw-home-v2 .blx-assoc-list{
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:center;
+  gap:14px clamp(16px,3vw,40px);margin-top:36px;
+}
+#bartallaw-home-v2 .blx-assoc-list li{
+  font-family:var(--blx-head);font-weight:600;font-size:clamp(14px,1.6vw,17px);
+  color:var(--blx-teal-dark);opacity:.72;padding:8px 4px;
+  transition:opacity .2s var(--blx-ease);
+}
+#bartallaw-home-v2 .blx-assoc-list li:hover{opacity:1;}
+
+/* ================= FORM BAND ================= */
+#bartallaw-home-v2 .blx-form-band{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,5vw,56px);align-items:start;}
+#bartallaw-home-v2 .blx-form-band h2{text-align:left;font-size:clamp(27px,3.9vw,42px);margin-bottom:18px;}
+#bartallaw-home-v2 .blx-form-left{border-right:2px solid var(--blx-yellow);padding-right:clamp(20px,3vw,40px);}
+#bartallaw-home-v2 .blx-form-left p{margin-bottom:22px;font-weight:600;color:var(--blx-teal-dark);}
+#bartallaw-home-v2 .blx-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 30px;}
+#bartallaw-home-v2 .blx-field{display:flex;flex-direction:column;}
+#bartallaw-home-v2 .blx-field-full{grid-column:1/-1;}
+#bartallaw-home-v2 .blx-field input,
+#bartallaw-home-v2 .blx-field textarea{
+  width:100%;background:transparent;border:0;border-bottom:1.5px solid #A9A9A9;
+  padding:10px 2px;font-size:16px;color:var(--blx-text);border-radius:0;
+  transition:border-color .18s var(--blx-ease);
+}
+#bartallaw-home-v2 .blx-field textarea{resize:vertical;min-height:76px;}
+#bartallaw-home-v2 .blx-field input:focus,
+#bartallaw-home-v2 .blx-field textarea:focus{outline:0;border-bottom-color:var(--blx-teal-dark);border-bottom-width:2px;}
+#bartallaw-home-v2 .blx-field input::placeholder,
+#bartallaw-home-v2 .blx-field textarea::placeholder{color:#8A8A8A;opacity:1;}
+
+/* ================= PROCESS ================= */
+#bartallaw-home-v2 .blx-steps{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:60px 26px;
+  margin-top:74px;
+}
+#bartallaw-home-v2 .blx-steps li{position:relative;}
+#bartallaw-home-v2 .blx-step{
+  background:var(--blx-white);border:3px solid var(--blx-yellow);border-radius:var(--blx-r);
+  padding:56px 26px 30px;text-align:center;height:100%;
+  transition:transform .22s var(--blx-ease),box-shadow .22s var(--blx-ease);
+}
+#bartallaw-home-v2 .blx-steps li:hover .blx-step{transform:translateY(-5px);box-shadow:var(--blx-shadow-lg);}
+#bartallaw-home-v2 .blx-step-n{
+  position:absolute;top:-32px;left:50%;transform:translateX(-50%);
+  width:64px;height:64px;border-radius:50%;
+  background:var(--blx-white);border:4px solid var(--blx-yellow);
+  display:grid;place-items:center;z-index:2;
+  font-family:var(--blx-head);font-weight:700;font-size:30px;color:#111;
+}
+#bartallaw-home-v2 .blx-step h3{font-size:20px;margin-bottom:14px;}
+#bartallaw-home-v2 .blx-step p{font-size:16px;}
+#bartallaw-home-v2 .blx-steps-last{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;max-width:830px;margin:0 auto;width:100%;}
+
+/* ================= COMMITMENTS ================= */
+#bartallaw-home-v2 .blx-commit{max-width:960px;margin:0 auto;}
+#bartallaw-home-v2 .blx-commit-h{
+  text-align:center;font-family:var(--blx-head);font-weight:700;
+  font-size:clamp(17px,2.2vw,22px);color:#111;margin:6px 0 34px;
+}
+#bartallaw-home-v2 .blx-commit li{
+  position:relative;padding:16px 0 16px 52px;border-bottom:1px solid var(--blx-grey-line);
+  font-size:16.5px;
+}
+#bartallaw-home-v2 .blx-commit li:last-child{border-bottom:0;}
+#bartallaw-home-v2 .blx-commit li::before{
+  counter-increment:blxc;content:counter(blxc);
+  position:absolute;left:0;top:14px;width:34px;height:34px;border-radius:50%;
+  background:var(--blx-teal);color:var(--blx-teal-dark);
+  display:grid;place-items:center;
+  font-family:var(--blx-head);font-weight:700;font-size:15px;
+}
+#bartallaw-home-v2 .blx-commit ol{counter-reset:blxc;}
+#bartallaw-home-v2 .blx-commit b{color:var(--blx-teal-dark);font-weight:700;}
+
+/* ================= REVIEWS ================= */
+#bartallaw-home-v2 .blx-reviews{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:44px;}
+#bartallaw-home-v2 .blx-review{
+  background:var(--blx-grey);border-radius:10px;padding:24px 22px;height:100%;
+  display:flex;flex-direction:column;
+  transition:transform .22s var(--blx-ease),box-shadow .22s var(--blx-ease);
+}
+#bartallaw-home-v2 .blx-review:hover{transform:translateY(-5px);box-shadow:var(--blx-shadow-lg);}
+#bartallaw-home-v2 .blx-review-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;}
+#bartallaw-home-v2 .blx-avatar{
+  width:46px;height:46px;border-radius:50%;flex:none;
+  background:var(--blx-white);border:1px solid #DEDEDE;
+  display:grid;place-items:center;
+  font-family:var(--blx-head);font-weight:700;font-size:17px;color:var(--blx-teal-dark);
+}
+#bartallaw-home-v2 .blx-review-who{flex:1;min-width:0;}
+#bartallaw-home-v2 .blx-review-name{font-family:var(--blx-head);font-weight:700;font-size:17px;color:var(--blx-blue);line-height:1.3;}
+#bartallaw-home-v2 .blx-review-when{font-size:14px;color:#7A7A7A;}
+#bartallaw-home-v2 .blx-g{width:20px;height:20px;flex:none;margin-top:2px;}
+#bartallaw-home-v2 .blx-stars{color:var(--blx-star);font-size:17px;letter-spacing:3px;line-height:1;margin-bottom:12px;}
+#bartallaw-home-v2 .blx-review p{font-size:16px;color:#3C3C3C;}
+
+/* ================= FAQ ================= */
+#bartallaw-home-v2 .blx-faq{display:grid;grid-template-columns:1fr 1fr;gap:0 46px;margin-top:44px;}
+#bartallaw-home-v2 .blx-qa{border-bottom:1px solid var(--blx-grey-line);}
+#bartallaw-home-v2 .blx-qa summary{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:18px 2px;cursor:pointer;list-style:none;
+  font-size:17px;color:var(--blx-text);
+}
+#bartallaw-home-v2 .blx-qa summary::-webkit-details-marker{display:none;}
+#bartallaw-home-v2 .blx-qa summary:hover{color:var(--blx-teal-dark);}
+#bartallaw-home-v2 .blx-plus{
+  position:relative;flex:none;width:20px;height:20px;
+}
+#bartallaw-home-v2 .blx-plus::before,
+#bartallaw-home-v2 .blx-plus::after{
+  content:"";position:absolute;background:var(--blx-teal);border-radius:2px;
+  transition:transform .22s var(--blx-ease),opacity .22s var(--blx-ease);
+}
+#bartallaw-home-v2 .blx-plus::before{left:0;top:9px;width:20px;height:3px;}
+#bartallaw-home-v2 .blx-plus::after{left:9px;top:0;width:3px;height:20px;}
+#bartallaw-home-v2 .blx-qa[open] .blx-plus::after{transform:rotate(90deg);opacity:0;}
+#bartallaw-home-v2 .blx-qa-body{padding:0 2px 20px;font-size:16px;color:var(--blx-text);}
+
+/* ================= NEWSLETTER ================= */
+#bartallaw-home-v2 .blx-news{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);align-items:center;}
+#bartallaw-home-v2 .blx-news p{color:#0A4B4B;font-size:17px;}
+#bartallaw-home-v2 .blx-news-form{
+  display:flex;align-items:center;gap:8px;background:var(--blx-white);
+  border-radius:999px;padding:8px 8px 8px 26px;box-shadow:var(--blx-shadow);
+}
+#bartallaw-home-v2 .blx-news-form input{
+  flex:1;min-width:0;border:0;background:transparent;padding:12px 0;font-size:16px;
+}
+#bartallaw-home-v2 .blx-news-form input:focus{outline:0;}
+#bartallaw-home-v2 .blx-news-form .blx-btn{flex:none;padding:13px 34px;}
+
+/* ================= LOCATIONS PANEL ================= */
+#bartallaw-home-v2 .blx-locpanel{
+  background:var(--blx-white);border-radius:24px;padding:clamp(28px,4vw,54px);
+  box-shadow:var(--blx-shadow);margin-top:40px;
+}
+#bartallaw-home-v2 .blx-locpanel h3{
+  text-align:center;color:var(--blx-blue);font-size:clamp(20px,2.6vw,27px);margin-bottom:22px;
+}
+#bartallaw-home-v2 .blx-locpanel p{margin-bottom:18px;}
+#bartallaw-home-v2 .blx-locpanel p:last-child{margin-bottom:0;}
+
+/* ================= CONTACT ================= */
+#bartallaw-home-v2 .blx-contact{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:stretch;}
+#bartallaw-home-v2 .blx-contact-card{background:var(--blx-white);border-radius:var(--blx-r);box-shadow:var(--blx-shadow);overflow:hidden;}
+#bartallaw-home-v2 .blx-contact-head{padding:34px 30px 26px;text-align:center;}
+#bartallaw-home-v2 .blx-contact-head h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:6px;}
+#bartallaw-home-v2 .blx-contact-tel{
+  display:inline-block;font-family:var(--blx-head);font-weight:700;
+  font-size:clamp(19px,2.4vw,25px);color:#6B6B6B;text-decoration:none;
+}
+#bartallaw-home-v2 .blx-contact-tel:hover{color:var(--blx-teal-dark);text-decoration:none;}
+#bartallaw-home-v2 .blx-contact-mail{margin-top:8px;font-family:var(--blx-head);font-weight:700;font-size:clamp(16px,2vw,20px);}
+#bartallaw-home-v2 .blx-contact-mail a{color:var(--blx-green);}
+#bartallaw-home-v2 .blx-locs{background:var(--blx-grey);padding:28px 30px;}
+#bartallaw-home-v2 .blx-locs h4{font-family:var(--blx-head);font-weight:700;font-size:16px;color:var(--blx-blue);letter-spacing:.04em;margin-bottom:16px;}
+#bartallaw-home-v2 .blx-loc{margin-bottom:18px;}
+#bartallaw-home-v2 .blx-loc a{font-weight:700;text-decoration:underline;}
+#bartallaw-home-v2 .blx-loc address{font-size:16px;color:var(--blx-text);margin-top:4px;}
+#bartallaw-home-v2 .blx-appt{font-family:var(--blx-head);font-weight:700;font-size:13px;color:#333;margin-bottom:16px;}
+#bartallaw-home-v2 .blx-social{display:flex;gap:16px;}
+#bartallaw-home-v2 .blx-social a{color:#333;display:inline-flex;}
+#bartallaw-home-v2 .blx-social a:hover{color:var(--blx-teal-dark);}
+#bartallaw-home-v2 .blx-social svg{width:20px;height:20px;}
+#bartallaw-home-v2 .blx-map{border-radius:var(--blx-r);overflow:hidden;box-shadow:var(--blx-shadow);min-height:420px;background:#DDE2DC;}
+#bartallaw-home-v2 .blx-map iframe{width:100%;height:100%;min-height:420px;border:0;}
+
+/* ================= VIDEO / BOOK ================= */
+#bartallaw-home-v2 .blx-video{
+  position:relative;display:block;margin:44px auto 0;max-width:1100px;
+  border-radius:var(--blx-r);overflow:hidden;box-shadow:var(--blx-shadow-lg);
+  aspect-ratio:16/7;
+  background:linear-gradient(150deg,#4A4038 0%,#6E5B48 45%,#2E2A26 100%);
+}
+#bartallaw-home-v2 .blx-video img{width:100%;height:100%;object-fit:cover;}
+#bartallaw-home-v2 .blx-play{
+  position:absolute;inset:0;margin:auto;width:88px;height:88px;border-radius:50%;
+  background:var(--blx-yellow);display:grid;place-items:center;
+  box-shadow:0 8px 26px rgba(0,0,0,.35);
+  transition:transform .22s var(--blx-ease);
+}
+#bartallaw-home-v2 .blx-video:hover .blx-play{transform:scale(1.08);}
+#bartallaw-home-v2 .blx-play svg{width:32px;height:32px;color:#fff;margin-left:5px;}
+
+/* ================= FOOTER ================= */
+#bartallaw-home-v2 .blx-footer{background:var(--blx-teal-dark);color:var(--blx-white);padding-top:clamp(46px,6vw,74px);}
+#bartallaw-home-v2 .blx-footer a{color:var(--blx-white);}
+#bartallaw-home-v2 .blx-footer-top{
+  display:grid;grid-template-columns:1.4fr .8fr .8fr 1.3fr;gap:clamp(26px,3.5vw,44px);
+  padding-bottom:44px;
+}
+#bartallaw-home-v2 .blx-footer h4{
+  font-family:var(--blx-head);font-weight:700;font-size:24px;color:var(--blx-white);margin-bottom:18px;
+}
+#bartallaw-home-v2 .blx-footer-blurb{font-size:16.5px;margin:20px 0 24px;}
+#bartallaw-home-v2 .blx-footer-links li{margin-bottom:10px;font-size:16.5px;}
+#bartallaw-home-v2 .blx-footer-contact{font-size:16px;}
+#bartallaw-home-v2 .blx-footer-contact b{display:block;font-weight:700;}
+#bartallaw-home-v2 .blx-footer-contact address{margin-bottom:16px;}
+#bartallaw-home-v2 .blx-footer-map{width:100%;max-width:200px;height:220px;border-radius:8px;overflow:hidden;margin-top:6px;background:#E8EAE6;}
+#bartallaw-home-v2 .blx-footer-map iframe{width:100%;height:100%;border:0;}
+#bartallaw-home-v2 .blx-footer-rule{border:0;border-top:1.5px solid var(--blx-yellow);margin:0;}
+#bartallaw-home-v2 .blx-disclaimer{padding:26px 0 46px;font-size:15px;line-height:1.75;text-align:center;}
+#bartallaw-home-v2 .blx-disclaimer b{color:var(--blx-yellow);font-weight:700;}
+#bartallaw-home-v2 .blx-copyright{background:var(--blx-teal);padding:14px 0;}
+#bartallaw-home-v2 .blx-copyright p{text-align:right;color:var(--blx-white);font-size:15px;}
+
+/* ================= MOBILE STICKY CTA ================= */
+#bartallaw-home-v2 .blx-mobcta{
+  position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;gap:10px;
+  padding:10px var(--blx-gut) calc(10px + env(safe-area-inset-bottom));
+  background:var(--blx-teal-dark);box-shadow:0 -6px 20px rgba(0,0,0,.2);
+}
+#bartallaw-home-v2 .blx-mobcta .blx-btn{flex:1;padding:13px 10px;font-size:14px;}
+#bartallaw-home-v2 .blx-mobcta .blx-btn-outline{flex:0 0 32%;}
+
+/* ================= REVEAL =================
+   Progressive enhancement only: the hidden state is applied ONLY after JS
+   adds .blx-js to the root. With JS disabled or broken, everything is
+   visible — the page never renders blank. */
+#bartallaw-home-v2.blx-js .blx-rev{opacity:0;transform:translateY(20px);transition:opacity .6s var(--blx-ease),transform .6s var(--blx-ease);}
+#bartallaw-home-v2.blx-js .blx-rev.blx-in{opacity:1;transform:none;}
+
+/* =====================================================================
+   TABLET  ≤1080px
+   ===================================================================== */
+@media (max-width:1080px){
+  #bartallaw-home-v2 .blx-cards{grid-template-columns:1fr;max-width:640px;margin-left:auto;margin-right:auto;}
+  #bartallaw-home-v2 .blx-about{grid-template-columns:1fr;}
+  #bartallaw-home-v2 .blx-about-media{max-width:460px;margin:0 auto;order:-1;}
+  #bartallaw-home-v2 .blx-form-band{grid-template-columns:1fr;}
+  #bartallaw-home-v2 .blx-form-left{border-right:0;border-bottom:2px solid var(--blx-yellow);padding-right:0;padding-bottom:26px;}
+  #bartallaw-home-v2 .blx-steps{grid-template-columns:repeat(2,1fr);}
+  #bartallaw-home-v2 .blx-steps-last{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #bartallaw-home-v2 .blx-reviews{grid-template-columns:repeat(2,1fr);}
+  #bartallaw-home-v2 .blx-faq{grid-template-columns:1fr;gap:0;}
+  #bartallaw-home-v2 .blx-news{grid-template-columns:1fr;}
+  #bartallaw-home-v2 .blx-contact{grid-template-columns:1fr;}
+  #bartallaw-home-v2 .blx-footer-top{grid-template-columns:1fr 1fr;}
+}
+
+/* =====================================================================
+   TABLET / MOBILE  ≤1080px  — nav collapses to the burger
+   (five menu items plus two CTA buttons no longer fit below this width)
+   ===================================================================== */
+@media (max-width:1080px){
+  #bartallaw-home-v2 .blx-burger{display:block;}
+  #bartallaw-home-v2 .blx-nav{
+    position:absolute;left:0;right:0;top:100%;
+    flex-direction:column;align-items:stretch;gap:0;
+    background:var(--blx-teal-dark);
+    padding:8px var(--blx-gut) 26px;
+    box-shadow:0 18px 30px rgba(0,0,0,.28);
+    max-height:calc(100vh - 84px);overflow-y:auto;
+    display:none;
+  }
+  #bartallaw-home-v2 .blx-nav.blx-open{display:flex;}
+  #bartallaw-home-v2 .blx-menu{flex-direction:column;align-items:stretch;gap:0;}
+  #bartallaw-home-v2 .blx-menu li{border-bottom:1px solid rgba(255,255,255,.16);}
+  #bartallaw-home-v2 .blx-menu a{padding:15px 4px;font-size:17px;border-radius:0;}
+  #bartallaw-home-v2 .blx-nav-cta{flex-direction:column;gap:10px;margin-top:20px;}
+  #bartallaw-home-v2 .blx-nav-cta .blx-btn{width:100%;padding:14px 20px;font-size:15px;}
+  #bartallaw-home-v2 .blx-header-in{position:relative;min-height:74px;}
+  #bartallaw-home-v2 .blx-mobcta{display:flex;}
+  /* keep the last band clear of the fixed CTA bar */
+  #bartallaw-home-v2 .blx-copyright{padding-bottom:calc(14px + 78px);}
+}
+
+/* =====================================================================
+   SMALL MOBILE ≤600px
+   ===================================================================== */
+@media (max-width:600px){
+  #bartallaw-home-v2{font-size:16px;}
+  #bartallaw-home-v2 .blx-steps{grid-template-columns:1fr;gap:56px 0;}
+  #bartallaw-home-v2 .blx-steps-last{grid-template-columns:1fr;gap:56px 0;}
+  #bartallaw-home-v2 .blx-reviews{grid-template-columns:1fr;}
+  #bartallaw-home-v2 .blx-form-grid{grid-template-columns:1fr;}
+  #bartallaw-home-v2 .blx-footer-top{grid-template-columns:1fr;}
+  #bartallaw-home-v2 .blx-btnrow .blx-btn{width:100%;}
+  #bartallaw-home-v2 .blx-news-form{flex-direction:column;border-radius:18px;padding:16px;align-items:stretch;gap:12px;}
+  #bartallaw-home-v2 .blx-news-form input{border-bottom:1px solid var(--blx-grey-line);padding:10px 4px;}
+  #bartallaw-home-v2 .blx-news-form .blx-btn{width:100%;}
+  #bartallaw-home-v2 .blx-copyright p{text-align:center;}
+  #bartallaw-home-v2 .blx-logo-name{font-size:22px;}
+  #bartallaw-home-v2 .blx-logo-sub{font-size:9px;letter-spacing:.18em;}
+  #bartallaw-home-v2 .blx-commit li{padding-left:44px;}
+}
+
+@media (prefers-reduced-motion:reduce){
+  #bartallaw-home-v2 .blx-rev{opacity:1;transform:none;transition:none;}
+  #bartallaw-home-v2 *{animation-duration:.001ms!important;transition-duration:.001ms!important;}
+}
+
+@media print{
+  #bartallaw-home-v2 .blx-header,
+  #bartallaw-home-v2 .blx-announce,
+  #bartallaw-home-v2 .blx-mobcta,
+  #bartallaw-home-v2 .blx-map,
+  #bartallaw-home-v2 .blx-video{display:none!important;}
+}
+</style>
+
+
+<div id="bartallaw-home-v2">
+
+  <!-- ==================== ANNOUNCEMENT BAR ==================== -->
+  <div class="blx-announce">
+    <div class="blx-wrap">
+      <p>Start Your Estate Plan Today! <a href="/book-a-session/">Book Peace Of Mind Planning Session</a></p>
+    </div>
+  </div>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="blx-header" id="blx-header">
+    <div class="blx-wrap blx-header-in">
+
+      <a class="blx-logo" href="/" aria-label="Bartal Law — Life &amp; Legacy — home">
+        <svg class="blx-logo-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <path d="M24 41S7 30.5 7 19.5C7 13.7 11.4 9 16.9 9c3 0 5.6 1.4 7.1 3.6C25.5 10.4 28.1 9 31.1 9 36.6 9 41 13.7 41 19.5 41 30.5 24 41 24 41Z"
+                fill="none" stroke="#E7C98A" stroke-width="3.4" stroke-linejoin="round"/>
+        </svg>
+        <span class="blx-logo-txt">
+          <span class="blx-logo-name"><b>B</b>artaL Law</span>
+          <span class="blx-logo-sub">Life &amp; Legacy</span>
+        </span>
+      </a>
+
+      <nav class="blx-nav" id="blx-nav" aria-label="Primary">
+        <ul class="blx-menu">
+          <li><a class="blx-on" href="/" aria-current="page">Home</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="/news-links/">News &amp; Links</a></li>
+          <li><a href="/contact-us/">Contact Us</a></li>
+        </ul>
+        <div class="blx-nav-cta">
+          <a class="blx-btn blx-btn-yellow" href="/webinar/">Watch Our Webinar</a>
+          <a class="blx-btn blx-btn-yellow" href="/book-a-session/">Book A Session</a>
+        </div>
+      </nav>
+
+      <button class="blx-burger" id="blx-burger" type="button" aria-expanded="false" aria-controls="blx-nav">
+        <span aria-hidden="true"><i></i></span>
+        <span class="blx-sr">Menu</span>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- ==================== HERO ==================== -->
+  <!-- Background: set your hero photo below (the "PLAN AHEAD" sky image).
+       Replace the url() with your WP media URL and keep the gradient overlay. -->
+  <section class="blx-hero" id="blx-hero"
+           style="background-image:
+             linear-gradient(180deg,rgba(0,55,70,.42) 0%,rgba(0,55,70,.30) 45%,rgba(0,55,70,.55) 100%),
+             linear-gradient(140deg,#6FA8D6 0%,#9BC4E4 38%,#5E93C4 70%,#3C6E9E 100%);">
+    <div class="blx-wrap blx-hero-in">
+      <h1>Bartal Law: Life &amp; Legacy</h1>
+      <p class="blx-hero-sub">Do something today that your future self will thank you for</p>
+      <div class="blx-btnrow">
+        <a class="blx-btn blx-btn-yellow blx-btn-lg" href="/services/">Services</a>
+        <a class="blx-btn blx-btn-yellow blx-btn-lg" href="/book-a-session/">Book A Session</a>
+        <a class="blx-btn blx-btn-yellow blx-btn-lg" href="#blx-process">Our Process</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTRO ==================== -->
+  <section class="blx-section">
+    <div class="blx-wrap blx-intro">
+      <h2 class="blx-h2 blx-rev"><span class="blx-accent">New York Estate Planing Attorney</span> For All Families</h2>
+      <p class="blx-rev">Congratulations – You are taking a big and important step in protecting your family! You are the hero of your family, and we are here to educate, assist, plan, and guide you in protecting your assets and your loved ones in New York, including Queens, Long Island, Brookly, Bronx, and Manhattan. Through Bartal Law's caring and personable approach, we are here to address your family's unique needs.</p>
+      <p class="blx-rev">Without a proper estate plan, everything you worked for and value could be lost or passed on to a stranger. Without proper planning, your cherished assets, meant to benefit your family, could dwindle due to lengthy court proceedings, bankruptcy, or divorce, or fall into the hands of someone handling them irresponsibly. Precious family assets, businesses, values, and your legacy could perish. However, you have the power to ensure these do not happen to your family. Through our guidance and tailored planning, you will gift peace of mind to both yourself and your loved ones with a crafted estate plan.</p>
+      <div class="blx-btnrow blx-rev">
+        <a class="blx-btn blx-btn-teal blx-btn-lg" href="/book-a-session/">Book A Consultation</a>
+        <a class="blx-btn blx-btn-teal blx-btn-lg" href="/make-a-payment/">Make A Payment</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PREPARED FOR ==================== -->
+  <section class="blx-section blx-band-teal">
+    <div class="blx-wrap">
+      <p class="blx-eyebrow blx-rev">We offer personalized estate planning solutions for New York City residents</p>
+      <h2 class="blx-h2 blx-rev">Individuals And Families <span class="blx-accent">Prepared For</span></h2>
+
+      <div class="blx-cards">
+
+        <article class="blx-card blx-rev">
+          <h3>Emergencies</h3>
+          <ul>
+            <li>Powers of Attorney</li>
+            <li>Advance Healthcare Directives</li>
+            <li>HIPAA Authorization</li>
+            <li>Temporary Guardianship Designations</li>
+            <li>Household Emergency Binder</li>
+          </ul>
+        </article>
+
+        <article class="blx-card blx-rev">
+          <h3>Planning</h3>
+          <ul>
+            <li>Wills</li>
+            <li>Trusts</li>
+            <li>Guardianship Designations</li>
+            <li>Children Protection Planning</li>
+            <li>Pet Trust</li>
+            <li>Special Need Planning</li>
+            <li>Medicaid Planning</li>
+            <li>Asset Transfers</li>
+            <li>Business Succession Planning</li>
+            <li>Digital Asset Management</li>
+            <li>Probate/ Adminstration</li>
+          </ul>
+        </article>
+
+        <article class="blx-card blx-rev">
+          <h3>Legacy</h3>
+          <ul>
+            <li>Sharing Values and Dreams</li>
+            <li>Charitable gift Giving</li>
+            <li>Irrevocable Trusts</li>
+            <li>Building Generational Wealth and Legacy</li>
+            <li>Video, Audio, or Written Messages</li>
+            <li>And more…</li>
+          </ul>
+        </article>
+
+      </div>
+
+      <div class="blx-btnrow blx-rev">
+        <a class="blx-btn blx-btn-yellow blx-btn-lg" href="/book-a-session/">Book A Peace-Of-Mind Planning Session</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT DAPHNE ==================== -->
+  <section class="blx-section" id="blx-about">
+    <div class="blx-wrap blx-about">
+
+      <div class="blx-rev">
+        <h2 class="blx-h2"><span class="blx-accent">About Daphne Bartal, Esq. Tax LL.M:</span> Your Family Lawyer In NYC</h2>
+        <p>Hi, welcome to our legacy planning firm! I'm Daphne Bartal, Wills &amp; Trusts Attorney, busy Mom, and a singer/music lover. I serve clients across New York, including Queens, Manhattan, Brooklyn, Bronx, Long Island and other parts of NY through our engaging, and interactive virtual services. with over 15 years of dedicated attorney servicing in the specialized areas of Estate, Trusts, Elder, Family and Legacy planning. Am also fortunate to have practiced across the U.S in several sectors, gaining broad perspective about various familial legal, and planning needs.</p>
+        <p>As a mom to children of different ages and necessities, and as a part of the sandwich generation, I understand the importance of personalized family planning. I've spent my career guiding people on the right tools to protect their loved ones, assets, and legacy. Our boutique firm serves a select number of clients each month, ensuring individualized attention all at family-friendly rates. We help people from all walks of life plan across generations, fostering family harmony. We also collaborate with related professionals when needed. Schedule your peace-of-mind consultation session today to secure your legacy!</p>
+        <p style="margin-top:26px;"><a class="blx-btn blx-btn-teal blx-btn-lg" href="/about/">More About Me</a></p>
+      </div>
+
+      <figure class="blx-about-media blx-rev">
+        <!-- Replace this placeholder with Daphne's photo:
+             <img src="YOUR-WP-MEDIA-URL.jpg" alt="Daphne Bartal, Esq., Wills & Trusts Attorney at Bartal Law" loading="lazy"> -->
+        <div class="blx-about-ph"><span>Daphne Bartal, Esq.</span><span style="font-weight:400;font-size:14px;">Add photo here</span></div>
+      </figure>
+
+    </div>
+  </section>
+
+  <!-- ==================== ASSOCIATIONS ==================== -->
+  <section class="blx-section" style="padding-top:0;">
+    <div class="blx-wrap">
+      <h2 class="blx-h2 blx-rev"><span class="blx-accent">Associations</span></h2>
+      <!-- Swap these text items for your association logo <img> tags when ready. -->
+      <ul class="blx-assoc-list blx-rev">
+        <li>Suffolk County Bar Association</li>
+        <li>AARP</li>
+        <li>NYSBA</li>
+        <li>American Bar Association</li>
+        <li>NAELA</li>
+        <li>WealthCounsel</li>
+        <li>Avvo</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================== LEARN ABOUT YOUR OPTIONS ==================== -->
+  <section class="blx-section blx-band-grey">
+    <div class="blx-wrap blx-form-band">
+
+      <div class="blx-form-left blx-rev">
+        <h2 class="blx-h2"><span class="blx-accent">Learn About</span> Your Options</h2>
+        <p>Book A Peace-Of-Mind Planning Session</p>
+        <a class="blx-btn blx-btn-teal blx-btn-lg" href="/book-a-session/">Book A Session</a>
+      </div>
+
+      <!-- NOTE: point action= at your WP form handler, or replace this whole
+           form with your existing Contact Form 7 / Gravity Forms shortcode. -->
+      <form class="blx-form-grid blx-rev" id="blx-optform" method="post" action="#" novalidate>
+        <div class="blx-field">
+          <label class="blx-sr" for="blx-fn">First Name</label>
+          <input id="blx-fn" name="first_name" type="text" placeholder="First Name" autocomplete="given-name" required>
+        </div>
+        <div class="blx-field">
+          <label class="blx-sr" for="blx-ln">Last Name</label>
+          <input id="blx-ln" name="last_name" type="text" placeholder="Last Name" autocomplete="family-name" required>
+        </div>
+        <div class="blx-field">
+          <label class="blx-sr" for="blx-em">Email</label>
+          <input id="blx-em" name="email" type="email" placeholder="Email" autocomplete="email" required>
+        </div>
+        <div class="blx-field">
+          <label class="blx-sr" for="blx-ph">Phone Number</label>
+          <input id="blx-ph" name="phone" type="tel" placeholder="Phone Number" autocomplete="tel">
+        </div>
+        <div class="blx-field blx-field-full">
+          <label class="blx-sr" for="blx-ms">Describe your Matter</label>
+          <textarea id="blx-ms" name="message" rows="3" placeholder="Describe your Matter"></textarea>
+        </div>
+        <div class="blx-field-full">
+          <button class="blx-btn blx-btn-blue blx-btn-lg" type="submit">Submit Now</button>
+        </div>
+      </form>
+
+    </div>
+  </section>
+
+  <!-- ==================== PROCESS ==================== -->
+  <section class="blx-section blx-band-teal" id="blx-process">
+    <div class="blx-wrap">
+      <h2 class="blx-h2 blx-rev">Estate Planning: <span class="blx-accent">Our Simple &amp; Convenient Process</span></h2>
+      <p class="blx-lede blx-rev">When is comes to Estate Planning, I am here to guide you every step of the process. Together we will plan for your life and legacy.</p>
+
+      <ol class="blx-steps">
+        <li class="blx-rev">
+          <div class="blx-step-n">1</div>
+          <div class="blx-step">
+            <h3>Peace-of-Mind planning session</h3>
+            <p>We will meet via Zoom or Phone to hear about your specific needs. And will educate you on your planning option. Our flat-fees will be discussed, and you will be empowered to make thoughtful and informed decisions about your planning.</p>
+          </div>
+        </li>
+        <li class="blx-rev">
+          <div class="blx-step-n">2</div>
+          <div class="blx-step">
+            <h3>Design Meeting</h3>
+            <p>Here we roll-up our sleeves and dive deeper into your specifics in a several-hours virtual meeting. After answering relevant family and assets questions, and our detailed discussion we'll design a tailored, comprehensive Estate Plan that fits your wishes.</p>
+          </div>
+        </li>
+        <li class="blx-rev">
+          <div class="blx-step-n">3</div>
+          <div class="blx-step">
+            <h3>Review Meeting</h3>
+            <p>After the plan is generated, and prior to finalizing it for signing and execution, we will review the plan together for any final revisions.</p>
+          </div>
+        </li>
+
+        <li class="blx-steps-last">
+          <ol class="blx-steps-last">
+            <li class="blx-rev" style="position:relative;">
+              <div class="blx-step-n">4</div>
+              <div class="blx-step">
+                <h3>Signing Ceremony</h3>
+                <p>A signing ceremony with a notary and witness will take place formalizing the plan! After the ceremony you will receive your official plan documents in a beautiful binder for yours to keep in a safe location.</p>
+              </div>
+            </li>
+            <li class="blx-rev" style="position:relative;">
+              <div class="blx-step-n">5</div>
+              <div class="blx-step">
+                <h3>Ongoing Maintenance &amp; Advise</h3>
+                <p>We provide a complimentary review meeting every 1-3 years to see if any plan updates are needed. And are here for guidance and support throughout life stages.</p>
+              </div>
+            </li>
+          </ol>
+        </li>
+      </ol>
+
+      <div class="blx-btnrow blx-rev">
+        <a class="blx-btn blx-btn-yellow blx-btn-lg" href="/services/">Learn More About Our Estate Planning Services</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCHEDULE / COMMITMENTS ==================== -->
+  <section class="blx-section blx-band-grey">
+    <div class="blx-wrap blx-commit">
+      <h2 class="blx-h2 blx-rev"><span class="blx-accent">Schedule Your</span> Peace-Of-Mind-Planning Session</h2>
+      <p class="blx-commit-h blx-rev">During our 60-minute Zoom, I will commit the following to you:</p>
+
+      <ol class="blx-rev">
+        <li>I will <b>answer all of your questions</b> and listen as you share your goals, concerns, and objectives</li>
+        <li>I'll map out your options <b>including a Will versus a Trust, so you can make educated, informed decisions about what is best for your family</b></li>
+        <li>I'll thoroughly review our process <b>and unique flat-fee pricing so you know exactly how much your investment will be and how long it will take</b></li>
+        <li>Then, if we decide we're a good fit to work together, <b>we'll discuss next steps. And if not, that's fine too!</b></li>
+        <li>Either way, you'll leave our session clearer than ever before about what <b>you really need (and really don't need!)</b> to protect your family and assets</li>
+      </ol>
+
+      <div class="blx-btnrow blx-rev">
+        <a class="blx-btn blx-btn-yellow blx-btn-lg" href="/book-a-session/">Schedule Your Peace-Of-Mind Planning Session</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== HAPPY CLIENTS ==================== -->
+  <!-- The four reviews below are the exact Google reviews shown on the live
+       homepage. Three of them are cut off on the live site (scroll boxes) —
+       the truncated text is marked with an ellipsis. Paste the full review
+       text in place of the "…" when you have it. -->
+  <section class="blx-section blx-band-teal">
+    <div class="blx-wrap">
+      <h2 class="blx-h2 blx-rev">Our <span class="blx-accent">Happy Clients</span></h2>
+
+      <div class="blx-reviews">
+
+        <article class="blx-review blx-rev">
+          <div class="blx-review-top">
+            <div class="blx-avatar" aria-hidden="true">C</div>
+            <div class="blx-review-who">
+              <div class="blx-review-name">Channa G.</div>
+              <div class="blx-review-when">2 years ago</div>
+            </div>
+            <svg class="blx-g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.4a5.5 5.5 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.6-5.2 3.6-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3a7.2 7.2 0 0 1-10.7-3.8H1.4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.3a7.1 7.1 0 0 1 0-4.6V6.6H1.4a12 12 0 0 0 0 10.8l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1A7.2 7.2 0 0 1 12 4.8z"/></svg>
+          </div>
+          <div class="blx-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p>Attorney Bartal is quite knowledgeable In her field! If you need an estate plan to assist your family to get things in order in…</p>
+        </article>
+
+        <article class="blx-review blx-rev">
+          <div class="blx-review-top">
+            <div class="blx-avatar" aria-hidden="true">z</div>
+            <div class="blx-review-who">
+              <div class="blx-review-name">zvi wilor T.</div>
+              <div class="blx-review-when">2 years ago</div>
+            </div>
+            <svg class="blx-g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.4a5.5 5.5 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.6-5.2 3.6-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3a7.2 7.2 0 0 1-10.7-3.8H1.4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.3a7.1 7.1 0 0 1 0-4.6V6.6H1.4a12 12 0 0 0 0 10.8l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1A7.2 7.2 0 0 1 12 4.8z"/></svg>
+          </div>
+          <div class="blx-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p>Ty great</p>
+        </article>
+
+        <article class="blx-review blx-rev">
+          <div class="blx-review-top">
+            <div class="blx-avatar" aria-hidden="true">S</div>
+            <div class="blx-review-who">
+              <div class="blx-review-name">Sarit K.</div>
+              <div class="blx-review-when">2 years ago</div>
+            </div>
+            <svg class="blx-g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.4a5.5 5.5 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.6-5.2 3.6-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3a7.2 7.2 0 0 1-10.7-3.8H1.4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.3a7.1 7.1 0 0 1 0-4.6V6.6H1.4a12 12 0 0 0 0 10.8l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1A7.2 7.2 0 0 1 12 4.8z"/></svg>
+          </div>
+          <div class="blx-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p>They provided me with both professional and compassionate service, making the entire estate planning process feel personal…</p>
+        </article>
+
+        <article class="blx-review blx-rev">
+          <div class="blx-review-top">
+            <div class="blx-avatar" aria-hidden="true">Z</div>
+            <div class="blx-review-who">
+              <div class="blx-review-name">Zvi A.</div>
+              <div class="blx-review-when">2 years ago</div>
+            </div>
+            <svg class="blx-g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.4a5.5 5.5 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.6-5.2 3.6-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3a7.2 7.2 0 0 1-10.7-3.8H1.4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.3a7.1 7.1 0 0 1 0-4.6V6.6H1.4a12 12 0 0 0 0 10.8l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1A7.2 7.2 0 0 1 12 4.8z"/></svg>
+          </div>
+          <div class="blx-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p>The Attorney from Bartal Law in Queens, NY assisted our family with a Probate matter. She was professional, answered all our…</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FAQ ==================== -->
+  <!-- ⚠ ANSWERS: the live homepage keeps every answer collapsed, so the answer
+       text was not in the PDF. Where the homepage itself states the fact, the
+       answer below is written from that content. Every answer still marked
+       data-blx-todo="1" needs the real copy pasted in from your FAQ page. -->
+  <section class="blx-section" id="blx-faq">
+    <div class="blx-wrap">
+      <h2 class="blx-h2 blx-rev"><span class="blx-accent">Frequently</span> Asked Questions</h2>
+
+      <div class="blx-faq">
+
+        <div>
+          <details class="blx-qa">
+            <summary><span>How can I learn more about Daphne Bartal?</span><span class="blx-plus" aria-hidden="true"></span></summary>
+            <div class="blx-qa-body"><p>Daphne Bartal is a Wills &amp; Trusts Attorney with over 15 years of dedicated service in Estate, Trusts, Elder, Family and Legacy planning, and holds a Tax LL.M. You can read her full story on the <a href="/about/">About</a> page.</p></div>
+          </details>
+          <details class="blx-qa">
+            <summary><span>How can I learn more about Bartal Law?</span><span class="blx-plus" aria-hidden="true"></span></summary>
+            <div class="blx-qa-body"><p>Bartal Law is a boutique legacy planning firm serving families across New York — Queens, Manhattan, Brooklyn, Bronx and Long Island — through engaging, interactive virtual services, with offices in Fresh Meadows and Manhattan. The firm serves a select number of clients each month at family-friendly rates.</p></div>
+          </details>
+          <details class="blx-qa">
+            <summary><span>What is our general process?</span><span class="blx-plus" aria-hidden="true"></span></summary>
+            <div class="blx-qa-body"><p>Five steps: a Peace-of-Mind planning session, a Design Meeting, a Review Meeting, a Signing Ceremony, and Ongoing Maintenance &amp; Advise. See <a href="#blx-process">Our Simple &amp; Convenient Process</a> above for the detail on each step.</p></div>
+          </details>
+          <details class="blx-qa">
+            <summary><span>What can I expect from my Peace of Mind Planning Session?</span><span class="blx-plus" aria-hidden="true"></span></summary>
+            <div class="blx-qa-body"><p>A 60-minute Zoom in which we answer all of your questions, map out your options including a Will versus a Trust, review our process and unique flat-fee pricing, and — if we are a good fit — discuss next steps. Either way you leave clearer about what you really need and really don't.</p></div>
+          </details>
+          <details class="blx-qa">
+            <summary><span>What are the initial steps to get started?</span><span class="blx-plus" aria-hidden="true"></span></summary>
+            <div class="blx-qa-body"><p>Book your Peace-of-Mind Planning Session — that first meeting is where we hear your specific needs and educate you on your planning options.</p></div>
+          </details>
+          <details class="blx-qa">
+            <summary><span>What kind of information do you need from me?</span><span class="blx-plus" aria-hidden="true"></span></summary>
+            <div class="blx-qa-body" data-blx-todo="1"><p>Paste the answer from your FAQ page here.</p></div>
+          </details>
+          <details class="blx-qa">
+            <summary><span>What is estate planning?</span><span class="blx-plus" aria-hidden="true"></span></summary>
+            <div class="blx-qa-body" data-blx-todo="1"><p>Paste the answer from your FAQ page here.</p></div>
+          </details>
+          <details class="blx-qa">
+            <summary><span>How much does estate planning cost?</span><span class="blx-plus" aria-hidden="true"></span></summary>
+            <div class="blx-qa-body"><p>Bartal Law works on flat fees. Your pricing is reviewed in full during the Peace-of-Mind Planning Session, so you know exactly how much your investment will be and how long it will take before any work begins.</p></div>
+          </details>
+          <details class="blx-qa">
+            <summary><span>How long does the process take?</span><span class="blx-plus" aria-hidden="true"></span></summary>
+            <div class="blx-qa-body" data-blx-todo="1"><p>Paste the answer from your FAQ page here.</p></div>
+          </details>
+          <details class="blx-qa">
+            <summary><span>Can I sign my documents with DocuSign?</span><span class="blx-plus" aria-hidden="true"></span></summary>
+            <div class="blx-qa-body" data-blx-todo="1"><p>Paste the answer from your FAQ page here.</p></div>
+          </details>
+          <details class="blx-qa">
+            <summary><span>What kind of clients do you accept?</span><span class="blx-plus" aria-hidden="true"></span></summary>
+            <div class="blx-qa-body"><p>We help people from all walks of life plan across generations. As a boutique firm we take a select number of clients each month so every family gets individualized attention.</p></div>
+          </details>
+          <details class="blx-qa">
+            <summary><span>Why do I need a living trust?</span><span class="blx-plus" aria-hidden="true"></span></summary>
+            <div class="blx-qa-body" data-blx-todo="1"><p>Paste the answer from your FAQ page here.</p></div>
+          </details>
+        </div>
+
+        <div>
+          <details class="blx-qa">
+            <summary><span>What is probate?</span><span class="blx-plus" aria-hidden="true"></span></summary>
+            <div class="blx-qa-body" data-blx-todo="1"><p>Paste the answer from your FAQ page here.</p></div>
+          </details>
+          <details class="blx-qa">
+            <summary><span>Is a simple Will enough?</span><span class="blx-plus" aria-hidden="true"></span></summary>
+            <div class="blx-qa-body" data-blx-todo="1"><p>Paste the answer from your FAQ page here.</p></div>
+          </details>
+          <details class="blx-qa">
+            <summary><span>Isn't estate planning just for the wealthy?</span><span class="blx-plus" aria-hidden="true"></span></summary>
+            <div class="blx-qa-body" data-blx-todo="1"><p>Paste the answer from your FAQ page here.</p></div>
+          </details>
+          <details class="blx-qa">
+            <summary><span>What is a power of attorney?</span><span class="blx-plus" aria-hidden="true"></span></summary>
+            <div class="blx-qa-body" data-blx-todo="1"><p>Paste the answer from your FAQ page here.</p></div>
+          </details>
+          <details class="blx-qa">
+            <summary><span>What is a health care proxy?</span><span class="blx-plus" aria-hidden="true"></span></summary>
+            <div class="blx-qa-body" data-blx-todo="1"><p>Paste the answer from your FAQ page here.</p></div>
+          </details>
+          <details class="blx-qa">
+            <summary><span>Can we have a quick call before booking the Peace of Mind Planning Session?</span><span class="blx-plus" aria-hidden="true"></span></summary>
+            <div class="blx-qa-body" data-blx-todo="1"><p>Paste the answer from your FAQ page here.</p></div>
+          </details>
+          <details class="blx-qa">
+            <summary><span>What if I need to update my estate planning documents?</span><span class="blx-plus" aria-hidden="true"></span></summary>
+            <div class="blx-qa-body"><p>Updates are part of the plan. We provide a complimentary review meeting every 1–3 years to see if any updates are needed, and we are here for guidance and support throughout your life stages.</p></div>
+          </details>
+          <details class="blx-qa">
+            <summary><span>I'm not married – do I need an estate plan?</span><span class="blx-plus" aria-hidden="true"></span></summary>
+            <div class="blx-qa-body" data-blx-todo="1"><p>Paste the answer from your FAQ page here.</p></div>
+          </details>
+          <details class="blx-qa">
+            <summary><span>How can I make sure my kids don't get a big check on their 18th birthday?</span><span class="blx-plus" aria-hidden="true"></span></summary>
+            <div class="blx-qa-body" data-blx-todo="1"><p>Paste the answer from your FAQ page here.</p></div>
+          </details>
+          <details class="blx-qa">
+            <summary><span>How do I nominate legal guardians for my children?</span><span class="blx-plus" aria-hidden="true"></span></summary>
+            <div class="blx-qa-body" data-blx-todo="1"><p>Paste the answer from your FAQ page here.</p></div>
+          </details>
+          <details class="blx-qa">
+            <summary><span>Can't I just do my will online or through Legal Zoom?</span><span class="blx-plus" aria-hidden="true"></span></summary>
+            <div class="blx-qa-body" data-blx-todo="1"><p>Paste the answer from your FAQ page here.</p></div>
+          </details>
+          <details class="blx-qa">
+            <summary><span>Do you work with families in all 50 states?</span><span class="blx-plus" aria-hidden="true"></span></summary>
+            <div class="blx-qa-body" data-blx-todo="1"><p>Paste the answer from your FAQ page here.</p></div>
+          </details>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== NEWSLETTER + LOCATIONS WE SERVE ==================== -->
+  <section class="blx-section blx-band-teal">
+    <div class="blx-wrap">
+
+      <div class="blx-news blx-rev">
+        <p>We help individuals and families protect their assets and loved ones with proper estate planning. Subscribe here for relevant news and updates</p>
+        <!-- Replace action= with your mailing-list endpoint, or drop in your WP form shortcode. -->
+        <form class="blx-news-form" id="blx-newsform" method="post" action="#" novalidate>
+          <label class="blx-sr" for="blx-nl">Enter Your Email</label>
+          <input id="blx-nl" name="email" type="email" placeholder="Enter Your Email" autocomplete="email" required>
+          <button class="blx-btn blx-btn-teal" type="submit">Submit</button>
+        </form>
+      </div>
+
+      <h2 class="blx-h2 blx-rev" style="margin-top:64px;">Locations <span class="blx-accent">We Serve</span></h2>
+
+      <div class="blx-locpanel blx-rev">
+        <h3>Estate Lawyer, Wills &amp; Trusts in NY and Long Island</h3>
+        <p>If families in Queens, Long Island, Brooklyn, Bronx, and NYC and NY wish to plan for their families' well-being during unexpected life situations. Bartal Law will help with all estate planning tools, including Wills, Trusts, Power of Attorney, Healthcare Proxy, and Directives.</p>
+        <p>Bartal Law does Family Legacy Planning, Revocable Living Trusts, Irrevocable Trusts, and of course Wills. We know what this community needs because we are part of it. Whether it's preparing for the future and protecting yourself, your loved ones, and hard-earned assets, or working with our experts on Probate, Guardianship, Administration, and Estate Planning, we assist you and your family through a personalized approach to address your unique family estate planning needs.</p>
+        <p>At Bartal Law, with locations in Fresh Meadows, Queens, and Manhattan, NYC, we help provide peace of mind and the gift of legacy planning for you and your family through custom estate planning. Don't leave your family unprotected and without a solid plan. Secure your and your loved ones present and future, we are here to support you! Schedule your Estate Planning consultation today.</p>
+      </div>
+
+      <div class="blx-btnrow blx-rev">
+        <a class="blx-btn blx-btn-yellow blx-btn-lg" href="/book-a-session/">Book A Peace-Of-Mind Planning Session</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT ==================== -->
+  <section class="blx-section blx-band-grey" id="blx-contact">
+    <div class="blx-wrap blx-contact">
+
+      <div class="blx-contact-card blx-rev">
+        <div class="blx-contact-head">
+          <h2>Contact Us</h2>
+          <a class="blx-contact-tel" href="tel:+17184752115">+1 718 475 2115</a>
+          <p class="blx-contact-mail">Email: <a href="mailto:support@bartallaw.com">support@bartallaw.com</a></p>
+        </div>
+        <div class="blx-locs">
+          <h4>LOCATIONS:</h4>
+
+          <div class="blx-loc">
+            <a href="https://maps.google.com/?q=61-43+186th+St+Suite+465+Fresh+Meadows+NY+11365" target="_blank" rel="noopener">Queens/Long Island Office</a>:
+            <address>61-43 186th St., Suite 465, Fresh Meadows, NY 11365</address>
+          </div>
+
+          <div class="blx-loc">
+            <a href="https://maps.google.com/?q=43+West+43rd+St+Suite+437+New+York+NY+10036" target="_blank" rel="noopener">Manhattan/NYC Office</a>
+            <address>43 West 43rd St., Suite 437, New York, NY 10036</address>
+          </div>
+
+          <p class="blx-appt">**By Appointments</p>
+
+          <div class="blx-social">
+            <a href="https://facebook.com/" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-9h3l.5-3.5h-3.5V7.3c0-1 .3-1.7 1.8-1.7H17V2.4c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v2.7H7V13h3v9h3.5Z"/></svg></a>
+            <a href="https://twitter.com/" aria-label="Twitter" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 5.9c-.7.3-1.5.6-2.4.7.9-.5 1.5-1.3 1.8-2.3-.8.5-1.7.8-2.6 1a4.1 4.1 0 0 0-7 3.8A11.7 11.7 0 0 1 3.4 4.7a4.1 4.1 0 0 0 1.3 5.5c-.7 0-1.3-.2-1.9-.5a4.1 4.1 0 0 0 3.3 4c-.6.2-1.2.2-1.8.1a4.1 4.1 0 0 0 3.8 2.9A8.3 8.3 0 0 1 2 18.4a11.6 11.6 0 0 0 6.3 1.9c7.6 0 11.7-6.3 11.7-11.7v-.5c.8-.6 1.5-1.3 2-2.2Z"/></svg></a>
+            <a href="https://youtube.com/" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.5 7.2a2.7 2.7 0 0 0-1.9-1.9C18.9 4.8 12 4.8 12 4.8s-6.9 0-8.6.5A2.7 2.7 0 0 0 1.5 7.2 28 28 0 0 0 1 12a28 28 0 0 0 .5 4.8 2.7 2.7 0 0 0 1.9 1.9c1.7.5 8.6.5 8.6.5s6.9 0 8.6-.5a2.7 2.7 0 0 0 1.9-1.9A28 28 0 0 0 23 12a28 28 0 0 0-.5-4.8ZM9.8 15.3V8.7l5.7 3.3-5.7 3.3Z"/></svg></a>
+            <a href="https://pinterest.com/" aria-label="Pinterest" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.2-5.1s-.3-.6-.3-1.5c0-1.4.8-2.5 1.9-2.5.9 0 1.3.7 1.3 1.5 0 .9-.6 2.2-.9 3.5-.2 1 .5 1.9 1.6 1.9 1.9 0 3.3-2 3.3-4.9 0-2.6-1.8-4.4-4.4-4.4a4.6 4.6 0 0 0-4.8 4.6c0 .9.4 1.9.8 2.4.1.1.1.2.1.3l-.3 1.1c0 .2-.2.3-.4.2-1.3-.6-2.2-2.6-2.2-4.2 0-3.4 2.5-6.5 7.1-6.5 3.7 0 6.6 2.7 6.6 6.2 0 3.7-2.3 6.7-5.6 6.7-1.1 0-2.1-.6-2.5-1.3l-.7 2.6c-.2.9-.9 2.1-1.4 2.8A10 10 0 1 0 12 2Z"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="blx-map blx-rev">
+        <iframe
+          title="Map showing the Bartal Law office at 61-43 186th St Suite 465, Fresh Meadows, NY 11365"
+          src="https://www.google.com/maps?q=61-43%20186th%20St%20Ste%20465%20Fresh%20Meadows%20NY%2011365&output=embed"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== BOOK A SESSION / VIDEO ==================== -->
+  <section class="blx-section">
+    <div class="blx-wrap">
+      <h2 class="blx-h2 blx-rev"><span class="blx-accent">Book A</span> Peace-Of-Mind Planning Session</h2>
+      <p class="blx-lede blx-rev">Get empowered and educated on how to protect and plan for your family and assets from the comfort of your own home.</p>
+      <div class="blx-btnrow blx-rev">
+        <a class="blx-btn blx-btn-yellow blx-btn-lg" href="/book-a-session/">Book A Consult</a>
+      </div>
+
+      <!-- Point href at your video (YouTube/Vimeo) and drop your poster image inside. -->
+      <a class="blx-video blx-rev" href="/webinar/" aria-label="Watch the Bartal Law introduction video">
+        <span class="blx-play" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="blx-footer">
+    <div class="blx-wrap blx-footer-top">
+
+      <div>
+        <a class="blx-logo" href="/" aria-label="Bartal Law — Life &amp; Legacy — home">
+          <svg class="blx-logo-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+            <path d="M24 41S7 30.5 7 19.5C7 13.7 11.4 9 16.9 9c3 0 5.6 1.4 7.1 3.6C25.5 10.4 28.1 9 31.1 9 36.6 9 41 13.7 41 19.5 41 30.5 24 41 24 41Z"
+                  fill="none" stroke="#E7C98A" stroke-width="3.4" stroke-linejoin="round"/>
+          </svg>
+          <span class="blx-logo-txt">
+            <span class="blx-logo-name"><b>B</b>artaL Law</span>
+            <span class="blx-logo-sub">Life &amp; Legacy</span>
+          </span>
+        </a>
+        <p class="blx-footer-blurb">At Bartal Law Our Core Objective Is To Empower Individuals And Families, At All Stages Of Life, To Advocate For Themselves And Loved Ones Through Proper Planning For Their Present And Future.</p>
+        <a class="blx-btn blx-btn-blue blx-btn-lg" href="/about/">Learn More</a>
+      </div>
+
+      <nav aria-label="Footer pages">
+        <h4>Pages</h4>
+        <ul class="blx-footer-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/estate-planning/">Estate Planning</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="/contact-us/">Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Connect with Bartal Law">
+        <h4>Connecting</h4>
+        <ul class="blx-footer-links">
+          <li><a href="https://linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://facebook.com/" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="blx-footer-contact">
+        <h4>Contact Us</h4>
+        <b>Locations:</b>
+        <b>Queens/Long Island Office:</b>
+        <address>61-43 186th St., Suite 465, Fresh Meadows, NY 11365</address>
+        <b>Manhattan/NYC Office</b>
+        <address>43 West 43rd St., Suite 437, New York, NY 10036 (By Appointments)</address>
+        <p><a href="mailto:support@bartallaw.com" style="text-decoration:underline;">support@bartallaw.com</a><br>
+           <a href="tel:+17184752115"><b>718-475-2115</b></a></p>
+        <div class="blx-footer-map">
+          <iframe title="Map of the Fresh Meadows office"
+                  src="https://www.google.com/maps?q=61-43%20186th%20St%20Ste%20465%20Fresh%20Meadows%20NY%2011365&output=embed"
+                  loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="blx-wrap"><hr class="blx-footer-rule"></div>
+
+    <div class="blx-wrap">
+      <p class="blx-disclaimer"><b>Disclaimer:</b> The Information Obtained On This Website Is For General Information Purposes Only. Nothing On This Site Should Be Taken As Legal Advice For Any Individual Case Or Situation. This Information Is Not Intended To Create, And Receipt Or Viewing Does Not Constitute, An Attorney-Client Relationship. <a href="/privacy-policy/" style="color:#FFDF01;text-decoration:underline;">Privacy Policy</a> . It Is My Intent To Make This Website Accessible To All Visitors By Following WCAG 2.1 Level AA Guidelines. I Appreciate Your Patience As This Website Is Updated And Revised. If You Have Any Comments Or Suggestions On Web Accessibility Issues Relating To This Website, Please Contact Me At :- Support@Bartallaw.Com</p>
+    </div>
+
+    <div class="blx-copyright">
+      <div class="blx-wrap"><p>Bartal Law &reg; All Rights Reserved <span id="blx-year">2026</span></p></div>
+    </div>
+  </footer>
+
+  <!-- ==================== MOBILE STICKY CTA ==================== -->
+  <div class="blx-mobcta">
+    <a class="blx-btn blx-btn-outline" href="tel:+17184752115">Call</a>
+    <a class="blx-btn blx-btn-yellow" href="/book-a-session/">Book A Session</a>
+  </div>
+
+</div><!-- /#bartallaw-home-v2 -->
+
+
+<script id="blx-script">
+(function () {
+  'use strict';
+  var root = document.getElementById('bartallaw-home-v2');
+  if (!root || root.getAttribute('data-blx-init') === '1') return;
+  root.setAttribute('data-blx-init', '1');
+
+  var header = root.querySelector('#blx-header');
+  var nav    = root.querySelector('#blx-nav');
+  var burger = root.querySelector('#blx-burger');
+
+  /* ---- mobile menu ---- */
+  function closeNav() {
+    if (!nav) return;
+    nav.classList.remove('blx-open');
+    if (burger) burger.setAttribute('aria-expanded', 'false');
+  }
+
+  if (burger && nav) {
+    burger.addEventListener('click', function () {
+      var open = nav.classList.toggle('blx-open');
+      burger.setAttribute('aria-expanded', String(open));
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest('a')) closeNav();
+    });
+    document.addEventListener('click', function (e) {
+      if (!nav.classList.contains('blx-open')) return;
+      if (e.target.closest('#blx-nav') || e.target.closest('#blx-burger')) return;
+      closeNav();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeNav();
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 1080) closeNav();   /* keep in sync with the CSS breakpoint */
+    });
+  }
+
+  /* ---- header shadow on scroll ---- */
+  if (header) {
+    var onScroll = function () {
+      header.classList.toggle('blx-stuck', window.pageYOffset > 8);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* ---- smooth scroll for in-page links (offset for the sticky header) ---- */
+  root.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#blx-"]');
+    if (!a) return;
+    var target = root.querySelector(a.getAttribute('href'));
+    if (!target) return;
+    e.preventDefault();
+    closeNav();
+    var offset = header ? header.offsetHeight + 12 : 12;
+    var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
+  });
+
+  /* ---- scroll reveal ---- */
+  var items = root.querySelectorAll('.blx-rev');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!reduce && 'IntersectionObserver' in window && items.length) {
+    /* Only now do the .blx-rev elements become hidden, so a JS failure can
+       never leave the page blank. */
+    root.classList.add('blx-js');
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('blx-in');
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+
+    Array.prototype.forEach.call(items, function (el, i) {
+      el.style.transitionDelay = (i % 5) * 70 + 'ms';
+      io.observe(el);
+    });
+
+    /* Safety net: if anything is still hidden after 6s (observer never fired,
+       print, an odd embed context), show everything. */
+    window.setTimeout(function () {
+      Array.prototype.forEach.call(items, function (el) { el.classList.add('blx-in'); });
+    }, 6000);
+  }
+
+  /* ---- FAQ: one open at a time, per column ---- */
+  Array.prototype.forEach.call(root.querySelectorAll('.blx-faq > div'), function (col) {
+    var group = col.querySelectorAll('.blx-qa');
+    Array.prototype.forEach.call(group, function (d) {
+      d.addEventListener('toggle', function () {
+        if (!d.open) return;
+        Array.prototype.forEach.call(group, function (other) {
+          if (other !== d) other.open = false;
+        });
+      });
+    });
+  });
+
+  /* ---- copyright year ---- */
+  var y = root.querySelector('#blx-year');
+  if (y) y.textContent = String(new Date().getFullYear());
+})();
+</script>
+
+<!-- ============================= COPY TO HERE ============================= -->
+
+</body>
+</html>

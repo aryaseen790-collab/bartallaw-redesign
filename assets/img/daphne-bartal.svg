@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 880" width="720" height="880" role="img" aria-label="Portrait placeholder">
+  <rect width="720" height="880" fill="#E4F3F3"/>
+  <g fill="none" stroke="#148F8F" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".55">
+    <circle cx="360" cy="372" r="112"/>
+    <path d="M182 700c0-98 80-178 178-178s178 80 178 178"/>
+  </g>
+  <text x="360" y="800" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#10262B" opacity=".55">Photo placeholder</text>
+  <text x="360" y="840" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#4B5F66" opacity=".6">Replace with daphne-bartal.jpg</text>
+</svg>

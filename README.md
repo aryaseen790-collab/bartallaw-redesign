@@ -64,14 +64,14 @@ site already reads in, so the voice carries over while the headings get more
 weight and tighter tracking. Both load from Google Fonts with full fallback
 stacks, so the page still sets correctly if the import is blocked.
 
-## Colours — unchanged, sampled from your live homepage
+## Colours — sampled from your live homepage
 
 | Token | Value | Where it is used |
 |---|---|---|
-| `--blx-teal` | `#29D5C5` | announcement bar, band backgrounds, accent half of headings, footer strip |
+| `--blx-teal` | `#29D5C5` | announcement bar, band backgrounds, accent on dark grounds, footer strip |
 | `--blx-teal-dark` | `#007272` | nav, hero, footer, dark buttons, main half of headings |
 | `--blx-yellow` | `#FFDF01` | primary buttons, section rules, timeline numerals |
-| `--blx-blue` | `#1D63FF` | button labels on yellow, links, Submit button |
+| `--blx-blue` | `#1D63FF` | links on white, Submit button fill |
 | `--blx-grey` | `#F5F5F5` | alternating light band, service rows, form fields |
 | `--blx-text` | `#4A4A4A` | body copy |
 
@@ -79,17 +79,35 @@ All six are declared once at the top of the `<style>` block as CSS custom
 properties on `#bartallaw-home-v3`. Nothing below hard-codes a colour, so a
 palette change is a one-line edit.
 
-### Known contrast limits (inherited from the brand palette)
+### Contrast
 
-These come from the existing colour scheme and were left as-is rather than
-changed without asking. Each is a one-token fix if you want it:
+Three AA-safe variants were derived from the existing colours — same hues,
+darkened only where the original pairing fell short. The brand turquoise, dark
+teal and yellow themselves are untouched:
 
-- Turquoise `#29D5C5` headings on white measure about 1.8:1 — WCAG asks 3:1 for
-  large text. A slightly deeper turquoise for the light-background headings only
-  would fix it without touching the bands or buttons.
-- Blue `#1D63FF` on yellow `#FFDF01` buttons measure about 3.7:1 against a 4.5:1
-  target. Dark teal `#007272` label text on the same yellow would pass.
-- The green `support@bartallaw.com` link measures about 3.1:1.
+| Token | Value | Replaces | Used for |
+|---|---|---|---|
+| `--blx-blue-ink` | `#103EAC` | `#1D63FF` | blue text sitting on yellow or turquoise (button labels, the announcement link) |
+| `--blx-teal-on-light` | `#0F9690` | `#29D5C5` | the accent half of section headings on white / grey |
+| `--blx-green` | `#217F3B` | `#2FA84F` | the `support@bartallaw.com` link |
+
+`#1D63FF` is still the link colour on white (4.9:1) and still fills the Submit
+button. Section headings on light grounds also moved to `--blx-teal-ink`
+(`#003F40`) so the accent half still reads as a distinct second colour now that
+it is compliant, and the small eyebrow labels on turquoise bands are dark ink
+rather than white.
+
+Three known failures remain, all inherent to the brand and left for you to
+decide on:
+
+- **White heading halves on turquoise** ("Prepared For", "Happy Clients") measure
+  1.8:1. White cannot pass on `#29D5C5` — the only fixes are darkening the band
+  or dropping white text on it, both visible changes to a brand signature.
+- **The active nav item** (yellow on dark teal) measures 4.33:1 against a 4.5
+  target — a 4% miss. Using white text and letting the yellow underline mark the
+  active item would pass.
+- **The logo tagline** gold on dark teal measures 3.59:1; this goes away when the
+  real logo image replaces the text version.
 
 ## Responsive
 

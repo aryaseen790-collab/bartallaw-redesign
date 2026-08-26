@@ -49,12 +49,16 @@
   --blx-yellow:#FFDF01;
   --blx-yellow-dark:#E9CC00;
   --blx-blue:#1D63FF;
+  /* AA-safe variants of the brand colours — same hues, darkened only where
+     the original pairing fell short of WCAG contrast. See README. */
+  --blx-blue-ink:#103EAC;      /* blue text sitting on yellow or turquoise */
+  --blx-teal-on-light:#0F9690; /* accent half of headings on white / grey  */
   --blx-grey:#F5F5F5;
   --blx-line:#E4E4E4;
   --blx-text:#4A4A4A;
   --blx-white:#FFFFFF;
   --blx-star:#F79420;
-  --blx-green:#2FA84F;
+  --blx-green:#217F3B;
 
   --blx-display:'Bricolage Grotesque','Poppins','Segoe UI',Helvetica,Arial,sans-serif;
   --blx-body:'Mulish','Segoe UI',Helvetica,Arial,sans-serif;
@@ -123,15 +127,18 @@
 #bartallaw-home-v3 .blx-eyebrow::before{
   content:"";width:34px;height:4px;border-radius:2px;background:var(--blx-yellow);flex:none;
 }
-#bartallaw-home-v3 .blx-on-dark .blx-eyebrow,
-#bartallaw-home-v3 .blx-on-teal .blx-eyebrow{color:var(--blx-white);}
+#bartallaw-home-v3 .blx-on-dark .blx-eyebrow{color:var(--blx-white);}
+/* small label on the light turquoise band: dark ink, white would fail AA */
+#bartallaw-home-v3 .blx-on-teal .blx-eyebrow{color:var(--blx-teal-ink);}
 /* Any block that paints its own dark-teal ground needs the light eyebrow too,
    otherwise it inherits the dark-teal default and disappears. */
 #bartallaw-home-v3 .blx-hero .blx-eyebrow{color:#CFEFEC;}
 #bartallaw-home-v3 .blx-optin-left .blx-eyebrow{color:#BDEFEA;}
 
-#bartallaw-home-v3 .blx-h2{font-size:clamp(30px,4.6vw,56px);}
-#bartallaw-home-v3 .blx-h2 em{font-style:normal;color:var(--blx-teal);}
+/* Section headings on light grounds use the deepest teal so the accent half
+   still reads as a distinct second colour once it is AA-compliant. */
+#bartallaw-home-v3 .blx-h2{font-size:clamp(30px,4.6vw,56px);color:var(--blx-teal-ink);}
+#bartallaw-home-v3 .blx-h2 em{font-style:normal;color:var(--blx-teal-on-light);}
 #bartallaw-home-v3 .blx-on-teal .blx-h2{color:var(--blx-teal-ink);}
 #bartallaw-home-v3 .blx-on-teal .blx-h2 em{color:var(--blx-white);}
 #bartallaw-home-v3 .blx-on-dark .blx-h2 em{color:var(--blx-teal);}
@@ -156,8 +163,8 @@
 #bartallaw-home-v3 .blx-btn svg{width:17px;height:17px;flex:none;}
 #bartallaw-home-v3 .blx-btn-lg{padding:18px 36px;font-size:16.5px;}
 
-#bartallaw-home-v3 .blx-b-yellow{background:var(--blx-yellow);color:var(--blx-blue);border-color:var(--blx-yellow);box-shadow:0 8px 22px rgba(0,0,0,.16);}
-#bartallaw-home-v3 .blx-b-yellow:hover{background:var(--blx-yellow-dark);border-color:var(--blx-yellow-dark);color:var(--blx-blue);}
+#bartallaw-home-v3 .blx-b-yellow{background:var(--blx-yellow);color:var(--blx-blue-ink);border-color:var(--blx-yellow);box-shadow:0 8px 22px rgba(0,0,0,.16);}
+#bartallaw-home-v3 .blx-b-yellow:hover{background:var(--blx-yellow-dark);border-color:var(--blx-yellow-dark);color:var(--blx-blue-ink);}
 #bartallaw-home-v3 .blx-b-teal{background:var(--blx-teal-dark);color:var(--blx-white);border-color:var(--blx-teal-dark);}
 #bartallaw-home-v3 .blx-b-teal:hover{background:var(--blx-teal-deep);border-color:var(--blx-teal-deep);color:var(--blx-white);}
 #bartallaw-home-v3 .blx-b-blue{background:var(--blx-blue);color:var(--blx-white);border-color:var(--blx-blue);}
@@ -181,7 +188,7 @@
   letter-spacing:.09em;text-transform:uppercase;color:var(--blx-teal-ink);
 }
 #bartallaw-home-v3 .blx-topbar a{
-  color:var(--blx-blue);text-decoration:underline;text-underline-offset:3px;
+  color:var(--blx-blue-ink);text-decoration:underline;text-underline-offset:3px;
 }
 
 /* =====================================================================

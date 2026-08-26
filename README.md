@@ -4,36 +4,39 @@
 external dependencies except the Google Fonts import and the two Google Maps
 iframes.
 
-## Embedding in WordPress
+## Three files
 
-Open the file and copy everything between the two markers:
+| File | Paste into | Carries |
+|---|---|---|
+| `header.html` | header area, above the body | **all the CSS**, announcement bar, logo, nav + Services dropdown |
+| `body.html` | the homepage content | every page section |
+| `footer.html` | footer area, below the body | footer, mobile CTA bar, **all the JavaScript** |
 
-```
-<!-- ============================ COPY FROM HERE ============================ -->
-   ... <style> + markup + <script> ...
-<!-- ============================= COPY TO HERE ============================= -->
-```
+Order matters: the CSS lives in the header block because it loads first, and
+the JS lives in the footer block because it loads last. `bartallaw-homepage.html`
+is the three concatenated, for previewing in a browser.
 
-Paste that into a single **Custom HTML** block (Gutenberg) or an **HTML widget**
-(Elementor) on the homepage. Nothing else is required.
+Each block is its own `.blx-scope` root (`#blx-header`, `#blx-body`,
+`#blx-footer`), so no unclosed tags span the blocks and WordPress cannot break
+them apart.
 
-You can also open the file directly in a browser to preview it standalone.
+## Everything now comes from the live site
 
-## Why it will not fight your theme
+Taken from the saved page you supplied:
 
-- Everything is wrapped in `#bartallaw-home-v3`.
-- Every class and id is prefixed `blx-` / `#blx-`.
-- **Every CSS rule is scoped to `#bartallaw-home-v3`.** There is no `body`,
-  `html`, or bare-element selector anywhere, so the block cannot leak styles
-  into the rest of the site, and the id gives it enough specificity that the
-  theme cannot leak in.
-- The JS is an IIFE that only queries inside the root element, and it guards
-  against double-initialisation with `data-blx-init`.
-- The scroll-reveal animation is progressive enhancement: the hidden state is
-  applied only after JS adds `.blx-js`, plus a 6-second failsafe. If JS is
-  blocked or errors, the page still renders fully — it never goes blank.
-- The service tabs are pure CSS (hidden radio inputs), so they work with JS off
-  and are keyboard-navigable with the arrow keys.
+- **Logos** — real header and footer logo images
+- **Nav** — the real five items plus the ten-item Services dropdown, real URLs
+- **CTAs** — the real Calendly booking link and the Gravity Legal payment link
+- **About photo** — the real `IMG_7511` image with its original alt text
+- **Associations** — all eleven real logo images (ARAG, WealthCounsel, Avvo,
+  Suffolk County Bar, AARP, NYSBA, ABA, NYC Bar, Estate Planning Council,
+  NYC Courts, NAELA)
+- **Reviews** — all **six** Google reviews in full, with the real reviewer
+  avatars and links to their Google profiles
+- **FAQ** — all 24 questions with their **real answers** (previously placeholders)
+- **Video** — the real self-hosted `video2.mp4` with its real poster frame
+- **Fonts** — Jost and Montserrat, the fonts the live site uses
+- **Contact** — `#154FC1` office-link blue, matching the live page
 
 ## Layout
 

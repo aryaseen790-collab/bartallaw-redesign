@@ -21,9 +21,9 @@ You can also open the file directly in a browser to preview it standalone.
 
 ## Why it will not fight your theme
 
-- Everything is wrapped in `#bartallaw-home-v2`.
+- Everything is wrapped in `#bartallaw-home-v3`.
 - Every class and id is prefixed `blx-` / `#blx-`.
-- **Every CSS rule is scoped to `#bartallaw-home-v2`.** There is no `body`,
+- **Every CSS rule is scoped to `#bartallaw-home-v3`.** There is no `body`,
   `html`, or bare-element selector anywhere, so the block cannot leak styles
   into the rest of the site, and the id gives it enough specificity that the
   theme cannot leak in.
@@ -32,40 +32,84 @@ You can also open the file directly in a browser to preview it standalone.
 - The scroll-reveal animation is progressive enhancement: the hidden state is
   applied only after JS adds `.blx-js`, plus a 6-second failsafe. If JS is
   blocked or errors, the page still renders fully — it never goes blank.
+- The service tabs are pure CSS (hidden radio inputs), so they work with JS off
+  and are keyboard-navigable with the arrow keys.
 
-## Colours — sampled from your live homepage
+## Layout
+
+Rebuilt around asymmetric two-column sections rather than centred stacks:
+
+| Section | Treatment |
+|---|---|
+| Hero | Split on dark teal — headline and CTAs left, the three service tiers as tappable shortcuts right, credential strip underneath |
+| Intro | Heading and buttons left, the two paragraphs right |
+| Services | Tabbed panel (Emergencies / Planning / Legacy) in a white card that overlaps the turquoise band — replaces three uneven cards |
+| About | Portrait with an offset yellow block behind it, copy and credential chips right |
+| Associations | Continuous scrolling rail, pauses on hover |
+| Process | Sticky heading left, vertical numbered timeline with a connecting rail right |
+| Commitments | Dark teal band, numbered two-column grid |
+| Opt-in | Dark teal panel and form card fused into one rounded unit |
+| Reviews | Heading left, horizontal snap-scroll rail right |
+| FAQ | Two columns, one open at a time per column |
+| Contact | Three cards (call/email, each office) above a full-width map |
+| Book | Video card overlapping from the dark band into the turquoise newsletter band |
+
+Recurring devices: a short yellow rule before every section label, a yellow
+underline on the active nav item, and yellow numerals on dark teal.
+
+## Typography
+
+Bricolage Grotesque for display, Mulish for body — Mulish is what the current
+site already reads in, so the voice carries over while the headings get more
+weight and tighter tracking. Both load from Google Fonts with full fallback
+stacks, so the page still sets correctly if the import is blocked.
+
+## Colours — unchanged, sampled from your live homepage
 
 | Token | Value | Where it is used |
 |---|---|---|
 | `--blx-teal` | `#29D5C5` | announcement bar, band backgrounds, accent half of headings, footer strip |
-| `--blx-teal-dark` | `#007272` | nav bar, footer, dark pill buttons, main half of headings |
-| `--blx-yellow` | `#FFDF01` | primary pill buttons, step number rings, footer rule |
+| `--blx-teal-dark` | `#007272` | nav, hero, footer, dark buttons, main half of headings |
+| `--blx-yellow` | `#FFDF01` | primary buttons, section rules, timeline numerals |
 | `--blx-blue` | `#1D63FF` | button labels on yellow, links, Submit button |
-| `--blx-grey` | `#F5F5F5` | alternating light band, review cards |
+| `--blx-grey` | `#F5F5F5` | alternating light band, service rows, form fields |
 | `--blx-text` | `#4A4A4A` | body copy |
 
 All six are declared once at the top of the `<style>` block as CSS custom
-properties on `#bartallaw-home-v2`. Nothing below hard-codes a colour, so a
+properties on `#bartallaw-home-v3`. Nothing below hard-codes a colour, so a
 palette change is a one-line edit.
+
+### Known contrast limits (inherited from the brand palette)
+
+These come from the existing colour scheme and were left as-is rather than
+changed without asking. Each is a one-token fix if you want it:
+
+- Turquoise `#29D5C5` headings on white measure about 1.8:1 — WCAG asks 3:1 for
+  large text. A slightly deeper turquoise for the light-background headings only
+  would fix it without touching the bands or buttons.
+- Blue `#1D63FF` on yellow `#FFDF01` buttons measure about 3.7:1 against a 4.5:1
+  target. Dark teal `#007272` label text on the same yellow would pass.
+- The green `support@bartallaw.com` link measures about 3.1:1.
 
 ## Responsive
 
 | Range | Behaviour |
 |---|---|
-| > 1080px | full horizontal nav, 3-up cards, 3+2 process steps, 4-up reviews, 2-column FAQ |
-| ≤ 1080px | nav collapses to the burger menu, cards stack, 2-up steps and reviews, single-column FAQ, form stacks |
-| ≤ 600px | single column throughout, full-width buttons, stacked newsletter form, sticky Call / Book bar pinned to the bottom |
+| > 1080px | full horizontal nav, split hero, 3-up service rows, sticky process heading, 2-column FAQ |
+| ≤ 1080px | nav collapses to the burger, hero stacks, 2-up service rows, timeline goes full width, single-column FAQ, opt-in stacks, sticky Call / Book bar appears |
+| ≤ 680px | tabs stack vertically, single-column service rows, single-column contact cards |
+| ≤ 520px | full-width buttons, single-column form, timeline rail hidden, single-column footer |
 
 Verified with no horizontal overflow and no JS errors at 320, 390, 768, 1024,
 1200 and 1440px.
 
 ## Before it goes live — replace these
 
-1. **Hero background image.** The hero currently uses a sky-coloured CSS
-   gradient. Put your "PLAN AHEAD" photo back by editing the inline
-   `style="background-image: ..."` on `<section class="blx-hero">` — keep the
-   dark gradient layer in front of the `url()` so the white headline stays
-   readable.
+1. **Hero background image.** The hero is currently dark teal with a soft
+   turquoise arc. To use the "PLAN AHEAD" photo, add it as the first background
+   layer on `<section class="blx-hero">` — the exact snippet is in the comment
+   directly above that tag. Keep the dark gradient in front of the `url()` so
+   the white headline stays readable.
 2. **Daphne's photo.** Replace the `.blx-about-ph` placeholder div with the
    commented-out `<img>` immediately above it and point `src` at your media URL.
 3. **FAQ answers.** Your homepage keeps every answer collapsed, so the PDF did
@@ -80,8 +124,8 @@ Verified with no horizontal overflow and no JS errors at 320, 390, 768, 1024,
 5. **Forms.** The "Learn About Your Options" form and the newsletter form both
    post to `#`. Point `action=` at your handler, or replace each `<form>` with
    your Contact Form 7 / Gravity Forms shortcode.
-6. **Association logos.** Currently text names. Swap the `<li>` contents for
-   `<img>` tags when you have the logo files.
+6. **Association logos.** Currently text names, listed twice so the rail scrolls
+   seamlessly. Swap the `<li>` contents for `<img>` tags in **both** lists.
 7. **Video.** The play-button block links to `/webinar/`. Point it at the real
    video and drop a poster `<img>` inside the `<a class="blx-video">`.
 8. **Nav / footer URLs.** Written as `/about/`, `/services/`, `/book-a-session/`
@@ -89,6 +133,7 @@ Verified with no horizontal overflow and no JS errors at 320, 390, 768, 1024,
 
 ## Accessibility
 
-Visible focus rings, `aria-expanded` on the burger, Escape closes the menu,
-labelled form fields (visually hidden labels), `aria-label` on the star ratings
-and map iframes, and all motion disabled under `prefers-reduced-motion`.
+Visible focus rings (including on the CSS-only tabs), `aria-expanded` on the
+burger, Escape closes the menu, visible labels on every form field, `aria-label`
+on the star ratings, the review rail and the map iframes, and all motion —
+reveals and the association marquee — disabled under `prefers-reduced-motion`.

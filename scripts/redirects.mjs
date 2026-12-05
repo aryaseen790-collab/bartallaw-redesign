@@ -18,3 +18,16 @@ export const redirects = {
   '/home/': '/',
   '/about-2/': '/',
 };
+
+// WordPress-wide addresses (archives, feeds, uploaded files). Only written to public/_redirects.
+export const patterns = [
+  ['/wp-content/uploads/*', '/images/wp/:splat'],
+  ['/feed/', '/news-links/'],
+  ['/feed', '/news-links/'],
+  ['/comments/feed/', '/news-links/'],
+  ['/*/feed/', '/:splat/'],
+  ['/category/*', '/news-links/'],
+  ['/tag/*', '/news-links/'],
+  ['/author/*', '/about/'],
+  ['/page/*', '/news-links/'],
+];

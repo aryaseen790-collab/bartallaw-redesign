@@ -14,3 +14,12 @@
 /blog/ /news-links/ 301
 /home/ / 301
 /about-2/ / 301
+/wp-content/uploads/* /images/wp/:splat 301
+/feed/ /news-links/ 301
+/feed /news-links/ 301
+/comments/feed/ /news-links/ 301
+/*/feed/ /:splat/ 301
+/category/* /news-links/ 301
+/tag/* /news-links/ 301
+/author/* /about/ 301
+/page/* /news-links/ 301

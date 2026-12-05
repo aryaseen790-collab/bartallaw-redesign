@@ -21,6 +21,6 @@ readingMinutes: 2
  <p>● <strong>Find legal guidance</strong>: The attorneys at <a href="https://www.instagram.com/bartal_law" target="_blank" rel="noopener">Bartal Law Life &amp; Legacy Planning</a> are here to ensure your updated will and trust are valid and legally sound, and are according to your wishes and in light of changing laws. We are here for you throughout life natural changes. Professional legal guidance can help you navigate complex legal requirements and ensure your wishes are accurately reflected in your estate plan.</p>
  <h3><a href="/estate-planning-services-in-new-york/">Update Your Will and Trust</a></h3>
  <p><strong>Do you have a will or Trust that is more than 3 years old?</strong> It’s a good practice to revisit it!</p>
- <p>Start by booking a <strong><a href="https://calendly.com/bartallaw/peace-of-mind-planning-session" target="_blank" rel="noopener">Peace of Mind Planning Session</a></strong><strong>. </strong>We will review your current estate planning documents and give our recommendations if we believe updates are warranted.</p>
- <p><strong>Book your session <a href="https://calendly.com/bartallaw/peace-of-mind-planning-session" target="_blank" rel="noopener">HERE</a>.</strong></p>
+ <p>Start by booking a <strong><a href="/book-a-session/">Peace of Mind Planning Session</a></strong><strong>. </strong>We will review your current estate planning documents and give our recommendations if we believe updates are warranted.</p>
+ <p><strong>Book your session <a href="/book-a-session/">HERE</a>.</strong></p>
  <p><strong>Mention this blog and we’ll waive the $450 session fee!</strong></p>

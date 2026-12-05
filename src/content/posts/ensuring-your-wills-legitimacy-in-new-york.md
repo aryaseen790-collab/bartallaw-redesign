@@ -7,7 +7,7 @@ imageAlt: "Ensuring Your Will’s Legitimacy in New York"
 readingMinutes: 3
 ---
 
-<p>Is your will legitimate? Learn about ensuring the legitimacy of your will in New York, common pitfalls to avoid, and the role of witnesses. Get professional guidance from <a href="/">Bartal Law Life &amp; Legacy Planning</a> for peace of mind. <a href="https://calendly.com/bartallaw/peace-of-mind-planning-session" target="_blank" rel="noopener">Book a consultation today</a>!</p>
+<p>Is your will legitimate? Learn about ensuring the legitimacy of your will in New York, common pitfalls to avoid, and the role of witnesses. Get professional guidance from <a href="/">Bartal Law Life &amp; Legacy Planning</a> for peace of mind. <a href="/book-a-session/">Book a consultation today</a>!</p>
    <h3>Is My Will Legit? Ensuring Your Will’s Legitimacy in New York</h3>
  <p>Creating a will is a crucial step in ensuring that your assets are distributed according to your wishes after you pass away. However, simply having a will is not enough to guarantee its legitimacy. In New York, there are specific requirements and potential pitfalls that could invalidate your will if not addressed properly.</p>
  <h3>Let’s explore some common issues and steps you can take to ensure that your will remains legitimate.</h3>
@@ -27,4 +27,4 @@ readingMinutes: 3
   <h3>Seeking Professional Guidance?</h3>
  <p>Navigating the intricacies of will legitimacy in New York can be challenging, but you don’t have to do it alone. The experienced attorneys at <strong><a href="/">Bartal Law Life &amp; Legacy Planning</a></strong> are here to help. With our knowledge and expertise in estate planning law, we can guide you through the process of creating a legitimate and enforceable will that protects your assets and wishes.</p>
   <h4>Ready to ensure the legitimacy of your will? Schedule a free 15-minute online consultation with <a href="/about/">Bartal Law Life &amp; Legacy Planning</a> today for expert guidance and peace of mind. Don’t leave the future of your assets and loved ones to chance.</h4>
-  <h4><a href="https://calendly.com/bartallaw/peace-of-mind-planning-session" target="_blank" rel="noopener">Book your consultation now</a>!</h4>
+  <h4><a href="/book-a-session/">Book your consultation now</a>!</h4>

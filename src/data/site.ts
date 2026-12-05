@@ -8,13 +8,20 @@ export const site = {
   phone: '+1 718 475 2115',
   phoneHref: 'tel:+17184752115',
   email: 'support@bartallaw.com',
+  // Calendly is offered only AFTER someone has sent the site's own request form (on /thank-you/),
+  // with their details and lead source passed along, so every booking is still traceable.
   bookingUrl: 'https://calendly.com/bartallaw/peace-of-mind-planning-session',
   chatUrl: 'https://calendly.com/bartallaw/15min',
-  // Contact form: paste a form-service endpoint here (e.g. Formspree "https://formspree.io/f/xxxx"
-  // or Web3Forms "https://api.web3forms.com/submit"). Left empty, the form opens the visitor's
-  // email app with the message filled in, addressed to `email`.
-  formEndpoint: '',
-  formAccessKey: '', // Web3Forms only: the public access key
+  // Where the enquiry forms deliver. Each enquiry arrives by email with its lead source attached.
+  //  - 'formsubmit': works with no sign-up. The FIRST enquiry sends a one-time "Activate form"
+  //    email to `email` (support@): click it once, then every enquiry is delivered.
+  //  - 'web3forms': get a free access key at web3forms.com and paste it in `web3formsKey`.
+  //  - 'formspree': paste your form endpoint (https://formspree.io/f/xxxx) in `formspreeEndpoint`.
+  form: {
+    provider: 'formsubmit' as 'formsubmit' | 'web3forms' | 'formspree',
+    web3formsKey: '',
+    formspreeEndpoint: '',
+  },
   social: {
     instagram: 'https://www.instagram.com/bartal_law/',
     facebook: 'https://www.facebook.com/profile.php?id=100095697904985',

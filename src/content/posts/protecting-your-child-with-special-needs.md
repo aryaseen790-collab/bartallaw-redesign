@@ -42,4 +42,4 @@ readingMinutes: 4
     <h2>Your life insurance policy could quietly undermine your child’s benefits.</h2>
   <a href="/life-insurance-and-estate-planning/" class="btn btn--dark">See How It Works</a>      <h2>Next Steps</h2>
  <p>We can help. If you’re ready to get started on your planning, begin by booking a Peace of Mind Planning Session. We’ll answer your questions, go over your options, and talk about our flat fees. Mention this blog and we’ll waive the $350 session fee.</p>
-  <a href="https://calendly.com/bartallaw/peace-of-mind-planning-session" class="btn btn--dark" target="_blank" rel="noopener">Schedule A Free Consultation</a>
+  <a href="/book-a-session/" class="btn btn--dark">Schedule A Free Consultation</a>

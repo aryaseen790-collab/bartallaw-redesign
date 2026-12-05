@@ -1,0 +1,422 @@
+---
+// The site's own enquiry form. "booking" is a 3-step session request; "message" is a single-step
+// contact form. Both attach the lead source (see src/scripts/attribution.ts) and deliver through the
+// provider set in src/data/site.ts, then send the visitor to /thank-you/.
+import { site } from '../data/site';
+
+interface Props { variant?: 'booking' | 'message'; id?: string }
+const { variant = 'booking', id = 'request' } = Astro.props;
+const booking = variant === 'booking';
+
+const sessions = [
+  { value: 'planning', label: 'Peace-of-Mind Planning Session', meta: '60 min · Zoom', text: 'Learn which documents your family needs, get your questions answered and hear our flat-fee pricing.' },
+  { value: 'intro', label: '15-minute intro call', meta: 'Free · phone or Zoom', text: 'A quick conversation to see whether a full planning session is right for you.' },
+  { value: 'question', label: 'I have a question', meta: 'Reply by email or phone', text: 'Not ready to meet yet? Ask us anything and we’ll point you in the right direction.' },
+];
+const topics = [
+  { label: 'Wills & trusts', slug: 'wills-and-trusts-services-in-new-york' },
+  { label: 'A complete estate plan', slug: 'estate-planning-services-in-new-york' },
+  { label: 'Medicaid planning', slug: 'medicaid-planning-services' },
+  { label: 'Asset protection', slug: 'nyc-asset-protection-lawyer-services' },
+  { label: 'Probate / settling an estate', slug: 'probate-services' },
+  { label: 'Power of attorney', slug: 'power-of-attorney' },
+  { label: 'Health care proxy', slug: 'healthcare-proxy' },
+  { label: 'Guardianship', slug: 'guardianship-services' },
+  { label: 'Business succession', slug: 'business-succession-planning' },
+  { label: 'Not sure yet', slug: '' },
+];
+const planFor = ['Myself', 'Me and my spouse / partner', 'A parent or relative', 'My business'];
+const areas = ['Queens', 'Manhattan', 'Brooklyn', 'The Bronx', 'Staten Island', 'Nassau County', 'Suffolk County', 'Westchester', 'Elsewhere in New York', 'Outside New York'];
+const times = ['Weekday mornings', 'Weekday afternoons', 'Weekday evenings', 'I’m flexible'];
+const meet = ['Zoom', 'Phone', 'In person, Queens', 'In person, Manhattan'];
+const heard = ['Google search', 'Google Maps / reviews', 'Friend or family referral', 'Referral from an accountant, advisor or attorney', 'Facebook / Instagram', 'LinkedIn', 'Seminar or event', 'AI assistant (ChatGPT, etc.)', 'Other'];
+const steps = booking ? ['What you need', 'About you', 'Final details'] : ['Your message'];
+---
+<form
+  class:list={['lf', `lf--${variant}`]}
+  id={id}
+  data-lead-form={variant}
+  data-provider={site.form.provider}
+  data-to={site.email}
+  data-phone={site.phone}
+  data-w3f={site.form.web3formsKey}
+  data-fsp={site.form.formspreeEndpoint}
+  novalidate
+>
+  {booking && (
+    <ol class="lf__steps" aria-label="Form progress">
+      {steps.map((s, i) => (
+        <li class:list={['lf__step', { 'is-current': i === 0 }]} data-step-marker={i}>
+          <span class="lf__step-num" aria-hidden="true">{i + 1}</span>
+          <span class="lf__step-label">{s}</span>
+        </li>
+      ))}
+      <li class="lf__steps-bar" aria-hidden="true"><span data-progress></span></li>
+    </ol>
+  )}
+
+  <div class="lf__viewport">
+    {booking && (
+      <fieldset class="lf__panel is-active" data-step="0">
+        <legend class="sr-only">Step 1 of 3: What you need</legend>
+        <p class="lf__q" id={`${id}-session`}>What would you like to book?</p>
+        <div class="lf__sessions" role="radiogroup" aria-labelledby={`${id}-session`}>
+          {sessions.map((s, i) => (
+            <label class="lf__card">
+              <input type="radio" name="session" value={s.value} checked={i === 0} required />
+              <span class="lf__card-body">
+                <span class="lf__card-meta">{s.meta}</span>
+                <strong>{s.label}</strong>
+                <span class="lf__card-text">{s.text}</span>
+              </span>
+              <span class="lf__tick" aria-hidden="true"></span>
+            </label>
+          ))}
+        </div>
+
+        <p class="lf__q" id={`${id}-topics`}>What can we help with? <em>Choose any that apply</em></p>
+        <div class="lf__chips" role="group" aria-labelledby={`${id}-topics`}>
+          {topics.map((t) => (
+            <label class="lf__chip"><input type="checkbox" name="topics" value={t.label} data-slug={t.slug} /><span>{t.label}</span></label>
+          ))}
+        </div>
+
+        <p class="lf__q" id={`${id}-for`}>Who is the plan for?</p>
+        <div class="lf__chips" role="radiogroup" aria-labelledby={`${id}-for`}>
+          {planFor.map((p) => (
+            <label class="lf__chip"><input type="radio" name="plan_for" value={p} /><span>{p}</span></label>
+          ))}
+        </div>
+      </fieldset>
+    )}
+
+    <fieldset class:list={['lf__panel', { 'is-active': !booking }]} data-step={booking ? 1 : 0}>
+      <legend class="sr-only">{booking ? 'Step 2 of 3: About you' : 'Your details'}</legend>
+      <div class="lf__row">
+        <label class="lf__field"><span>First name</span><input name="first_name" autocomplete="given-name" required /></label>
+        <label class="lf__field"><span>Last name</span><input name="last_name" autocomplete="family-name" required /></label>
+      </div>
+      <div class="lf__row">
+        <label class="lf__field"><span>Email</span><input name="email" type="email" autocomplete="email" inputmode="email" required /></label>
+        <label class="lf__field"><span>Phone {!booking && <em>(optional)</em>}</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required={booking} /></label>
+      </div>
+      {booking ? (
+        <>
+          <p class="lf__q" id={`${id}-contact`}>How should we reach you?</p>
+          <div class="lf__chips" role="radiogroup" aria-labelledby={`${id}-contact`}>
+            {['Phone call', 'Email', 'Text message'].map((c, i) => (
+              <label class="lf__chip"><input type="radio" name="contact_by" value={c} checked={i === 0} /><span>{c}</span></label>
+            ))}
+          </div>
+          <label class="lf__field"><span>Where do you live?</span>
+            <select name="area" autocomplete="off">
+              <option value="">Choose one</option>
+              {areas.map((a) => <option>{a}</option>)}
+            </select>
+          </label>
+        </>
+      ) : (
+        <>
+          <label class="lf__field"><span>What is it about?</span>
+            <select name="topics" required>
+              <option value="">Choose one</option>
+              {topics.map((t) => <option data-slug={t.slug}>{t.label}</option>)}
+              <option>Seminar or speaking request</option>
+              <option>Something else</option>
+            </select>
+          </label>
+          <label class="lf__field"><span>Your message</span><textarea name="message" rows="5" required></textarea></label>
+          <label class="lf__field"><span>How did you hear about us? <em>(optional)</em></span>
+            <select name="heard_about"><option value="">Choose one</option>{heard.map((h) => <option>{h}</option>)}</select>
+          </label>
+        </>
+      )}
+    </fieldset>
+
+    {booking && (
+      <fieldset class="lf__panel" data-step="2">
+        <legend class="sr-only">Step 3 of 3: Final details</legend>
+        <p class="lf__q" id={`${id}-times`}>When suits you best?</p>
+        <div class="lf__chips" role="group" aria-labelledby={`${id}-times`}>
+          {times.map((t) => <label class="lf__chip"><input type="checkbox" name="best_times" value={t} /><span>{t}</span></label>)}
+        </div>
+        <p class="lf__q" id={`${id}-meet`}>How would you like to meet?</p>
+        <div class="lf__chips" role="radiogroup" aria-labelledby={`${id}-meet`}>
+          {meet.map((m, i) => <label class="lf__chip"><input type="radio" name="meeting" value={m} checked={i === 0} /><span>{m}</span></label>)}
+        </div>
+        <label class="lf__field"><span>Anything you’d like us to know? <em>(optional)</em></span>
+          <textarea name="message" rows="4" placeholder="For example: we have two young children and own a home in Queens."></textarea>
+        </label>
+        <label class="lf__field"><span>How did you hear about us?</span>
+          <select name="heard_about" required><option value="">Choose one</option>{heard.map((h) => <option>{h}</option>)}</select>
+        </label>
+      </fieldset>
+    )}
+  </div>
+
+  <label class="lf__hp" aria-hidden="true">Leave this empty<input name="company_website" tabindex="-1" autocomplete="off" /></label>
+
+  <div class="lf__foot">
+    <label class="lf__consent" data-final hidden={booking}>
+      <input type="checkbox" name="consent" required />
+      <span>I understand this form doesn’t create an attorney-client relationship, and I won’t include confidential details. Bartal Law may contact me about my request.</span>
+    </label>
+    <div class="lf__actions">
+      {booking && <button type="button" class="btn btn--ghost lf__back" data-back hidden>Back</button>}
+      {booking && <button type="button" class="btn btn--dark" data-next>Continue</button>}
+      <button type="submit" class="btn btn--primary" data-submit hidden={booking}>{booking ? 'Send my request' : 'Send message'}</button>
+    </div>
+    <p class="lf__status" role="status" aria-live="polite" data-status></p>
+    <p class="lf__alt">Prefer to talk now? Call <a href={site.phoneHref}>{site.phone}</a></p>
+  </div>
+</form>
+
+<style>
+  .lf { display: grid; gap: 1.25rem; }
+  .lf__steps { list-style: none; margin: 0 0 .25rem; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; position: relative; }
+  .lf__step { display: flex; align-items: center; gap: .55rem; font-weight: 600; font-size: .9rem; color: var(--text-muted); }
+  .lf__step-num { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--line); background: var(--white); font-family: var(--font-display); font-size: .85rem; transition: background .3s, border-color .3s, color .3s, transform .3s; }
+  .lf__step.is-current { color: var(--blue-teal); }
+  .lf__step.is-current .lf__step-num { border-color: var(--turquoise); color: var(--blue-teal); transform: scale(1.08); box-shadow: 0 0 0 5px rgba(41,213,197,.2); }
+  .lf__step.is-done .lf__step-num { background: var(--blue-teal); border-color: var(--blue-teal); color: var(--white); }
+  .lf__steps-bar { grid-column: 1 / -1; height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; margin-top: .35rem; }
+  .lf__steps-bar span { display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(.3333); background: linear-gradient(90deg, var(--turquoise), var(--blue-teal)); transition: transform .5s var(--ease-out); }
+
+  .lf__viewport { position: relative; perspective: 1400px; }
+  .lf__panel { border: 0; margin: 0; padding: 0; min-width: 0; display: none; gap: 1rem; }
+  .lf__panel.is-active { display: grid; animation: lf-in .55s var(--ease-out) both; }
+  .lf__panel.is-back { animation-name: lf-in-back; }
+  @keyframes lf-in { from { opacity: 0; transform: translateX(40px) rotateY(-10deg); } to { opacity: 1; transform: none; } }
+  @keyframes lf-in-back { from { opacity: 0; transform: translateX(-40px) rotateY(10deg); } to { opacity: 1; transform: none; } }
+
+  .lf__q { margin: .4rem 0 -.25rem; font-family: var(--font-display); font-weight: 700; color: var(--blue-teal); }
+  .lf__q em, .lf__field em { font-family: var(--font-body); font-style: normal; font-weight: 400; font-size: .85rem; color: var(--text-muted); }
+
+  .lf__sessions { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+  .lf__card { position: relative; display: block; cursor: pointer; }
+  .lf__card input, .lf__chip input { position: absolute; opacity: 0; pointer-events: none; }
+  .lf__card-body { display: grid; gap: .3rem; height: 100%; padding: 1rem 1.1rem 1.1rem; border-radius: 16px; border: 1.5px solid var(--line); background: var(--white); transition: border-color .2s, box-shadow .2s, transform .25s; }
+  .lf__card:hover .lf__card-body { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .lf__card-meta { padding-right: 1.6rem; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); }
+  .lf__card strong { font-family: var(--font-display); color: var(--blue-teal); line-height: 1.25; padding-right: 1.5rem; }
+  .lf__card-text { font-size: .86rem; color: var(--text-muted); line-height: 1.45; }
+  .lf__tick { position: absolute; top: .9rem; right: .9rem; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line); background: var(--white); transition: all .2s; }
+  .lf__card input:checked ~ .lf__card-body { border-color: var(--turquoise); background: linear-gradient(160deg, var(--white), var(--turquoise-tint)); box-shadow: 0 18px 40px -28px rgba(11,110,138,.7); }
+  .lf__card input:checked ~ .lf__tick { border-color: var(--blue-teal); background: var(--blue-teal); box-shadow: inset 0 0 0 4px var(--white); }
+  .lf__card input:focus-visible ~ .lf__card-body, .lf__chip input:focus-visible + span { outline: 3px solid var(--link); outline-offset: 2px; }
+
+  .lf__chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .lf__chip { position: relative; cursor: pointer; }
+  .lf__chip span { display: inline-flex; align-items: center; gap: .4rem; padding: .5rem .95rem; border-radius: 999px; border: 1.5px solid var(--line); background: var(--white); font-size: .9rem; font-weight: 500; color: var(--text); transition: background .2s, border-color .2s, color .2s, transform .2s; }
+  .lf__chip:hover span { border-color: rgba(11,110,138,.35); transform: translateY(-1px); }
+  .lf__chip input:checked + span { background: var(--blue-teal); border-color: var(--blue-teal); color: var(--white); }
+  .lf__chip input[type="checkbox"]:checked + span::before { content: '✓'; font-weight: 700; }
+
+  .lf__row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .lf__field { display: grid; gap: .35rem; font-weight: 600; font-size: .95rem; color: var(--blue-teal); }
+  .lf__field input, .lf__field textarea, .lf__field select {
+    font: inherit; font-weight: 400; color: var(--text); padding: .85rem 1rem; border-radius: 12px; border: 1.5px solid rgba(11,110,138,.2); background: var(--white); width: 100%;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .lf__field select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--blue-teal) 50%), linear-gradient(135deg, var(--blue-teal) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 2.5rem; }
+  .lf__field input:focus, .lf__field textarea:focus, .lf__field select:focus { outline: none; border-color: var(--turquoise); box-shadow: 0 0 0 4px rgba(41,213,197,.25); }
+  .lf :global(.is-invalid) { border-color: #D93025 !important; }
+  .lf__chips.is-invalid span { border-color: #D93025; }
+
+  .lf__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .lf__foot { display: grid; gap: .9rem; padding-top: .25rem; }
+  .lf__consent { display: grid; grid-template-columns: auto 1fr; gap: .65rem; align-items: start; font-size: .86rem; color: var(--text-muted); cursor: pointer; }
+  .lf__consent input { width: 18px; height: 18px; margin-top: .15rem; accent-color: var(--blue-teal); }
+  .lf__consent.is-invalid span { color: #D93025; }
+  .lf__actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+  .lf__actions [data-next], .lf__actions [data-submit] { margin-left: auto; }
+  .lf--message .lf__actions [data-submit] { margin-left: 0; }
+  .lf__actions [hidden], .lf [hidden] { display: none !important; }
+  .lf__status { margin: 0; font-weight: 600; min-height: 1.2em; }
+  .lf__status.is-err { color: #D93025; }
+  .lf__status.is-ok { color: #137333; }
+  .lf__alt { margin: 0; font-size: .88rem; color: var(--text-muted); }
+  .lf [aria-busy="true"] { opacity: .7; pointer-events: none; }
+
+  @media (max-width: 760px) {
+    .lf__sessions { grid-template-columns: 1fr; }
+    .lf__step-label { font-size: .78rem; }
+  }
+  @media (max-width: 560px) {
+    .lf__row { grid-template-columns: 1fr; }
+    .lf__step { flex-direction: column; align-items: flex-start; gap: .3rem; }
+    .lf__actions .btn { flex: 1; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { .lf__panel.is-active { animation: none; } }
+</style>
+
+<script>
+  import { getAttribution, reportConversion } from '../scripts/attribution';
+
+  const LABELS: Record<string, string> = {
+    planning: 'Peace-of-Mind Planning Session (60 min)',
+    intro: '15-minute intro call',
+    question: 'A question',
+  };
+
+  document.querySelectorAll<HTMLFormElement>('[data-lead-form]').forEach((form) => {
+    const variant = form.dataset.leadForm!;
+    const panels = [...form.querySelectorAll<HTMLElement>('[data-step]')];
+    const markers = [...form.querySelectorAll<HTMLElement>('[data-step-marker]')];
+    const progress = form.querySelector<HTMLElement>('[data-progress]');
+    const next = form.querySelector<HTMLButtonElement>('[data-next]');
+    const back = form.querySelector<HTMLButtonElement>('[data-back]');
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const consent = form.querySelector<HTMLElement>('[data-final]')!;
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    let step = 0;
+
+    // Prefill from the link that brought the visitor here (?type=intro, ?topic=probate) or the page they came from.
+    const q = new URLSearchParams(location.search);
+    const type = q.get('type');
+    if (type) form.querySelector<HTMLInputElement>(`input[name="session"][value="${CSS.escape(type)}"]`)?.click();
+    const attr = getAttribution();
+    const fromPage = (q.get('topic') || attr.cta_clicked.match(/on \/([^/]+)\/?\)/)?.[1] || '').toLowerCase();
+    if (fromPage) {
+      const box = [...form.querySelectorAll<HTMLInputElement>('input[name="topics"]')].find((i) => i.dataset.slug && (i.dataset.slug === fromPage || i.dataset.slug.startsWith(fromPage)));
+      if (box) box.checked = true;
+      const opt = [...form.querySelectorAll<HTMLOptionElement>('select[name="topics"] option')].find((o) => o.dataset.slug && (o.dataset.slug === fromPage || o.dataset.slug.startsWith(fromPage)));
+      if (opt) opt.selected = true;
+    }
+
+    const setStatus = (msg: string, ok = false) => { status.textContent = msg; status.className = `lf__status ${msg ? (ok ? 'is-ok' : 'is-err') : ''}`; };
+
+    const validate = (scope: HTMLElement) => {
+      let firstBad: HTMLElement | null = null;
+      scope.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>('input[required], textarea[required], select[required]').forEach((f) => {
+        if (f.type === 'radio') return;
+        const bad = f.type === 'checkbox' ? !(f as HTMLInputElement).checked
+          : !f.value.trim() || (f.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.value.trim()))
+          || (f.type === 'tel' && f.value.replace(/\D/g, '').length < 7);
+        const target = f.type === 'checkbox' ? f.closest<HTMLElement>('label')! : f;
+        target.classList.toggle('is-invalid', bad);
+        f.setAttribute('aria-invalid', String(bad));
+        if (bad && !firstBad) firstBad = f;
+      });
+      if (firstBad) {
+        (firstBad as HTMLElement).focus({ preventScroll: true });
+        (firstBad as HTMLElement).scrollIntoView({ block: 'center', behavior: 'smooth' });
+        setStatus('Please check the highlighted fields.');
+        return false;
+      }
+      setStatus('');
+      return true;
+    };
+    form.addEventListener('input', (e) => {
+      const t = e.target as HTMLElement;
+      if (t.classList.contains('is-invalid') || t.closest('.is-invalid')) { t.classList.remove('is-invalid'); t.closest('.is-invalid')?.classList.remove('is-invalid'); }
+    });
+
+    const show = (i: number, dir = 1) => {
+      step = i;
+      panels.forEach((p, n) => { p.classList.toggle('is-active', n === i); p.classList.toggle('is-back', n === i && dir < 0); });
+      markers.forEach((m, n) => { m.classList.toggle('is-current', n === i); m.classList.toggle('is-done', n < i); });
+      if (progress) progress.style.transform = `scaleX(${(i + 1) / panels.length})`;
+      const last = i === panels.length - 1;
+      if (next) next.hidden = last;
+      if (back) back.hidden = i === 0;
+      submit.hidden = !last;
+      consent.hidden = !last;
+      const top = form.getBoundingClientRect().top;
+      if (top < 80) scrollBy({ top: top - 110, behavior: 'smooth' });
+      panels[i].querySelector<HTMLElement>('input:not([type="radio"]):not([type="checkbox"]), select, textarea')?.focus({ preventScroll: true });
+    };
+    next?.addEventListener('click', () => { if (validate(panels[step])) show(step + 1); });
+    back?.addEventListener('click', () => show(step - 1, -1));
+    // Enter in a text field moves to the next step instead of submitting early.
+    form.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && next && !next.hidden && (e.target as HTMLElement).tagName === 'INPUT') { e.preventDefault(); next.click(); }
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!validate(form)) {
+        const bad = form.querySelector('.is-invalid');
+        const p = bad?.closest<HTMLElement>('[data-step]');
+        if (p && Number(p.dataset.step) !== step) show(Number(p.dataset.step), -1);
+        return;
+      }
+      const data = new FormData(form);
+      if (data.get('company_website')) return; // bot
+
+      const all = (k: string) => data.getAll(k).map(String).filter(Boolean).join(', ');
+      const name = `${data.get('first_name')} ${data.get('last_name')}`.trim();
+      const session = variant === 'booking' ? LABELS[String(data.get('session'))] || 'Session' : 'Contact message';
+      const d = new Date();
+      const leadId = `BL-${d.toISOString().slice(2, 10).replace(/-/g, '')}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+      const a = getAttribution();
+
+      // Readable field names: this is exactly what arrives in the inbox.
+      const fields: Record<string, string> = {
+        'Lead ID': leadId,
+        'Request': session,
+        'Name': name,
+        email: String(data.get('email') || '').trim(),
+        'Phone': String(data.get('phone') || '').trim(),
+        'Contact by': all('contact_by'),
+        'Help with': all('topics'),
+        'Plan is for': all('plan_for'),
+        'Lives in': all('area'),
+        'Best times': all('best_times'),
+        'Meeting': all('meeting'),
+        'Message': String(data.get('message') || '').trim(),
+        'Heard about us (their answer)': all('heard_about'),
+        '— Lead source (tracked)': a.lead_source,
+        'First found us via': a.first_source,
+        'First visit': a.first_visit,
+        'Visits': a.visits,
+        'Landing page': a.landing_page,
+        'Referrer': a.referrer,
+        'Campaign': [a.utm_source, a.utm_medium, a.utm_campaign, a.utm_term, a.utm_content].filter(Boolean).join(' / '),
+        'Ad click ID': a.click_id,
+        'Button clicked': a.cta_clicked,
+        'Sent from page': location.pathname,
+        'Pages viewed': a.pages_viewed,
+        'Device': a.device,
+        'Submitted': d.toLocaleString('en-US', { timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short' }) + ' ET',
+      };
+      Object.keys(fields).forEach((k) => { if (!fields[k]) delete fields[k]; });
+      const subject = `New website ${variant === 'booking' ? 'request' : 'message'}: ${session} – ${name} (${a.lead_source})`;
+
+      const provider = form.dataset.provider;
+      let url = '';
+      let body: Record<string, string> = {};
+      if (provider === 'web3forms' && form.dataset.w3f) {
+        url = 'https://api.web3forms.com/submit';
+        body = { access_key: form.dataset.w3f, subject, from_name: 'Bartal Law website', ...fields };
+      } else if (provider === 'formspree' && form.dataset.fsp) {
+        url = form.dataset.fsp;
+        body = { _subject: subject, _replyto: fields.email, ...fields };
+      } else {
+        url = `https://formsubmit.co/ajax/${form.dataset.to}`;
+        body = { _subject: subject, _replyto: fields.email, _template: 'table', _captcha: 'false', ...fields };
+      }
+
+      form.setAttribute('aria-busy', 'true');
+      submit.disabled = true;
+      const label = submit.textContent;
+      submit.textContent = 'Sending…';
+      setStatus('');
+      try {
+        const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || json.success === false || json.success === 'false') throw new Error(json.message || String(res.status));
+        try {
+          sessionStorage.setItem('bl_lead', JSON.stringify({ id: leadId, first: String(data.get('first_name') || ''), name, email: fields.email, phone: fields.Phone || '', session: String(data.get('session') || variant), source: a.lead_source, campaign: a.utm_campaign }));
+        } catch { /* ignore */ }
+        reportConversion('generate_lead', { form: variant, request: session, lead_source: a.lead_source, lead_id: leadId });
+        location.href = `/thank-you/?ref=${variant}`;
+      } catch {
+        setStatus(`Sorry, your request didn’t go through. Please call ${form.dataset.phone} or email ${form.dataset.to} and we’ll help right away.`);
+        submit.disabled = false;
+        submit.textContent = label;
+        form.removeAttribute('aria-busy');
+      }
+    });
+  });
+</script>

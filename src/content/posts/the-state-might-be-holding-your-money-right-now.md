@@ -33,4 +33,4 @@ Did you know that 1 in 7 Americans has unclaimed property sitting with a state g
     <h2>Discover the different types of trusts and their benefits.</h2>
   <a href="/trusts-explained-types-pros-and-cons/" class="btn btn--dark">Explore Trust Types</a>      <h2>Ready to Protect Your Family’s Future?</h2>
  <p>Speak with an experienced New York estate planning attorney to set up a living trust tailored to your needs. Don’t leave your legacy to chance — or to the courts.</p>
-  <a href="https://calendly.com/bartallaw/peace-of-mind-planning-session" class="btn btn--dark" target="_blank" rel="noopener">Schedule A Free Consultation</a>
+  <a href="/book-a-session/" class="btn btn--dark">Schedule A Free Consultation</a>

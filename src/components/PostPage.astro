@@ -2,7 +2,6 @@
 // Blog post template: cinematic header, scroll-zoom cover image, sticky table of
 // contents, author box, related articles and a closing call-to-action.
 import type { CollectionEntry } from 'astro:content';
-import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import CtaBand from './CtaBand.astro';
 import PostCard from './PostCard.astro';
@@ -12,11 +11,31 @@ import { formatDate, getPosts, related } from '../lib/posts';
 interface Props { entry: CollectionEntry<'posts'> }
 const { entry } = Astro.props;
 const { title, description, date, image, imageAlt, readingMinutes } = entry.data;
-const { Content, headings } = await render(entry);
-const h2s = headings.filter((h) => h.depth === 2);
+
+// The migrated bodies are HTML, so headings get their ids (and the table of contents) here.
+const decode = (s: string) => s
+  .replace(/<[^>]+>/g, '')
+  .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+  .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+  .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+  .replace(/\s+/g, ' ').trim();
+const used = new Set<string>();
+const toc: { id: string; text: string }[] = [];
+const body = (entry.body ?? '')
+  .replace(/(^|\n)\s*\d+(?=<h2)/g, '$1') // stray list numbers left before headings in a few old posts
+  .replace(/<h([23])(\s[^>]*)?>([\s\S]*?)<\/h\1>/g, (_m, lvl: string, attrs = '', inner: string) => {
+    const text = decode(inner);
+    let id = text.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'section';
+    for (let n = 2; used.has(id); n++) id = `${id.replace(/-\d+$/, '')}-${n}`;
+    used.add(id);
+    if (lvl === '2') toc.push({ id, text });
+    return `<h${lvl}${attrs.replace(/\sid="[^"]*"/, '')} id="${id}">${inner}</h${lvl}>`;
+  });
 const posts = await getPosts();
 const keywords = title.toLowerCase().split(/[^a-z]+/).filter((w) => w.length > 4 && !['estate', 'planning', 'about', 'what', 'their', 'should'].includes(w));
-const more = related(posts, keywords, entry.id, 3);
+const relatedPosts = related(posts, keywords, entry.id, 7);
+const side = relatedPosts.slice(0, 4);
+const more = relatedPosts.slice(4, 7).length === 3 ? relatedPosts.slice(4, 7) : relatedPosts.slice(0, 3);
 const url = new URL(`/${entry.id}/`, Astro.site).toString();
 
 const schema = [{
@@ -67,17 +86,55 @@ const schema = [{
   )}
 
   <div class:list={['container', 'post', { 'post--no-cover': !image }]}>
-    {h2s.length > 2 && (
-      <aside class="post__aside">
-        <nav class="post__toc" aria-label="In this article" data-toc>
-          <p class="post__toc-title">In this article</p>
-          <ol>{h2s.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
-        </nav>
-      </aside>
-    )}
-    <article class="prose post__body">
-      <Content />
+    <article class="post__main">
+      {toc.length > 1 && (
+        <details class="toc-mobile">
+          <summary><span>In this article</span><span class="toc-mobile__count">{toc.length} sections</span></summary>
+          <ol>{toc.map((h) => <li><a href={`#${h.id}`}>{h.text}</a></li>)}</ol>
+        </details>
+      )}
+      <div class="prose post__body" set:html={body} />
     </article>
+
+    <aside class="post__aside" aria-label="Article tools">
+      <div class="post__sticky">
+        {toc.length > 1 && (
+          <nav class="panel panel--toc" aria-label="In this article" data-toc>
+            <div class="panel__head">
+              <p class="panel__title">In this article</p>
+              <span class="panel__progress" aria-hidden="true"><span data-toc-progress></span></span>
+            </div>
+            <ol>{toc.map((h, i) => <li><a href={`#${h.id}`}><span class="toc__num">{String(i + 1).padStart(2, '0')}</span><span>{h.text}</span></a></li>)}</ol>
+          </nav>
+        )}
+
+        {side.length > 0 && (
+          <div class="panel panel--related">
+            <p class="panel__title">Related articles</p>
+            <ul>
+              {side.map((p) => (
+                <li>
+                  <a href={`/${p.id}/`} class="rel">
+                    {p.data.image
+                      ? <img src={p.data.image} alt="" loading="lazy" decoding="async" width="72" height="56" />
+                      : <span class="rel__ph" aria-hidden="true">BL</span>}
+                    <span><strong>{p.data.title}</strong><small>{p.data.readingMinutes} min read</small></span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a href="/news-links/" class="text-link">All articles</a>
+          </div>
+        )}
+
+        <div class="panel panel--cta">
+          <p class="panel__title">Have a question about your plan?</p>
+          <p>Tell us about your situation and we’ll get back to you, usually within one business day.</p>
+          <a href="/book-a-session/" class="btn btn--primary" data-cta="post-sidebar">Request a session</a>
+          <a href={site.phoneHref} class="panel__phone">or call {site.phone}</a>
+        </div>
+      </div>
+    </aside>
   </div>
 
   <div class="container post__foot">
@@ -131,14 +188,44 @@ const schema = [{
   .post-cover__img { border-radius: 26px; aspect-ratio: 16 / 8.5; box-shadow: 0 50px 100px -50px rgba(8,40,52,.7); }
   .post-cover__img img { width: 100%; height: 100%; object-fit: cover; }
 
-  .post { display: grid; grid-template-columns: 240px minmax(0, 720px); justify-content: center; gap: clamp(2rem, 5vw, 4rem); padding-block: clamp(2.5rem, 6vw, 4.5rem) 2rem; }
-  .post:not(:has(.post__aside)) { grid-template-columns: minmax(0, 760px); }
-  .post__toc { position: sticky; top: 110px; }
-  .post__toc-title { font-family: var(--font-display); font-weight: 700; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); margin-bottom: .6rem; }
-  .post__toc ol { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); max-height: calc(100vh - 160px); overflow: auto; }
-  .post__toc a { display: block; padding: .35rem 0 .35rem .9rem; margin-left: -2px; border-left: 2px solid transparent; color: var(--text-muted); text-decoration: none; font-size: .88rem; line-height: 1.4; }
-  .post__toc a:hover, .post__toc a.is-active { color: var(--blue-teal); border-left-color: var(--turquoise); }
-  .post__toc a.is-active { font-weight: 600; }
+  .post { display: grid; grid-template-columns: minmax(0, 720px) 320px; justify-content: center; align-items: start; gap: clamp(2rem, 4.5vw, 4rem); padding-block: clamp(2.5rem, 6vw, 4.5rem) 2rem; }
+  .post__aside { height: 100%; }
+  .post__sticky { position: sticky; top: 104px; display: grid; gap: 1rem; max-height: calc(100vh - 124px); overflow: auto; padding: 2px 6px 1rem 2px; scrollbar-width: thin; }
+  .panel { border-radius: 20px; background: var(--white); border: 1px solid var(--line); box-shadow: 0 24px 50px -38px rgba(8,40,52,.55); padding: 1.15rem 1.2rem; }
+  .panel__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .65rem; }
+  .panel__title { font-family: var(--font-display); font-weight: 700; font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; color: var(--blue-teal); margin: 0 0 .65rem; }
+  .panel__head .panel__title { margin: 0; }
+  .panel__progress { flex: 1; max-width: 90px; height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; }
+  .panel__progress span { display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, var(--turquoise), var(--blue-teal)); }
+  .panel--toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .1rem; }
+  .panel--toc a { display: grid; grid-template-columns: 1.6rem 1fr; gap: .35rem; padding: .42rem .55rem; border-radius: 10px; color: var(--text-muted); text-decoration: none; font-size: .88rem; line-height: 1.4; transition: background .2s, color .2s; }
+  .toc__num { font-family: var(--font-display); font-weight: 700; font-size: .75rem; color: rgba(11,110,138,.45); padding-top: .1rem; }
+  .panel--toc a:hover { background: var(--grey); color: var(--blue-teal); }
+  .panel--toc a.is-active { background: var(--turquoise-tint); color: var(--blue-teal); font-weight: 600; }
+  .panel--toc a.is-active .toc__num { color: var(--blue-teal); }
+  .panel--related ul { list-style: none; margin: 0 0 .75rem; padding: 0; display: grid; gap: .35rem; }
+  .rel { display: grid; grid-template-columns: 72px 1fr; gap: .75rem; align-items: center; padding: .4rem; margin: 0 -.4rem; border-radius: 12px; text-decoration: none; color: var(--text); transition: background .2s; }
+  .rel:hover { background: var(--grey); }
+  .rel img, .rel__ph { width: 72px; height: 56px; border-radius: 10px; object-fit: cover; }
+  .rel__ph { display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; color: var(--white); background: linear-gradient(135deg, var(--blue-teal), var(--turquoise)); }
+  .rel strong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .88rem; line-height: 1.35; color: var(--blue-teal); font-family: var(--font-display); font-weight: 600; }
+  .rel small { display: block; margin-top: .15rem; font-size: .78rem; color: var(--text-muted); }
+  .rel:hover strong { text-decoration: underline; }
+  .panel--cta { color: rgba(255,255,255,.88); border: 0; background: radial-gradient(circle at 100% 0, rgba(41,213,197,.45), transparent 55%), linear-gradient(150deg, #073E4F, var(--blue-teal)); }
+  .panel--cta .panel__title { color: var(--turquoise); font-size: .95rem; letter-spacing: 0; text-transform: none; }
+  .panel--cta p { font-size: .9rem; margin: 0 0 1rem; }
+  .panel--cta .btn { width: 100%; justify-content: center; }
+  .panel__phone { display: block; text-align: center; margin-top: .65rem; color: var(--white); font-size: .88rem; }
+
+  .toc-mobile { display: none; margin-bottom: 2rem; border-radius: 16px; border: 1px solid var(--line); background: var(--grey); }
+  .toc-mobile summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.2rem; cursor: pointer; font-family: var(--font-display); font-weight: 700; color: var(--blue-teal); list-style: none; }
+  .toc-mobile summary::-webkit-details-marker { display: none; }
+  .toc-mobile summary::after { content: '+'; font-size: 1.3rem; line-height: 1; }
+  .toc-mobile[open] summary::after { content: '−'; }
+  .toc-mobile__count { margin-left: auto; font-family: var(--font-body); font-weight: 500; font-size: .85rem; color: var(--text-muted); }
+  .toc-mobile ol { margin: 0; padding: 0 1.2rem 1.1rem 2.6rem; display: grid; gap: .45rem; }
+  .toc-mobile a { color: var(--text); text-decoration: none; font-size: .95rem; }
+  .post__body :global(h2), .post__body :global(h3) { scroll-margin-top: 110px; }
   .post__body > :first-child { margin-top: 0; }
   .post__body :global(> p:first-of-type) { font-size: 1.2rem; color: var(--text); }
 
@@ -154,18 +241,41 @@ const schema = [{
   .more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
   .more > div { height: 100%; }
 
-  @media (max-width: 1000px) { .post { grid-template-columns: minmax(0, 760px); } .post__aside { display: none; } }
+  @media (max-width: 1080px) { .post { grid-template-columns: minmax(0, 760px); } .post__aside { display: none; } .toc-mobile { display: block; } }
   @media (max-width: 900px) { .more { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 600px) { .more { grid-template-columns: 1fr; } .author__card { grid-template-columns: 1fr; } }
 </style>
 
 <script>
-  const toc = document.querySelector('[data-toc]');
-  if (toc) {
+  // Table of contents: highlight the section being read and show reading progress.
+  const toc = document.querySelector<HTMLElement>('[data-toc]');
+  const body = document.querySelector<HTMLElement>('.post__body');
+  if (toc && body) {
     const links = [...toc.querySelectorAll<HTMLAnchorElement>('a')];
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-      if (e.isIntersecting) links.forEach((a) => a.classList.toggle('is-active', decodeURIComponent(a.hash) === `#${e.target.id}`));
-    }), { rootMargin: '-20% 0px -70% 0px' });
-    links.forEach((a) => { const t = document.getElementById(decodeURIComponent(a.hash.slice(1))); if (t) io.observe(t); });
+    const targets = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean) as HTMLElement[];
+    const bar = toc.querySelector<HTMLElement>('[data-toc-progress]');
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const line = innerHeight * 0.3;
+      let current = 0;
+      targets.forEach((t, i) => { if (t.getBoundingClientRect().top < line) current = i; });
+      links.forEach((a, i) => { a.classList.toggle('is-active', i === current); if (i === current) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+      const r = body.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (innerHeight * 0.3 - r.top) / Math.max(1, r.height - innerHeight * 0.5)));
+      if (bar) bar.style.transform = `scaleX(${p})`;
+      // keep the active item visible inside the scrolling sidebar
+      const active = links[current];
+      const box = toc.closest<HTMLElement>('.post__sticky');
+      if (active && box) {
+        const ar = active.getBoundingClientRect(), br = box.getBoundingClientRect();
+        if (ar.top < br.top + 8 || ar.bottom > br.bottom - 8) box.scrollTop += ar.top - br.top - br.height / 3;
+      }
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update);
+    update();
   }
+  // Close the mobile table of contents after a jump.
+  document.querySelectorAll<HTMLDetailsElement>('.toc-mobile').forEach((d) => d.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) d.open = false; }));
 </script>

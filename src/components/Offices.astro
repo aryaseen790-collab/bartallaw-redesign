@@ -23,7 +23,7 @@ const {
           <h3 class="lift-sm">Call or email</h3>
           <p class="lift"><a href={site.phoneHref} class="office__big">{site.phone}</a></p>
           <p class="lift-sm"><a href={`mailto:${site.email}`}>{site.email}</a></p>
-          <a href={site.bookingUrl} class="btn btn--primary lift-sm" target="_blank" rel="noopener">Book a Session</a>
+          <a href="/book-a-session/" data-cta="offices-card" class="btn btn--primary lift-sm">Book a Session</a>
         </div>
       </div>
       {site.offices.map((o) => (

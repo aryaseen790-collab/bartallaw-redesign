@@ -37,6 +37,9 @@ function localHref(href = '') {
   }
   if (href.startsWith('/') && redirects[href]) return redirects[href];
   if (href.startsWith('about:')) return '';
+  // Booking links go to the site's own request form, so every enquiry is tracked.
+  if (/calendly\.com\/bartallaw\/15min/.test(href)) return '/book-a-session/?type=intro';
+  if (/calendly\.com\/bartallaw/.test(href)) return '/book-a-session/';
   return href;
 }
 
@@ -72,9 +75,10 @@ function clean(node) {
     return `<img src="${localImage(src)}" alt="${alt}"${w ? ` width="${w}"` : ''}${h ? ` height="${h}"` : ''} loading="lazy" decoding="async" />`;
   }
   if (tag === 'a') {
-    const inner = kids(node).trim();
+    let inner = kids(node).trim();
     if (!inner) return '';
     const href = localHref(node.getAttribute('href'));
+    if (/^\s*https?:\/\/calendly\.com\//.test(inner)) inner = 'Request your Peace-of-Mind Planning Session';
     if (!href || href === '#') return inner;
     const ext = /^https?:/.test(href);
     const isBtn = /wp-block-button__link|uagb-buttons-repeater|elementor-button|kb-button/.test(cls);
@@ -108,7 +112,20 @@ function tidy(html) {
 
 // Obvious typos in the WordPress copy, fixed on the way through
 const FIXES = [[/Peace of Maind/g, 'Peace of Mind'], [/partiular/g, 'particular'], [/Planing/g, 'Planning'], [/carrying for furry/g, 'caring for furry']];
-const fix = (s) => FIXES.reduce((acc, [a, b]) => acc.replace(a, b), s);
+// Headings the old site repeats by mistake: the second copy gets a title that matches its section.
+const DUP_HEADINGS = {
+  'Revocable or Irrevocable: Which Family Trust Fits?': 'Pros and Cons of a Family Trust',
+  'Peace of Mind Through Advance Directives: Ensuring Your Healthcare Wishes are Honored': 'Choosing Alternate Health Care Proxies',
+};
+const dedupeHeadings = (html) => {
+  const seen = new Set();
+  return html.replace(/<h2>([^<]*)<\/h2>/g, (m, t) => {
+    if (seen.has(t) && DUP_HEADINGS[t]) return `<h2>${DUP_HEADINGS[t]}</h2>`;
+    seen.add(t);
+    return m;
+  });
+};
+const fix = (s) => dedupeHeadings(FIXES.reduce((acc, [a, b]) => acc.replace(a, b), s));
 const toHtml = (raw) => fix(tidy(clean(parse(`<div>${raw}</div>`))));
 const textOf = (html) => parse(html).text.replace(/\s+/g, ' ').trim();
 const summarize = (text, n = 158) => (text.length <= n ? text : text.slice(0, text.lastIndexOf(' ', n - 1)).replace(/[,;:.\s]+$/, '') + '…');

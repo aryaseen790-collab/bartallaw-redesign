@@ -37,4 +37,4 @@ readingMinutes: 2
 <p>Then, if we decide we are a good fit to work together, we’ll discuss the next steps.</p>
            <p>This session is normally <strong>$450</strong> but mention this blog post and we’ll waive the fee!</p>
 <p><strong>Book your Peace of Mind Planning Session HERE.</strong></p>
-           <a href="https://calendly.com/bartallaw/peace-of-mind-planning-session" target="_blank" rel="noopener"></a>
+           <a href="/book-a-session/"></a>

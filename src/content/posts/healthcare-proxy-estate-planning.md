@@ -33,7 +33,7 @@ readingMinutes: 5
    4<h3>Reviewing and Updating Your Directives</h3>
 <p>Life circumstances and healthcare preferences may change over time, making it crucial to review and update your advance directives regularly. Our team can help you navigate these changes and ensure your directives accurately reflect your current wishes and preferences.</p>
    <p>We include advanced health care directives in every estate plan we prepare. Start by booking a Peace of Mind Planning Session.</p>
-   <h2>Peace of Mind Through Advance Directives: Ensuring Your Healthcare Wishes are Honored</h2>
+   <h2>Choosing Alternate Health Care Proxies</h2>
  <p>Ensure the security of your family’s future by designating alternate health care proxies. Learn how to choose backup decision-makers and protect your loved ones’ well-being.</p>
     <h3>Why Alternate Health Care Proxies Are Necessary?</h3>
  <p>Designating alternate health care proxies provides a layer of protection in case your primary decision-maker becomes unavailable or unable to fulfill their role. Life is unpredictable, and circumstances may arise where your primary proxy is unable to act, whether due to illness, travel, or other commitments. Having alternate proxies ensures that someone is always available to make crucial medical decisions on your behalf, preventing delays or disruptions in care.</p>

@@ -63,4 +63,4 @@ readingMinutes: 11
     Give your child a future that is protected, not just promised.  <a href="/" class="btn btn--dark">Talk to Bartal Law</a>      <h2>Set Up Your Child’s Trust the Right Way<br /></h2>
  <p>A trust fund is one of the most caring things you can build for a child. Done well, it protects them when they are young, guides them as they grow, and quietly does its job whether or not you are there to watch. Done poorly, it becomes a piece of paper that promises everything and delivers nothing.</p>
  <p>At Bartal Law, we help New York parents create trusts that actually work, drafted to the letter of New York law, funded correctly, and built around your family rather than a template. If you are ready to turn your intentions into a plan your child can count on, we are ready to help. Mention this blog and we’ll waive the $350 session fee.</p>
-  <a href="https://calendly.com/bartallaw/peace-of-mind-planning-session" class="btn btn--dark" target="_blank" rel="noopener">Schedule A Free Consultation</a>
+  <a href="/book-a-session/" class="btn btn--dark">Schedule A Free Consultation</a>

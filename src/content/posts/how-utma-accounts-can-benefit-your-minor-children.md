@@ -46,6 +46,6 @@ readingMinutes: 3
  <h3>Final Thoughts: Consult a Professional</h3>
  <p>Working with an experienced advisor is crucial to navigating the rules and maximizing the benefits of a UTMA account. Be sure to explore all options and tailor your strategy to your family’s financial goals.</p>
  <h2>Secure Your Child’s Financial Future with Confidence</h2>
- <p>Are you ready to ensure your child’s financial security and make informed decisions about UTMA accounts? Through our <a href="https://calendly.com/bartallaw/peace-of-mind-planning-session" target="_blank" rel="noopener">Peace of Mind Planning Session</a>, we’ll help you navigate the complexities of UTMA accounts, address your unique concerns, and develop a personalized strategy to meet your goals.</p>
+ <p>Are you ready to ensure your child’s financial security and make informed decisions about UTMA accounts? Through our <a href="/book-a-session/">Peace of Mind Planning Session</a>, we’ll help you navigate the complexities of UTMA accounts, address your unique concerns, and develop a personalized strategy to meet your goals.</p>
  <p>This session, typically $450, is now available at a discounted rate of $300 when you mention this article. Take the first step toward protecting your assets and planning for your child’s future—contact us today!</p>
-  <a href="https://calendly.com/bartallaw/peace-of-mind-planning-session" class="btn btn--dark" target="_blank" rel="noopener"><strong>Book your discounted consultation session now!</strong></a>
+  <a href="/book-a-session/" class="btn btn--dark"><strong>Book your discounted consultation session now!</strong></a>

@@ -17,4 +17,4 @@ readingMinutes: 2
      <ol> <li><ol> <li><strong>Communicating Your Wishes</strong>: Discussing guardianship planning with your chosen guardians is essential to ensure they understand your expectations and are willing to assume the responsibility if necessary. Our team can facilitate these conversations and help you create a plan that aligns with your values and preferences.</li> </ol>
 </li> </ol>
    <p>We appoint guardians in every estate plan we prepare for parents of young children. Start by booking a Peace of Mind Planning Session. During this one-hour working session we will explain your options and review our packages and flat fees. Then, if we decide we are a good fit to work together, we’ll discuss next steps.</p>
-  <p>Book your session:<a href="https://calendly.com/bartallaw/peace-of-mind-planning-session" target="_blank" rel="noopener">https://calendly.com/bartallaw/peace-of-mind-planning-session</a>. Mention this blog and we’ll waive the $450 session fee!</p>
+  <p>Book your session:<a href="/book-a-session/">Request your Peace-of-Mind Planning Session</a>. Mention this blog and we’ll waive the $450 session fee!</p>

@@ -11,7 +11,7 @@
       "images": [],
       "links": [
         {
-          "href": "https://calendly.com/bartallaw/peace-of-mind-planning-session",
+          "href": "/book-a-session/",
           "label": "Book your discounted session now!"
         }
       ]
@@ -59,7 +59,7 @@
       "images": [],
       "links": [
         {
-          "href": "https://calendly.com/bartallaw/peace-of-mind-planning-session",
+          "href": "/book-a-session/",
           "label": "Get Started"
         }
       ]
@@ -90,7 +90,7 @@
       ],
       "links": [
         {
-          "href": "https://calendly.com/bartallaw/peace-of-mind-planning-session",
+          "href": "/book-a-session/",
           "label": "Book a Session"
         }
       ]
@@ -110,7 +110,7 @@
         },
         {
           "title": "Empowering Your Legacy with Care",
-          "html": "<p>At our firm, estate planning is more than just a legal obligation; it’s an opportunity to craft a meaningful legacy. We help transform the process into a proactive and empowering experience, ensuring your loved ones are protected and your values reflected. Let us guide you with expertise and care, turning a complex task into a positive investment in your family’s future. Start planning today to secure your peace of mind.</p><a href=\"https://calendly.com/bartallaw/peace-of-mind-planning-session\" class=\"btn btn--dark\" target=\"_blank\" rel=\"noopener\">Get Started</a>"
+          "html": "<p>At our firm, estate planning is more than just a legal obligation; it’s an opportunity to craft a meaningful legacy. We help transform the process into a proactive and empowering experience, ensuring your loved ones are protected and your values reflected. Let us guide you with expertise and care, turning a complex task into a positive investment in your family’s future. Start planning today to secure your peace of mind.</p><a href=\"/book-a-session/\" class=\"btn btn--dark\">Get Started</a>"
         }
       ],
       "images": [],
@@ -245,7 +245,7 @@
         },
         {
           "title": "Estate Planning In Upstate NY / Westchester",
-          "html": "<ul> <li>Yonkers</li> <li>White Plains</li> <li>New Rochelle</li> <li>Scarsdale</li> <li>Tarrytown</li> <li>Mount Vernon</li> </ul><a href=\"https://calendly.com/bartallaw/peace-of-mind-planning-session\" class=\"btn btn--dark\" target=\"_blank\" rel=\"noopener\">Book a Peace-of-Mind Planning Session</a>"
+          "html": "<ul> <li>Yonkers</li> <li>White Plains</li> <li>New Rochelle</li> <li>Scarsdale</li> <li>Tarrytown</li> <li>Mount Vernon</li> </ul><a href=\"/book-a-session/\" class=\"btn btn--dark\">Book a Peace-of-Mind Planning Session</a>"
         }
       ],
       "images": [],
@@ -259,7 +259,7 @@
       "images": [],
       "links": [
         {
-          "href": "https://calendly.com/bartallaw/peace-of-mind-planning-session",
+          "href": "/book-a-session/",
           "label": "Book A Consult"
         }
       ]

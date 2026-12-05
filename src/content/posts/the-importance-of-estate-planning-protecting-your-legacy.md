@@ -14,4 +14,4 @@ readingMinutes: 1
  <p><strong>Don’t wait until it’s too late! Start by booking a Peace of Mind Planning Session.</strong></p>
  <p><strong>During this one-hour working session, we will explain your options and review our packages and flat fees.</strong></p>
  <p><strong>Then, if we decide we are a good fit to work together, we’ll discuss the next steps.</strong></p>
- <p><strong>Schedule your planning session today HERE: <a href="https://calendly.com/bartallaw/peace-of-mind-planning-session" target="_blank" rel="noopener">https://calendly.com/bartallaw/peace-of-mind-planning-session</a></strong></p>
+ <p><strong>Schedule your planning session today HERE: <a href="/book-a-session/">Request your Peace-of-Mind Planning Session</a></strong></p>

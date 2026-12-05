@@ -59,7 +59,7 @@ const schema = [{
     crumbs={[{ label: 'About' }]}
   >
     <Fragment slot="actions">
-      <a href={site.bookingUrl} class="btn btn--primary" target="_blank" rel="noopener" data-magnetic>Book a Consult</a>
+      <a href="/book-a-session/" class="btn btn--primary" data-magnetic>Book a Consult</a>
       <a href="#virtual" class="btn btn--ghost-light">Virtual &amp; in-person options</a>
     </Fragment>
   </PageHero>
@@ -189,7 +189,7 @@ const schema = [{
         <p data-reveal="up">You don’t need to leave your home or office. Most of our communication happens by phone and video calls, texts and email, saving you time, travel and stress. You’ll also get a secure online client portal to communicate, exchange documents and sign some of them (a few still need to be signed in person).</p>
         <p data-reveal="up">And if you prefer meeting in person, you’re welcome at our offices in Queens and Manhattan, or we can even meet at your home.</p>
         <div class="virtual__actions" data-reveal="up">
-          <a href={site.chatUrl} class="btn btn--dark" target="_blank" rel="noopener">Schedule a 15-minute call or Zoom</a>
+          <a href="/book-a-session/?type=intro" class="btn btn--dark">Schedule a 15-minute call or Zoom</a>
           <a href="/contact-us/" class="text-link">Other ways to reach us</a>
         </div>
       </div>
@@ -212,7 +212,7 @@ const schema = [{
   </section>
 
   <Reviews tone="tint" />
-  <CtaBand text={`Ready to start planning? Book a Peace-of-Mind Planning Session to learn your options and our flat-fee pricing. Or schedule a quick <a href="${site.chatUrl}" target="_blank" rel="noopener">15-minute chat</a>, or email <a href="mailto:${site.email}">${site.email}</a>.`} />
+  <CtaBand text={`Ready to start planning? Book a Peace-of-Mind Planning Session to learn your options and our flat-fee pricing. Or schedule a quick <a href="/book-a-session/?type=intro">15-minute chat</a>, or email <a href="mailto:${site.email}">${site.email}</a>.`} />
 </Base>
 
 <style>

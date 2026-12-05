@@ -40,4 +40,4 @@ readingMinutes: 4
  <p>Are you ready to take the next step in protecting your home and ensuring a smooth transfer to your loved ones? Our expert team specializes in trusts and estate planning strategies customized to your needs.</p>
  <p>Schedule a Secure Your Legacy Consultation, where we’ll walk you through the process of putting your house in a trust, answer all your questions, and create a plan tailored to your unique situation.</p>
  <p>This session, normally $450, is now available for a discounted rate of $300 when you mention this article. Don’t miss this opportunity to simplify your estate planning and provide peace of mind for your family.</p>
-  <a href="https://calendly.com/bartallaw/peace-of-mind-planning-session" class="btn btn--dark" target="_blank" rel="noopener"><strong>Book your discounted consultation session now!</strong></a>
+  <a href="/book-a-session/" class="btn btn--dark"><strong>Book your discounted consultation session now!</strong></a>

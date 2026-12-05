@@ -44,4 +44,4 @@ readingMinutes: 3
  <ul> <li>Consult with an estate planning attorney specializing in business succession.</li> <li>Review and update your business ownership documents and agreements.</li> <li>Discuss your estate planning goals with your family and key business stakeholders.</li> </ul>
  <p>For more information on starting your estate planning journey, explore our<a href="/estate-planning-services-in-new-york/">estate planning resources</a>.</p>
  <p><strong>By understanding and implementing estate planning for your business, you can protect your interests, provide for your loved ones, and ensure a lasting legacy. Don’t wait—start planning today to secure your business’s future.</strong></p>
- <p><strong>Don’t wait until it’s too late. Take the first step towards asset protection –<a href="http://calendly.com/bartallaw/peace-of-mind-planning-session" target="_blank" rel="noopener">Schedule your FREE 20-minute online consultation now!</a></strong></p>
+ <p><strong>Don’t wait until it’s too late. Take the first step towards asset protection –<a href="/book-a-session/">Schedule your FREE 20-minute online consultation now!</a></strong></p>

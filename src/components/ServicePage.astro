@@ -68,7 +68,7 @@ const others = services.filter((s) => s.href !== meta.href);
     imageAlt={meta.alt}
   >
     <Fragment slot="actions">
-      <a href={heroCta?.href || site.bookingUrl} class="btn btn--primary" target="_blank" rel="noopener" data-magnetic>{heroCta?.label || 'Book a Session'}</a>
+      <a href={heroCta?.href || '/book-a-session/'} class="btn btn--primary" target={heroCta?.href?.startsWith('http') ? '_blank' : undefined} rel={heroCta?.href?.startsWith('http') ? 'noopener' : undefined} data-magnetic>{heroCta?.label || 'Book a Session'}</a>
       <a href={site.phoneHref} class="btn btn--ghost-light">Call {site.phone}</a>
     </Fragment>
     <Fragment slot="badge">
@@ -87,7 +87,7 @@ const others = services.filter((s) => s.href !== meta.href);
           <p class="svc__book-kicker lift-sm">60-minute Zoom</p>
           <p class="svc__book-title lift">Peace-of-Mind Planning Session</p>
           <p class="lift-sm">Flat fees, explained upfront. Leave knowing exactly what your family needs.</p>
-          <a href={site.bookingUrl} class="btn btn--primary lift-sm" target="_blank" rel="noopener">Book a Session</a>
+          <a href="/book-a-session/" data-cta="service-sidebar" class="btn btn--primary lift-sm">Book a Session</a>
           <a href={site.phoneHref} class="svc__book-call lift-sm">or call {site.phone}</a>
         </div>
       </div>

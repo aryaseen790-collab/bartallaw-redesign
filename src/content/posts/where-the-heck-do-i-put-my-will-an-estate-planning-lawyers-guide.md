@@ -28,4 +28,4 @@ readingMinutes: 2
            <h2>Bonus Tip: Make copies! Keep one with your lawyer, one at home in a separate location from the originals and consider sharing a digital copy with a trusted family member (with proper security measures in place).</h2>
            <h2>Start Your Planning</h2>
            <h2>No matter where you choose to store your estate planning documents, the most important thing is to do it! We make it easy. Start by booking a Peace of Mind Planning Session. This is a 1-hour meeting with me. You’ll share your goals and objectives, and I’ll present your options and our unique flat fees. Then, if we’re a good fit to work together, we’ll discuss the next steps. Book your Peace of Mind Planning Session. Mention this blog post and we’ll waive the $450 fee!</h2>
-           <a href="https://calendly.com/bartallaw/peace-of-mind-planning-session" target="_blank" rel="noopener"></a>
+           <a href="/book-a-session/"></a>

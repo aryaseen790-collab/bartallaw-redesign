@@ -2,7 +2,7 @@
 title: "How New York residents can leverage estate planning strategies to safeguard their assets and protect against potential creditors?"
 description: "Estate planning isn’t just about preparing for the inevitable; it’s also about shielding your assets from unforeseen threats. Protecting against future…"
 date: 2024-05-08
-image: "/images/wp/2024/05/5-Ways-to-Safeguard-Your-Home-from-Soaring-Healthcare-Expenses-with-Medicaid-Planning-2.jpg"
+image: "/images/wp/2024/05/5-Ways-to-Safeguard-Your-Home-from-Soaring-Healthcare-Expenses-with-Medicaid-Planning-2.webp"
 imageAlt: "How New York residents can leverage estate planning strategies to safeguard their assets and protect against potential creditors?"
 readingMinutes: 2
 ---

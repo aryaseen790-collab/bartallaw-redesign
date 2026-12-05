@@ -1,0 +1,41 @@
+---
+// Closing call-to-action band with a 3D tilted card and floating orbs.
+import { site } from '../data/site';
+interface Props { heading?: string; text?: string }
+const {
+  heading = 'Book your Peace-of-Mind Planning Session',
+  text = 'Get educated and empowered on how to protect and plan for your family and assets, from the comfort of your own home.',
+} = Astro.props;
+---
+<section class="cta grain">
+  <div class="orbs" aria-hidden="true" data-parallax="0.3"><span class="orb orb--a"></span><span class="orb orb--b"></span><span class="orb orb--c"></span></div>
+  <div class="container">
+    <div class="cta__card" data-reveal="tilt">
+      <div class="cta__inner" data-tilt="5">
+        <p class="eyebrow eyebrow--light lift-sm">Start your estate plan today</p>
+        <h2 class="lift" data-split>{heading}</h2>
+        <p class="cta__text lift-sm" set:html={text} />
+        <div class="cta__actions lift-sm">
+          <a href={site.bookingUrl} class="btn btn--primary" target="_blank" rel="noopener" data-magnetic>Book a Consult</a>
+          <a href={site.phoneHref} class="btn btn--ghost-light">Call {site.phone}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta { position: relative; isolation: isolate; overflow: hidden; padding: var(--section-y) 0; background: linear-gradient(135deg, #062F3C, var(--blue-teal) 60%, #0B8199); }
+  .cta__card { max-width: 880px; margin-inline: auto; }
+  .cta__inner {
+    text-align: center; padding: clamp(2.25rem, 5vw, 3.75rem); border-radius: 28px; color: rgba(255,255,255,.9);
+    background: linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.04)); border: 1px solid rgba(255,255,255,.2);
+    backdrop-filter: blur(14px); box-shadow: 0 40px 80px -40px rgba(0,0,0,.6);
+  }
+  .cta .eyebrow { justify-content: center; }
+  .cta h2 { color: var(--white); }
+  .cta__text { font-size: 1.15rem; max-width: 600px; margin: 0 auto 2rem; }
+  .cta__text :global(a) { color: var(--turquoise); }
+  .cta__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+  .eyebrow--light { color: var(--turquoise); }
+</style>

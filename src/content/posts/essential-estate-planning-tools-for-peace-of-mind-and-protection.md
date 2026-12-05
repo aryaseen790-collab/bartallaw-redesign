@@ -2,7 +2,7 @@
 title: "Essential Estate Planning Tools for Peace of Mind and Protection"
 description: "When it comes to securing your legacy and protecting your loved ones, estate planning is indispensable. Without a solid plan, state laws may determine how…"
 date: 2024-06-07
-image: "/images/wp/2024/06/5-Ways-to-Safeguard-Your-Home-from-Soaring-Healthcare-Expenses-with-Medicaid-Planning-2.jpg"
+image: "/images/wp/2024/06/5-Ways-to-Safeguard-Your-Home-from-Soaring-Healthcare-Expenses-with-Medicaid-Planning-2.webp"
 imageAlt: "Essential Estate Planning Tools "
 readingMinutes: 3
 ---

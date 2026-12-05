@@ -2,8 +2,8 @@
 title: "Where The Heck Do I Put My Will? An Estate Planning Lawyer’s Guide"
 description: "You've crossed the finish line of estate planning – congratulations! That carefully crafted will, trust, and power of attorney are poised to carry out your…"
 date: 2024-03-09
-image: ""
-imageAlt: "Where The Heck Do I Put My Will? An Estate Planning Lawyer’s Guide"
+image: "/images/wp/2024/03/Green-and-White-Simple-Blog-Post-Guide-LinkedIn-Article-Cover-Image-15-1024x307.png"
+imageAlt: "book now for peace of mind planning session"
 readingMinutes: 2
 ---
 
@@ -28,4 +28,4 @@ readingMinutes: 2
            <h2>Bonus Tip: Make copies! Keep one with your lawyer, one at home in a separate location from the originals and consider sharing a digital copy with a trusted family member (with proper security measures in place).</h2>
            <h2>Start Your Planning</h2>
            <h2>No matter where you choose to store your estate planning documents, the most important thing is to do it! We make it easy. Start by booking a Peace of Mind Planning Session. This is a 1-hour meeting with me. You’ll share your goals and objectives, and I’ll present your options and our unique flat fees. Then, if we’re a good fit to work together, we’ll discuss the next steps. Book your Peace of Mind Planning Session. Mention this blog post and we’ll waive the $450 fee!</h2>
-           <a href="https://calendly.com/bartallaw/peace-of-mind-planning-session" target="_blank" rel="noopener"><img src="/images/wp/2024/03/Green-and-White-Simple-Blog-Post-Guide-LinkedIn-Article-Cover-Image-15-1024x307.png" alt="book now for peace of mind planning session" width="604" height="181" loading="lazy" decoding="async" /></a>
+           <a href="https://calendly.com/bartallaw/peace-of-mind-planning-session" target="_blank" rel="noopener"></a>

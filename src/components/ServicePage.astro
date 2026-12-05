@@ -1,0 +1,298 @@
+---
+// Template for the nine service pages. Content comes from src/content/services/<slug>.json
+// (migrated from WordPress); each section type gets its own layout.
+import type { CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import Reviews from './Reviews.astro';
+import Offices from './Offices.astro';
+import CtaBand from './CtaBand.astro';
+import PostCard from './PostCard.astro';
+import { site, services } from '../data/site';
+import { googleProfile } from '../data/reviews';
+import { getPosts, related } from '../lib/posts';
+
+interface Props { entry: CollectionEntry<'services'> }
+const { entry } = Astro.props;
+const { slug, description, sections } = entry.data;
+const meta = services.find((s) => s.href === `/${slug}/`)!;
+
+// --- Pull the hero and the closing call-to-action out of the section list ---
+const [first, ...restAll] = sections;
+const lastContent = [...restAll].reverse().find((s) => s.kind === 'content');
+const closing = lastContent && /today|book|secure|protect|start/i.test(lastContent.heading) && !(lastContent.items?.length) ? lastContent : undefined;
+const body = restAll.filter((s) => s !== closing && !['reviews', 'location', 'insights'].includes(s.kind));
+
+const paras = [...(first.lead || '').matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) => m[1]);
+const isTagline = (p: string) => /^<strong>[\s\S]*<\/strong>$/.test(p.trim());
+const plain = (h: string) => h.replace(/<[^>]+>/g, '').trim();
+const taglines = paras.filter(isTagline).map(plain);
+const heroLead = paras.filter((p) => !isTagline(p)).join(' ') || description;
+const heroCta = first.links?.[0];
+
+const slugify = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const toc = body.map((s) => ({ id: slugify(s.heading), label: s.kind === 'faq' ? 'FAQ' : s.heading }));
+
+const isSteps = (s: (typeof body)[number]) => (s.items?.length || 0) >= 3 && s.items!.every((i) => /^(step\s*\d|schedule|personalized|peace)/i.test(i.title || ''));
+const isAreas = (s: (typeof body)[number]) => /locations we serve/i.test(s.heading);
+
+const faq = body.find((s) => s.kind === 'faq');
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: meta.label,
+    serviceType: meta.label,
+    description,
+    provider: { '@type': 'LegalService', name: site.name, telephone: site.phone, url: Astro.site?.toString() },
+    areaServed: { '@type': 'State', name: 'New York' },
+  },
+  ...(faq?.items?.length ? [{
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.a || '') } })),
+  }] : []),
+];
+
+const posts = await getPosts();
+const insights = related(posts, meta.keywords, undefined, 3);
+const others = services.filter((s) => s.href !== meta.href);
+---
+<Base title={`${meta.label} in New York | Bartal Law Life & Legacy`} description={description} schema={schema} image={meta.image}>
+  <PageHero
+    eyebrow={taglines[0] || 'Our services'}
+    title={first.heading}
+    lead={heroLead}
+    crumbs={[{ label: 'Services', href: '/estate-planning-services-in-new-york/' }, { label: meta.label }]}
+    image={meta.image}
+    imageAlt={meta.alt}
+  >
+    <Fragment slot="actions">
+      <a href={heroCta?.href || site.bookingUrl} class="btn btn--primary" target="_blank" rel="noopener" data-magnetic>{heroCta?.label || 'Book a Session'}</a>
+      <a href={site.phoneHref} class="btn btn--ghost-light">Call {site.phone}</a>
+    </Fragment>
+    <Fragment slot="badge">
+      <span class="hero-badge"><strong>{googleProfile.rating.toFixed(1)}</strong> <span aria-hidden="true">★★★★★</span><small>{googleProfile.count} Google reviews</small></span>
+    </Fragment>
+  </PageHero>
+
+  <div class="svc container">
+    <aside class="svc__aside">
+      <div class="svc__sticky">
+        <nav class="svc__toc" aria-label="On this page" data-toc>
+          <p class="svc__aside-title">On this page</p>
+          <ol>{toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}</ol>
+        </nav>
+        <div class="svc__book" data-tilt="8">
+          <p class="svc__book-kicker lift-sm">60-minute Zoom</p>
+          <p class="svc__book-title lift">Peace-of-Mind Planning Session</p>
+          <p class="lift-sm">Flat fees, explained upfront. Leave knowing exactly what your family needs.</p>
+          <a href={site.bookingUrl} class="btn btn--primary lift-sm" target="_blank" rel="noopener">Book a Session</a>
+          <a href={site.phoneHref} class="svc__book-call lift-sm">or call {site.phone}</a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="svc__main">
+      {body.map((s, si) => {
+        const id = slugify(s.heading);
+        if (s.kind === 'faq') return (
+          <section class="block" id={id} aria-labelledby={`${id}-h`}>
+            <p class="eyebrow" data-reveal="up">Answers</p>
+            <h2 id={`${id}-h`} data-split>{s.heading}</h2>
+            <div class="faq-list" data-stagger="70">
+              {s.items!.map((f, i) => (
+                <details class="faq-item" open={i === 0} data-reveal="up">
+                  <summary>{f.q}</summary>
+                  <div class="faq-answer" set:html={f.a} />
+                </details>
+              ))}
+            </div>
+          </section>
+        );
+        if (isAreas(s)) return (
+          <section class="block" id={id}>
+            <h2 data-split>{s.heading}</h2>
+            <div class="areas" data-stagger="80">
+              {s.items!.map((it) => (
+                <div class="area" data-reveal="zoom">
+                  <span class="area__pin" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+                  <h3>{it.title!.replace(/^Estate Planning In /i, '')}</h3>
+                  <div class="area__text" set:html={it.html} />
+                </div>
+              ))}
+            </div>
+          </section>
+        );
+        if (isSteps(s)) return (
+          <section class="block" id={id}>
+            <p class="eyebrow" data-reveal="up">How it works</p>
+            <h2 data-split>{s.heading}</h2>
+            {s.lead && <div class="prose block__lead" data-reveal="up" set:html={s.lead} />}
+            <div class="timeline" data-scroll-progress>
+              <span class="timeline__rail" aria-hidden="true"><span class="timeline__fill"></span></span>
+              <ol class="timeline__list">
+              {s.items!.map((it, i) => (
+                <li class="timeline__step" data-reveal="left">
+                  <span class="timeline__num">{i + 1}</span>
+                  <div>
+                    <h3>{it.title!.replace(/^Step\s*\d+\s*[–-]\s*/i, '')}</h3>
+                    <div class="prose" set:html={it.html} />
+                  </div>
+                </li>
+              ))}
+              </ol>
+            </div>
+          </section>
+        );
+        const many = (s.items?.length || 0) >= 3;
+        return (
+          <section class="block" id={id}>
+            <h2 data-split>{s.heading}</h2>
+            {(Boolean(s.lead) || (s.images?.length ?? 0) > 0) && (
+              <div class:list={['block__intro', { 'block__intro--img': s.images?.length }]}>
+                {s.lead && <div class="prose" data-reveal="up" set:html={s.lead} />}
+                {s.images?.[0] && (
+                  <figure class="block__img" data-reveal="clip" data-zoom="1.25">
+                    <img src={s.images[0].src} alt={s.images[0].alt} loading="lazy" decoding="async" />
+                  </figure>
+                )}
+              </div>
+            )}
+            {s.items && s.items.length > 0 && (
+              <div class:list={[many ? 'cards' : 'features']} data-stagger="90">
+                {s.items.map((it, i) => (
+                  <div data-reveal="tilt">
+                    <article class:list={[many ? 'card' : 'feature']} data-tilt={many ? '9' : '4'}>
+                      {many && <span class="card__num lift">{String(i + 1).padStart(2, '0')}</span>}
+                      <h3 class="lift-sm">{it.title}</h3>
+                      <div class="prose lift-sm" set:html={it.html} />
+                    </article>
+                  </div>
+                ))}
+              </div>
+            )}
+            {s.links && s.links.length > 0 && (
+              <p class="block__cta" data-reveal="up">
+                {s.links.map((l) => <a href={l.href} class="btn btn--dark" target={/^https?:/.test(l.href) ? '_blank' : undefined} rel={/^https?:/.test(l.href) ? 'noopener' : undefined}>{l.label}</a>)}
+              </p>
+            )}
+          </section>
+        );
+      })}
+    </div>
+  </div>
+
+  <Reviews service={meta.review} tone="tint" heading={`Families across New York trust Bartal Law`} />
+
+  <section class="section section--grey">
+    <div class="container">
+      <div class="section-head" data-reveal="up">
+        <p class="eyebrow">Bartal Law insights</p>
+        <h2 data-split>Learn more before you book</h2>
+      </div>
+      <div class="insights" data-stagger="110">
+        {insights.map((p) => <div data-reveal="tilt"><PostCard post={p} /></div>)}
+      </div>
+      <div class="more-services" data-reveal="up">
+        <p class="eyebrow">Other services</p>
+        <ul>{others.map((o) => <li><a href={o.href}>{o.label}</a></li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <Offices />
+
+  <CtaBand heading={closing?.heading} text={closing?.lead ? plain(closing.lead) : undefined} />
+</Base>
+
+<style>
+  .hero-badge { display: grid; grid-template-columns: auto auto; align-items: center; gap: 0 .5rem; padding: .8rem 1.1rem; border-radius: 16px; background: var(--white); color: var(--text); box-shadow: 0 20px 40px -14px rgba(0,0,0,.45); }
+  .hero-badge strong { font-family: var(--font-display); font-size: 1.6rem; color: var(--blue-teal); grid-row: span 2; }
+  .hero-badge span { color: #F5A524; letter-spacing: 1px; font-size: .9rem; }
+  .hero-badge small { color: var(--text-muted); font-size: .78rem; }
+
+  .svc { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: clamp(2rem, 5vw, 4.5rem); padding-block: var(--section-y); }
+  .svc__aside { order: 2; }
+  .svc__sticky { position: sticky; top: 110px; display: grid; gap: 1.25rem; }
+  .svc__aside-title { font-family: var(--font-display); font-weight: 700; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); margin-bottom: .6rem; }
+  .svc__toc ol { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+  .svc__toc a { display: block; padding: .38rem 0 .38rem 1rem; margin-left: -2px; border-left: 2px solid transparent; color: var(--text-muted); text-decoration: none; font-size: .93rem; line-height: 1.4; transition: color .2s, border-color .2s; }
+  .svc__toc a:hover { color: var(--blue-teal); }
+  .svc__toc a.is-active { color: var(--blue-teal); font-weight: 600; border-left-color: var(--turquoise); }
+  .svc__book { padding: 1.5rem; border-radius: 20px; color: rgba(255,255,255,.88); background: radial-gradient(circle at 100% 0, rgba(41,213,197,.45), transparent 55%), linear-gradient(150deg, #073E4F, var(--blue-teal)); box-shadow: 0 30px 60px -30px rgba(8,40,52,.7); font-size: .95rem; }
+  .svc__book-kicker { margin: 0; color: var(--turquoise); font-weight: 700; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
+  .svc__book-title { font-family: var(--font-display); font-weight: 800; color: var(--white); font-size: 1.25rem; line-height: 1.25; margin: .35rem 0 .6rem; }
+  .svc__book .btn { width: 100%; }
+  .svc__book-call { display: block; text-align: center; margin-top: .75rem; color: var(--white); font-size: .9rem; }
+
+  .block { scroll-margin-top: 110px; }
+  .block + .block { margin-top: clamp(3.5rem, 7vw, 5.5rem); }
+  .block > h2 { max-width: 760px; }
+  .block__intro { margin-bottom: 1.75rem; }
+  .block__intro--img { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; align-items: center; }
+  .block__img { margin: 0; border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 5; box-shadow: 0 30px 60px -30px rgba(8,40,52,.5); }
+  .block__img img { width: 100%; height: 100%; object-fit: cover; }
+  .block__cta { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.75rem; }
+
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
+  .cards > div, .features > div { height: 100%; }
+  .card { height: 100%; padding: 1.6rem 1.5rem; border-radius: 20px; background: var(--white); border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .card:hover { border-color: var(--turquoise); }
+  .card__num { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; margin-bottom: 1rem; background: linear-gradient(135deg, var(--turquoise), #1AB3A5); color: #06323F; font-family: var(--font-display); font-weight: 800; font-size: .9rem; box-shadow: 0 10px 20px -8px rgba(41,213,197,.8); }
+  .card h3 { font-size: 1.12rem; }
+  .card .prose { font-size: .98rem; color: var(--text-muted); }
+  .features { display: grid; gap: 1rem; }
+  .feature { padding: 1.5rem 1.6rem; border-radius: 18px; background: var(--blue-teal-tint); border-left: 4px solid var(--turquoise); }
+  .feature .prose { font-size: 1rem; }
+
+  .timeline { position: relative; margin-top: 2rem; }
+  .timeline__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.75rem; }
+  .timeline__rail { position: absolute; left: 25px; top: 10px; bottom: 10px; width: 3px; border-radius: 3px; background: var(--line); }
+  .timeline__fill { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(var(--turquoise), var(--blue-teal)); transform-origin: top; transform: scaleY(var(--progress, 0)); }
+  .timeline__step { position: relative; display: grid; grid-template-columns: 54px 1fr; gap: 1.25rem; }
+  .timeline__num { position: relative; z-index: 1; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--white); border: 3px solid var(--turquoise); color: var(--blue-teal); font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; box-shadow: 0 0 0 6px var(--white); }
+  .timeline__step h3 { margin: .7rem 0 .35rem; }
+
+  .areas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .area { padding: 1.25rem; border-radius: 16px; border: 1px solid var(--line); background: linear-gradient(160deg, var(--white), var(--turquoise-tint)); }
+  .area h3 { font-size: 1.02rem; margin: .5rem 0 .3rem; }
+  .area__pin { color: var(--blue-teal); }
+  .area__text { font-size: .92rem; color: var(--text-muted); }
+  .area__text :global(p) { margin: 0; }
+
+  .insights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .insights > div { height: 100%; }
+  .more-services { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+  .more-services ul { display: flex; flex-wrap: wrap; gap: .6rem; list-style: none; margin: 0; padding: 0; }
+  .more-services a { display: inline-block; padding: .55rem 1.1rem; border-radius: 999px; background: var(--white); border: 1px solid var(--line); color: var(--blue-teal); font-weight: 600; text-decoration: none; transition: background .2s, color .2s, transform .2s; }
+  .more-services a:hover { background: var(--blue-teal); color: var(--white); transform: translateY(-2px); }
+
+  @media (max-width: 1040px) {
+    .svc { grid-template-columns: 1fr; }
+    .svc__aside { order: 0; }
+    .svc__toc { display: none; }
+    .svc__sticky { position: static; }
+    .svc__book { display: none; }
+  }
+  @media (max-width: 900px) { .insights, .areas { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) {
+    .cards, .insights, .areas, .block__intro--img { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  // Highlight the section currently in view in the "On this page" list
+  const toc = document.querySelector('[data-toc]');
+  if (toc) {
+    const links = [...toc.querySelectorAll<HTMLAnchorElement>('a')];
+    const targets = links.map((a) => document.querySelector<HTMLElement>(a.hash)).filter(Boolean) as HTMLElement[];
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        links.forEach((a) => a.classList.toggle('is-active', a.hash === `#${e.target.id}`));
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    targets.forEach((t) => io.observe(t));
+  }
+</script>

@@ -1,0 +1,285 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Reviews from '../components/Reviews.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site, associations } from '../data/site';
+import { googleProfile } from '../data/reviews';
+
+const facts = [
+  { icon: '📚', label: 'I love to read' },
+  { icon: '🗂️', label: 'Organize' },
+  { icon: '🤝', label: 'Connect with people' },
+  { icon: '🌿', label: 'Explore nature' },
+  { icon: '🎶', label: 'Sing opera' },
+];
+
+const approaches = [
+  {
+    title: 'Relational & Personalized',
+    text: 'We strive to make every interaction personable and authentic. Before we draft any document, we want to get to know you: your family, your hopes and dreams, your concerns and your goals. We emphasize open, honest communication, transparency, trust and confidentiality, and we explain upfront the costs, what’s included in your plan, and which steps will be needed in the future.',
+  },
+  {
+    title: 'Educational & Convenient',
+    text: 'We’re here to educate you, answer your questions and simplify complex estate planning concepts and tools. With our education and counseling you’ll be empowered to make your own decisions for yourself and your family, with guidance at every step for your health, wealth and legacy.',
+  },
+  {
+    title: 'Your Vision & Our Guidance',
+    text: 'We welcome individuals and families from all walks of life and backgrounds, and we always treat you with respect and care. We listen with an open mind and heart, and tailor a plan that addresses your unique needs, so you, your family and your community are well prepared.',
+  },
+];
+
+const stats = [
+  { value: 15, suffix: '+', label: 'years focused on trusts, wills & estate planning' },
+  { value: 40, prefix: '~', label: 'years of practice from our Of Counsel, Greg Herman-Giddens' },
+  { value: googleProfile.rating, decimals: 1, label: `average rating across ${googleProfile.count} Google reviews` },
+  { value: 2, label: 'New York offices: Queens / Long Island and Manhattan' },
+];
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Daphne Bartal',
+  honorificSuffix: 'Esq., Tax LL.M.',
+  jobTitle: 'Estate Planning Attorney',
+  worksFor: { '@type': 'LegalService', name: site.name },
+  image: new URL('/images/wp/2024/12/Daphne-Bartal-Professional-Image.webp', Astro.site).toString(),
+}];
+---
+<Base
+  title="About Bartal Law | Your Family Legacy Lawyer in New York"
+  description="Meet Daphne Bartal, Esq., Tax LL.M., and the Bartal Law team. We help New York families plan, protect and preserve their legacy with flat-fee estate planning."
+  schema={schema}
+  image="/images/wp/2024/12/Daphne-Bartal-Professional-Image.webp"
+>
+  <PageHero
+    eyebrow="About Bartal Law"
+    title="Your family legacy lawyer, guiding you with compassion and clarity"
+    lead="Our primary objective is to educate and empower you to plan, so your wishes and legacy are carried on, and your loved ones are safeguarded through life’s unexpected, yet natural, events."
+    crumbs={[{ label: 'About' }]}
+  >
+    <Fragment slot="actions">
+      <a href={site.bookingUrl} class="btn btn--primary" target="_blank" rel="noopener" data-magnetic>Book a Consult</a>
+      <a href="#virtual" class="btn btn--ghost-light">Virtual &amp; in-person options</a>
+    </Fragment>
+  </PageHero>
+
+  <!-- Intro -->
+  <section class="section">
+    <div class="container intro">
+      <figure class="intro__img" data-reveal="clip" data-zoom="1.3">
+        <img src="/images/wp/2023/07/hands.webp" alt="Hands of a family joined together" width="480" height="536" loading="lazy" />
+      </figure>
+      <div class="intro__copy">
+        <p class="eyebrow" data-reveal="up">Who we are</p>
+        <h2 data-split>Estate planning, simplified</h2>
+        <p data-reveal="up">Estate planning can be complex, but our firm is here to simplify the process and guide you with compassion and clarity in securing your family’s future. We prioritize relationships and open communication, and we listen to your wishes and needs.</p>
+        <p data-reveal="up">We take a collaborative approach to your estate plan through every stage of planning and design, so the choices, and the goals, are yours.</p>
+        <p data-reveal="up">We are here for all types of families, from all walks of life: single, married, with kids or caring for furry babies, wealthy or just starting out, heading to college or toward retirement. Don’t leave your legacy to chance, to strangers, or to a court making these sensitive family decisions. <strong>Everyone needs an estate plan.</strong></p>
+        <div class="intro__links" data-reveal="up">
+          <a href="#virtual" class="pill">Virtual &amp; in-person options</a>
+          <a href="/estate-planning-services-in-new-york/" class="pill">Flat-fee services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats-band grain">
+    <div class="container">
+      <ul class="astats" data-stagger="110">
+        {stats.map((s) => (
+          <li data-reveal="tilt">
+            <span class="astats__num">{s.prefix}<span data-count={s.value} data-decimals={s.decimals || 0}>{s.decimals ? s.value.toFixed(s.decimals) : s.value}</span>{s.suffix}</span>
+            <span class="astats__label">{s.label}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Daphne -->
+  <section class="section daphne" id="daphne">
+    <div class="container daphne__grid">
+      <div class="dp" data-reveal="zoom">
+        <div class="dp__stage" data-tilt="8">
+          <div class="dp__frame"></div>
+          <div class="dp__ring" aria-hidden="true"></div>
+          <img class="dp__img" src="/images/wp/2024/12/Daphne-Bartal-Professional-Image.webp" alt="Daphne Bartal, Esq., Tax LL.M." width="1080" height="1350" loading="lazy" />
+          <div class="dp__tag"><strong>Daphne Bartal</strong>Esq., Tax LL.M.</div>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow" data-reveal="up">Meet your family legacy lawyer</p>
+        <h2 data-split>Daphne Bartal, Esq., Tax LL.M.</h2>
+        <p class="lead" data-reveal="up">Hi, I’m Daphne Bartal, and welcome to our family legacy firm!</p>
+        <p data-reveal="up">I’m an attorney with a dedicated legal career of over 15 years, primarily in trusts, wills, taxation and estate planning. I’m also a busy mom. As an attorney and a caregiver to family members with various needs, I understand first-hand the importance of proper planning for emergencies and natural life events.</p>
+        <p data-reveal="up">I strive to educate and empower you, with compassion and legal expertise, about the estate planning tools and strategies available, so you can protect yourself and your loved ones, and so that when life happens, it’s your choices and wishes that are honored.</p>
+        <p data-reveal="up">I’m here to answer your questions, simplify the legal landscape of wills and trusts, and propose solutions that fit you and your family’s needs. A tailored estate plan is an amazing tool for preserving and passing on your identity and values while you celebrate life, with the comfort of knowing you’ve left a legacy, and ease for those who come after.</p>
+        <div class="facts" data-reveal="up">
+          <p class="facts__title">Fun facts about me</p>
+          <ul data-stagger="80">
+            {facts.map((f) => <li data-reveal="zoom"><span aria-hidden="true">{f.icon}</span>{f.label}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Greg -->
+  <section class="section section--grey">
+    <div class="container greg">
+      <div>
+        <p class="eyebrow" data-reveal="up">Of Counsel</p>
+        <h2 data-split>Greg Herman-Giddens, Esq., Tax LL.M.</h2>
+        <p data-reveal="up">Greg Herman-Giddens, of TrustCounsel, has been practicing law for nearly 40 years. As Of Counsel on our team, Greg brings extensive experience, knowledge and creative solutions to complex planning matters. He is a Board Certified Specialist in Estate Planning and Probate Law (NC) and a Certified Financial Planner, serving clients in North Carolina, Florida and New York.</p>
+        <p data-reveal="up">Known for his empathetic approach and attention to detail, Greg is dedicated to guiding individuals and families through tailored legal, estate and business planning, ensuring their legacies are protected and their wishes honored.</p>
+        <p data-reveal="up">Greg received a B.A. from the University of North Carolina, a J.D. from Tulane University Law School, and an LL.M. in Estate Planning from the University of Miami School of Law. He is a member of the New York, North Carolina, Florida and Tennessee Bars, is licensed as a Solicitor in England and Wales, and is a full member of the international Society of Trust and Estate Practitioners. He has presented continuing legal education programs locally and nationally, has written numerous articles on estate planning, and often serves as an expert witness in trust and estate litigation.</p>
+        <ul class="creds" data-stagger="60">
+          <li data-reveal="zoom">Board Certified Specialist, Estate Planning &amp; Probate (NC)</li>
+          <li data-reveal="zoom">Certified Financial Planner</li>
+          <li data-reveal="zoom">NY · NC · FL · TN Bars</li>
+          <li data-reveal="zoom">Solicitor, England &amp; Wales</li>
+          <li data-reveal="zoom">STEP member</li>
+        </ul>
+      </div>
+      <div class="greg__photo" data-reveal="flip">
+        <div class="greg__card" data-tilt="8">
+          <img class="lift-sm" src="/images/wp/thumbs/Greg-Herman-Giddens-qwa70yb26954lxicnz64ysx3mj906nmxstgmoc3dsk.webp" alt="Greg Herman-Giddens, Esq., Tax LL.M." width="300" height="450" loading="lazy" />
+          <p class="lift"><strong>Greg Herman-Giddens</strong>Of Counsel</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Approaches -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow" data-reveal="up">How we work</p>
+        <h2 data-split>Our family legacy firm approach</h2>
+      </div>
+      <div class="approaches" data-stagger="130">
+        {approaches.map((a, i) => (
+          <div data-reveal="tilt">
+            <article class="approach" data-tilt="8">
+              <span class="approach__num lift">0{i + 1}</span>
+              <h3 class="lift-sm">{a.title}</h3>
+              <p>{a.text}</p>
+            </article>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Virtual firm -->
+  <section class="section section--tint virtual" id="virtual">
+    <div class="container virtual__grid">
+      <div class="virtual__media" data-reveal="flip">
+        <div class="virtual__img" data-zoom="1.25"><img src="/images/wp/2023/08/plan-ahead-1.webp" alt="A road sign reading Plan Ahead" width="480" height="536" loading="lazy" /></div>
+        <div class="virtual__float" data-parallax="-0.4">
+          <span>💻</span> Secure client portal, 24/7
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow" data-reveal="up">Virtual &amp; in-person</p>
+        <h2 data-split>A virtual-first law firm that still meets face to face</h2>
+        <p data-reveal="up">In our busy world, and as a mom to young children, I understand the importance of flexibility and convenience. Many people put off estate planning for years because of other commitments (I did too, I must admit!), so I designed a simplified, supportive, virtual planning process.</p>
+        <p data-reveal="up">You don’t need to leave your home or office. Most of our communication happens by phone and video calls, texts and email, saving you time, travel and stress. You’ll also get a secure online client portal to communicate, exchange documents and sign some of them (a few still need to be signed in person).</p>
+        <p data-reveal="up">And if you prefer meeting in person, you’re welcome at our offices in Queens and Manhattan, or we can even meet at your home.</p>
+        <div class="virtual__actions" data-reveal="up">
+          <a href={site.chatUrl} class="btn btn--dark" target="_blank" rel="noopener">Schedule a 15-minute call or Zoom</a>
+          <a href="/contact-us/" class="text-link">Other ways to reach us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Associations -->
+  <section class="section assoc">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow" data-reveal="up">Memberships &amp; associations</p>
+        <h2 data-split>Part of New York’s legal community</h2>
+      </div>
+      <ul class="assoc__grid" data-stagger="60">
+        {associations.map((a) => (
+          <li data-reveal="zoom"><div class="assoc__item" data-tilt="14"><img class="lift-sm" src={`/images/associations/${a.file}`} alt={a.name} loading="lazy" /></div></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Reviews tone="tint" />
+  <CtaBand text={`Ready to start planning? Book a Peace-of-Mind Planning Session to learn your options and our flat-fee pricing. Or schedule a quick <a href="${site.chatUrl}" target="_blank" rel="noopener">15-minute chat</a>, or email <a href="mailto:${site.email}">${site.email}</a>.`} />
+</Base>
+
+<style>
+  .intro { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .intro__img { margin: 0; border-radius: 28px; overflow: hidden; aspect-ratio: 480 / 536; box-shadow: 0 40px 80px -40px rgba(8,40,52,.6); }
+  .intro__img img { width: 100%; height: 100%; object-fit: cover; }
+  .intro__links { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+  .pill { display: inline-flex; align-items: center; gap: .4rem; padding: .55rem 1.1rem; border-radius: 999px; background: var(--blue-teal-tint); color: var(--blue-teal); font-weight: 600; text-decoration: none; transition: background .2s, color .2s; }
+  .pill:hover { background: var(--blue-teal); color: var(--white); }
+
+  .stats-band { position: relative; isolation: isolate; overflow: hidden; padding: clamp(3rem, 6vw, 4.5rem) 0; background: linear-gradient(120deg, #062F3C, var(--blue-teal)); color: rgba(255,255,255,.85); }
+  .astats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+  .astats li { display: grid; gap: .4rem; padding-left: 1.25rem; border-left: 2px solid rgba(41,213,197,.5); }
+  .astats__num { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.2rem, 4.5vw, 3.4rem); line-height: 1; color: var(--white); }
+  .astats__label { font-size: .95rem; }
+
+  .daphne { overflow: hidden; }
+  .daphne__grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .dp { max-width: 460px; width: 100%; margin-inline: auto; }
+  .dp__stage { position: relative; aspect-ratio: 4 / 5; }
+  .dp__frame { position: absolute; inset: 20% 3% 0 3%; border-radius: 36px; background: radial-gradient(circle at 70% 15%, #FFF39A, var(--yellow) 25%, var(--turquoise) 60%, var(--blue-teal)); box-shadow: 0 50px 80px -40px rgba(8,40,52,.7); }
+  .dp__ring { position: absolute; inset: 2% 30% 40% -6%; border-radius: 50%; border: 2px dashed rgba(11,110,138,.35); animation: orb-spin 60s linear infinite reverse; }
+  .dp__img { position: absolute; left: 4%; bottom: 0; width: 92%; transform: translateZ(60px); filter: drop-shadow(0 30px 30px rgba(8,40,52,.35)); border-radius: 0 0 36px 36px; }
+  .dp__tag { position: absolute; right: -4%; bottom: 8%; transform: translateZ(90px); padding: .8rem 1.1rem; border-radius: 16px; background: var(--white); box-shadow: 0 20px 40px -15px rgba(8,40,52,.5); font-size: .85rem; color: var(--text-muted); line-height: 1.3; }
+  .dp__tag strong { display: block; font-family: var(--font-display); color: var(--blue-teal); font-size: 1.05rem; }
+  .facts { margin-top: 1.75rem; padding: 1.25rem 1.4rem; border-radius: 18px; background: linear-gradient(140deg, var(--blue-teal-tint), var(--turquoise-tint)); }
+  .facts__title { font-family: var(--font-display); font-weight: 700; color: var(--blue-teal); margin-bottom: .75rem; }
+  .facts ul { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0; padding: 0; }
+  .facts li { display: inline-flex; align-items: center; gap: .45rem; padding: .45rem .9rem; border-radius: 999px; background: var(--white); font-weight: 600; font-size: .92rem; color: var(--text); box-shadow: var(--shadow); }
+
+  .greg { display: grid; grid-template-columns: 1.4fr .6fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .creds { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 1.5rem 0 0; padding: 0; }
+  .creds li { padding: .35rem .85rem; border-radius: 999px; background: var(--white); border: 1px solid var(--line); color: var(--blue-teal); font-weight: 600; font-size: .88rem; }
+  .greg__card { position: relative; border-radius: 26px; padding: 12px; background: var(--white); box-shadow: 0 40px 80px -40px rgba(8,40,52,.6); }
+  .greg__card img { width: 100%; border-radius: 18px; aspect-ratio: 2 / 3; object-fit: cover; }
+  .greg__card p { position: absolute; left: -1.25rem; bottom: 2rem; margin: 0; padding: .7rem 1rem; border-radius: 14px; background: var(--blue-teal); color: rgba(255,255,255,.85); font-size: .85rem; line-height: 1.3; box-shadow: 0 20px 40px -15px rgba(8,40,52,.6); }
+  .greg__card p strong { display: block; color: var(--white); font-family: var(--font-display); }
+
+  .approaches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .approaches > div { height: 100%; }
+  .approach { height: 100%; padding: 2rem; border-radius: 22px; background: var(--white); border: 1px solid var(--line); box-shadow: 0 30px 60px -35px rgba(8,40,52,.45); }
+  .approach__num { display: inline-block; font-family: var(--font-display); font-weight: 800; font-size: 2.6rem; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px var(--turquoise); margin-bottom: .75rem; }
+  .approach p { color: var(--text-muted); margin: 0; }
+
+  .virtual__grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .virtual__media { position: relative; max-width: 420px; }
+  .virtual__img { border-radius: 28px; aspect-ratio: 480 / 536; box-shadow: 0 40px 80px -40px rgba(8,40,52,.6); }
+  .virtual__img img { width: 100%; height: 100%; object-fit: cover; }
+  .virtual__float { position: absolute; right: -1.5rem; top: 12%; display: flex; align-items: center; gap: .5rem; padding: .8rem 1.1rem; border-radius: 16px; background: var(--white); box-shadow: 0 20px 40px -15px rgba(8,40,52,.5); font-weight: 600; color: var(--blue-teal); font-size: .92rem; }
+  .virtual__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.75rem; }
+
+  .assoc__grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .assoc__item { display: grid; place-items: center; height: 100px; padding: 1rem; border-radius: 16px; background: var(--white); border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .assoc__item img { max-height: 48px; width: auto; filter: grayscale(1); opacity: .8; transition: filter .3s, opacity .3s; }
+  .assoc__item:hover img { filter: none; opacity: 1; }
+
+  @media (max-width: 1000px) { .assoc__grid { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 900px) {
+    .intro, .daphne__grid, .greg, .virtual__grid { grid-template-columns: 1fr; }
+    .astats, .approaches { grid-template-columns: 1fr 1fr; }
+    .greg__photo { max-width: 320px; }
+    .intro__img { max-width: 440px; }
+  }
+  @media (max-width: 600px) {
+    .astats, .approaches { grid-template-columns: 1fr; }
+    .assoc__grid { grid-template-columns: repeat(2, 1fr); }
+    .virtual__float { right: .5rem; }
+    .dp__tag { right: 0; }
+  }
+</style>

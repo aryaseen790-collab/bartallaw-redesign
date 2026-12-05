@@ -2,7 +2,7 @@
 title: "Revise Your Will and Trust: Embrace Positive Change and Reflect Your Current Legacy"
 description: "Life happens. Plans change. Children arrive, relationships evolve, and that perfectly crafted WILL you wrote years ago might feel as dusty as an attic…"
 date: 2024-03-19
-image: "/images/wp/2024/03/Blue-Black-Modern-Tips-Build-Business-Blog-Banner.png"
+image: "/images/wp/2024/03/Blue-Black-Modern-Tips-Build-Business-Blog-Banner.webp"
 imageAlt: "A Guide to Updating Your Will and Trust"
 readingMinutes: 2
 ---
@@ -19,7 +19,7 @@ readingMinutes: 2
  <p>● <strong>Gather your documents</strong>: Retrieve your current Will and Trust, birth certificates, marriage licenses, property deeds, acquisition paperwork, and any other relevant documents. Having all your documents in one place will streamline the updating process and ensure nothing is overlooked.</p>
  <p>● <strong>Make a list</strong>: Think of any and note down any changes you want to make, including new beneficiaries, asset allocations, and specific wishes for your loved ones. Having a clear list will help you communicate your wishes effectively to your attorney and ensure nothing is missed during the update.</p>
  <p>● <strong>Find legal guidance</strong>: The attorneys at <a href="https://www.instagram.com/bartal_law" target="_blank" rel="noopener">Bartal Law Life &amp; Legacy Planning</a> are here to ensure your updated will and trust are valid and legally sound, and are according to your wishes and in light of changing laws. We are here for you throughout life natural changes. Professional legal guidance can help you navigate complex legal requirements and ensure your wishes are accurately reflected in your estate plan.</p>
- <h3><a href="/estate-planning-services/">Update Your Will and Trust</a></h3>
+ <h3><a href="/estate-planning-services-in-new-york/">Update Your Will and Trust</a></h3>
  <p><strong>Do you have a will or Trust that is more than 3 years old?</strong> It’s a good practice to revisit it!</p>
  <p>Start by booking a <strong><a href="https://calendly.com/bartallaw/peace-of-mind-planning-session" target="_blank" rel="noopener">Peace of Mind Planning Session</a></strong><strong>. </strong>We will review your current estate planning documents and give our recommendations if we believe updates are warranted.</p>
  <p><strong>Book your session <a href="https://calendly.com/bartallaw/peace-of-mind-planning-session" target="_blank" rel="noopener">HERE</a>.</strong></p>

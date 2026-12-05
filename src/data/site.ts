@@ -9,6 +9,12 @@ export const site = {
   phoneHref: 'tel:+17184752115',
   email: 'support@bartallaw.com',
   bookingUrl: 'https://calendly.com/bartallaw/peace-of-mind-planning-session',
+  chatUrl: 'https://calendly.com/bartallaw/15min',
+  // Contact form: paste a form-service endpoint here (e.g. Formspree "https://formspree.io/f/xxxx"
+  // or Web3Forms "https://api.web3forms.com/submit"). Left empty, the form opens the visitor's
+  // email app with the message filled in, addressed to `email`.
+  formEndpoint: '',
+  formAccessKey: '', // Web3Forms only: the public access key
   social: {
     instagram: 'https://www.instagram.com/bartal_law/',
     facebook: 'https://www.facebook.com/profile.php?id=100095697904985',
@@ -35,17 +41,18 @@ export const site = {
   ],
 };
 
+// Service pages. Their text lives in src/content/services/<slug>.json (migrated from WordPress).
 export const services = [
-  { label: 'Wills & Trusts', href: '/wills-and-trusts-services-in-new-york/' },
-  { label: 'Estate Planning', href: '/estate-planning-services-in-new-york/' },
-  { label: 'Asset Protection', href: '/nyc-asset-protection-lawyer-services/' },
-  { label: 'Healthcare Proxy', href: '/healthcare-proxy/' },
-  { label: 'Power of Attorney', href: '/power-of-attorney/' },
-  { label: 'Medicaid Planning', href: '/medicaid-planning-services/' },
-  { label: 'Business Succession Planning', href: '/business-succession-planning/' },
-  { label: 'Probate', href: '/probate-services/' },
-  { label: 'Guardianship', href: '/guardianship-services/' },
-];
+  { label: 'Wills & Trusts', href: '/wills-and-trusts-services-in-new-york/', image: '/images/wp/2026/04/Living-Trust-Agreement.webp', alt: 'A living trust agreement with a pen, key and sealed envelope', review: 'trusts', blurb: 'Wills, living trusts and revocable trusts that keep your family out of court.', keywords: ['trust', 'will'] },
+  { label: 'Estate Planning', href: '/estate-planning-services-in-new-york/', image: '/images/wp/2026/06/Family-Reviewing-a-Trust-Together.webp', alt: 'A family reviewing estate planning documents together at the kitchen table', review: 'estate', blurb: 'A complete, flat-fee plan for your assets, your children and your future care.', keywords: ['estate plan'] },
+  { label: 'Asset Protection', href: '/nyc-asset-protection-lawyer-services/', image: '/images/wp/2025/05/Estate-planner-holding-legal-documents-or-an-office-desk.webp', alt: 'An attorney reviewing legal documents at an office desk', review: 'trusts', blurb: 'Shield what you’ve built from creditors, lawsuits and long-term-care costs.', keywords: ['asset', 'creditor', 'irrevocable'] },
+  { label: 'Healthcare Proxy', href: '/healthcare-proxy/', image: '/images/wp/2025/01/Healthcare-Proxy-Services.webp', alt: 'Two healthcare professionals reviewing a healthcare proxy document', review: 'medicaid', blurb: 'Name who speaks for you when you can’t speak for yourself.', keywords: ['health', 'proxy'] },
+  { label: 'Power of Attorney', href: '/power-of-attorney/', image: '/images/wp/2025/12/How-to-Get-Power-of-Attorney.webp', alt: 'A power of attorney document on a lawyer’s desk', review: 'estate', blurb: 'Durable, financial and medical powers of attorney under New York law.', keywords: ['power of attorney'] },
+  { label: 'Medicaid Planning', href: '/medicaid-planning-services/', image: '/images/wp/2025/01/Medicaid-Planning-In-New-York-1024x579.webp', alt: 'Medicaid planning documents and a stethoscope on a desk', review: 'medicaid', blurb: 'Qualify for long-term care while protecting your home and savings.', keywords: ['medicaid', 'aging', 'elder'] },
+  { label: 'Business Succession Planning', href: '/business-succession-planning/', image: '/images/wp/2025/01/Business-Succession-Planning-In-New-York-1024x579.webp', alt: 'A handshake in front of the New York skyline at sunset', review: 'estate', blurb: 'Make sure your business outlasts you, on your terms.', keywords: ['business', 'llc'] },
+  { label: 'Probate', href: '/probate-services/', image: '/images/wp/2025/06/Probate-petition.webp', alt: 'A probate petition being reviewed on a desk with a gavel', review: 'probate', blurb: 'Guidance for executors and families through New York probate.', keywords: ['probate', 'executor', 'intestacy'] },
+  { label: 'Guardianship', href: '/guardianship-services/', image: '/images/wp/2024/03/When-Is-Financial-Guardianship-Needed.webp', alt: 'A family with young children and their dog at home', review: 'estate', blurb: 'Guardianship for minors and adults who need someone in their corner.', keywords: ['guardian'] },
+] as const;
 
 export const nav = [
   { label: 'Home', href: '/' },
@@ -120,11 +127,4 @@ export const associations = [
   { name: 'ARAG', file: 'arag.webp' },
 ];
 
-export const reviews = [
-  { name: 'Sarit K.', text: 'They provided me with both professional and compassionate service, making the entire estate planning process feel personal and stress-free.', url: 'https://www.google.com/maps/contrib/112308465585213152294/reviews' },
-  { name: 'Zvi A.', text: 'The attorney from Bartal Law in Queens, NY assisted our family with a probate matter. She was professional, answered all our questions, and the service was efficient and reasonably priced. Thank you very much!', url: 'https://www.google.com/maps/contrib/113396586426949707998/reviews' },
-  { name: 'Olivier A.', text: 'Fantastic service. They are nice, honest and the price was better than other law firms I contacted before. If I had to look again for a law firm I would still choose Bartal Law Life & Legacy Planning.', url: 'https://www.google.com/maps/contrib/109709583962404414820/reviews' },
-  { name: 'Camille Obadia B.', text: 'One of the best law firms in the business. I like the personal attention that they give. They learn about your needs so they can help you in the best way possible. Nice people and very professional with lots of experience.', url: 'https://www.google.com/maps/contrib/105277121028313117703/reviews' },
-  { name: 'Channa G.', text: 'Attorney Bartal is quite knowledgeable in her field! If you need an estate plan to assist your family to get things in order in the event of an emergency, give her a call.', url: 'https://www.google.com/maps/contrib/107010754182719464262/reviews' },
-  { name: 'Zvi Wilor T.', text: 'Ty great', url: 'https://www.google.com/maps/contrib/110209971150563706260/reviews' },
-];
+// Google reviews live in src/data/reviews.ts

@@ -1,0 +1,64 @@
+---
+// Contact card + both office addresses + map. Used on the homepage, contact and service pages.
+import { site } from '../data/site';
+interface Props { heading?: string; lead?: string; showHead?: boolean }
+const {
+  heading = 'Two New York offices, one phone number',
+  lead = 'Most clients never need to visit. We work virtually across New York, but you’re always welcome in person.',
+  showHead = true,
+} = Astro.props;
+---
+<section class="section" id="contact">
+  <div class="container">
+    {showHead && (
+      <div class="section-head section-head--center" data-reveal="up">
+        <p class="eyebrow">Where we work</p>
+        <h2 data-split>{heading}</h2>
+        <p class="lead">{lead}</p>
+      </div>
+    )}
+    <div class="offices" data-stagger="110">
+      <div data-reveal="tilt">
+        <div class="office office--primary" data-tilt="6">
+          <h3 class="lift-sm">Call or email</h3>
+          <p class="lift"><a href={site.phoneHref} class="office__big">{site.phone}</a></p>
+          <p class="lift-sm"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+          <a href={site.bookingUrl} class="btn btn--primary lift-sm" target="_blank" rel="noopener">Book a Session</a>
+        </div>
+      </div>
+      {site.offices.map((o) => (
+        <div data-reveal="tilt">
+          <div class="office" data-tilt="6">
+            <span class="office__pin lift-sm" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+            <h3 class="lift-sm">{o.name}</h3>
+            <address>{o.street}<br />{o.city}, {o.region} {o.postal}</address>
+            {o.note && <p class="office__note">{o.note}</p>}
+            <a href={o.maps} class="text-link" target="_blank" rel="noopener">Get directions</a>
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="map" data-reveal="clip">
+      <iframe
+        title="Map of the Bartal Law Queens office"
+        src="https://www.google.com/maps?q=61-43%20186th%20St%20Ste%20465%20Fresh%20Meadows%20NY%2011365&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<style>
+  .offices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .offices > div { height: 100%; }
+  .office { height: 100%; padding: 1.9rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); box-shadow: var(--shadow); }
+  .office--primary { background: linear-gradient(150deg, var(--blue-teal-tint), var(--turquoise-tint)); border-color: transparent; }
+  .office address { font-style: normal; margin-bottom: .75rem; }
+  .office__big { font-family: var(--font-display); font-weight: 800; font-size: 1.4rem; color: var(--blue-teal); text-decoration: none; }
+  .office__note { color: var(--text-muted); font-style: italic; }
+  .office__pin { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; margin-bottom: 1rem; background: var(--blue-teal); color: var(--turquoise); }
+  .map { margin-top: 1.25rem; border-radius: var(--radius); overflow: hidden; height: 380px; background: var(--grey); }
+  .map iframe { width: 100%; height: 100%; border: 0; filter: saturate(.85) contrast(1.05); }
+  @media (max-width: 900px) { .offices { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .offices { grid-template-columns: 1fr; } }
+</style>

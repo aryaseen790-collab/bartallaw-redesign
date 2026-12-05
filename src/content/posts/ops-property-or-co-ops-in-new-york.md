@@ -35,8 +35,8 @@ readingMinutes: 5
  <p>Secure your family’s future and protect your legacy with confidence. The expert team at Bartallaw.com offers reliable <strong>estate planning and probate services</strong> across <strong>New York</strong>, guiding you through every step with compassion and clarity. Don’t wait to make these important decisions. Let us help you navigate the complexities of probate and ensure your wishes are honored. Visit Bartallaw.com or contact us today for a consultation to gain peace of mind and put a solid plan in place for your loved ones.</p>
  <p><a href="/contact-us/">Contact Us</a> Now or call <strong><a href="tel:+17184752115">+1-718-475-2115</a></strong> to schedule your session.</p>
  <h3>Get a discounted Peace of Mind Session</h3>
-<p><a href="/estate-planning-services/">BOOK A PEACE OF MIND PLANNING SESSION</a> — now available at a discounted rate exclusively through Bartal Law NYC.</p>
-<a href="/estate-planning-services/" class="btn btn--dark">Schedule your consultation today</a>   <h2>Frequently Asked Questions</h2>
+<p><a href="/estate-planning-services-in-new-york/">BOOK A PEACE OF MIND PLANNING SESSION</a> — now available at a discounted rate exclusively through Bartal Law NYC.</p>
+<a href="/estate-planning-services-in-new-york/" class="btn btn--dark">Schedule your consultation today</a>   <h2>Frequently Asked Questions</h2>
  <details><summary>What is a co-op property?</summary><p>A co-op property is a type of residential building where you are buying shares in a corporation. This corporation owns the entire building, and you get a lease to live in one of the units as you are a shareholder, not a property owner.</p>
 </details>
 <details><summary>Do co-ops pay property taxes?</summary><p>Yes. The city taxes the whole co-op building. The co-op corporations pay the taxes and then charge the co-op owners as part of the monthly maintenance fees.</p>

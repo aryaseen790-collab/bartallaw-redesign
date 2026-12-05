@@ -1,0 +1,187 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import PostCard from '../components/PostCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+import { getPosts, topics, topicsFor } from '../lib/posts';
+
+const posts = await getPosts();
+const [featured, ...rest] = posts;
+const counts = Object.fromEntries(topics.map((t) => [t.id, posts.filter((p) => topicsFor(p.data.title).includes(t.id)).length]));
+const PAGE = 12;
+
+// Official resources (please confirm with the firm before launch)
+const links = [
+  { label: 'New York State Unified Court System', note: 'Surrogate’s Court forms and information', href: 'https://www.nycourts.gov/' },
+  { label: 'NY Medicaid (Department of Health)', note: 'Eligibility and long-term care', href: 'https://www.health.ny.gov/health_care/medicaid/' },
+  { label: 'NYS Department of Taxation: Estate Tax', note: 'New York estate tax rules and forms', href: 'https://www.tax.ny.gov/pit/estate/etidx.htm' },
+  { label: 'IRS: Estate and Gift Taxes', note: 'Federal exemption amounts and filing', href: 'https://www.irs.gov/businesses/small-businesses-self-employed/estate-and-gift-taxes' },
+];
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: 'Bartal Law News & Insights',
+  url: new URL('/news-links/', Astro.site).toString(),
+  blogPost: posts.slice(0, 20).map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, datePublished: p.data.date.toISOString(), url: new URL(`/${p.id}/`, Astro.site).toString() })),
+}];
+---
+<Base
+  title="News & Links | Estate Planning Insights from Bartal Law"
+  description="Estate planning news, guides and links from Bartal Law. Stay informed on wills, trusts, Medicaid, probate and strategies to protect your family's legacy in New York."
+  schema={schema}
+>
+  <PageHero
+    eyebrow="News & Links"
+    title="Estate planning insights for New York families"
+    lead={`${posts.length} plain-English articles on wills, trusts, Medicaid, probate and more, written to help you plan with confidence.`}
+    crumbs={[{ label: 'News & Links' }]}
+    compact
+  >
+    <Fragment slot="actions">
+      <a href={site.chatUrl} class="btn btn--primary" target="_blank" rel="noopener" data-magnetic>Book a seminar or talk</a>
+      <a href="#articles" class="btn btn--ghost-light">Browse articles</a>
+    </Fragment>
+  </PageHero>
+
+  <section class="section news">
+    <div class="container">
+      <div class="featured" data-reveal="tilt"><PostCard post={featured} featured eager /></div>
+
+      <div class="filters" id="articles" data-reveal="up">
+        <div class="filters__chips" role="group" aria-label="Filter articles by topic">
+          <button type="button" class="chip is-active" data-topic="all" aria-pressed="true">All <span>{posts.length}</span></button>
+          {topics.map((t) => <button type="button" class="chip" data-topic={t.id} aria-pressed="false">{t.label} <span>{counts[t.id]}</span></button>)}
+        </div>
+        <label class="search">
+          <span class="sr-only">Search articles</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input type="search" placeholder="Search articles…" data-search />
+        </label>
+      </div>
+      <p class="results" role="status" aria-live="polite" data-results></p>
+
+      <ul class="grid" data-grid>
+        {rest.map((p, i) => (
+          <li class:list={['grid__item', { 'is-paged-out': i >= PAGE }]} data-item>
+            <div data-reveal="tilt"><PostCard post={p} /></div>
+          </li>
+        ))}
+      </ul>
+      <p class="empty" data-empty hidden>No articles match that search. Try another word, or <a href="/contact-us/">ask us directly</a>.</p>
+      <div class="more"><button type="button" class="btn btn--ghost" data-more data-page={PAGE}>Load more articles</button></div>
+    </div>
+  </section>
+
+  <section class="section section--grey">
+    <div class="container links">
+      <div>
+        <p class="eyebrow" data-reveal="up">Helpful links</p>
+        <h2 data-split>Official resources</h2>
+        <p data-reveal="up">Trusted government sources we often point clients to. For advice about your own situation, <a href="/contact-us/">get in touch</a>.</p>
+      </div>
+      <ul class="links__list" data-stagger="90">
+        {links.map((l) => (
+          <li data-reveal="right">
+            <a href={l.href} target="_blank" rel="noopener" class="link-card" data-tilt="6">
+              <span><strong>{l.label}</strong><small>{l.note}</small></span>
+              <span class="link-card__arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand heading="Book a Peace-of-Mind Planning Session" text="Get empowered and educated on how to protect and plan for your family and assets, from the comfort of your own home." />
+</Base>
+
+<style>
+  .featured { margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+  .filters { position: sticky; top: 86px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 0; background: rgba(255,255,255,.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); scroll-margin-top: 100px; }
+  .filters__chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .chip { font: inherit; font-weight: 600; font-size: .9rem; padding: .45rem .95rem; border-radius: 999px; border: 1px solid var(--line); background: var(--white); color: var(--blue-teal); cursor: pointer; transition: background .2s, color .2s, transform .2s, box-shadow .2s; }
+  .chip span { opacity: .55; font-weight: 500; margin-left: .15rem; }
+  .chip:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .chip.is-active { background: var(--blue-teal); color: var(--white); border-color: var(--blue-teal); }
+  .search { display: flex; align-items: center; gap: .5rem; padding: .5rem .9rem; border-radius: 999px; border: 1.5px solid rgba(11,110,138,.2); background: var(--white); color: var(--text-muted); min-width: 240px; }
+  .search:focus-within { border-color: var(--turquoise); box-shadow: 0 0 0 4px rgba(41,213,197,.2); }
+  .search input { border: 0; outline: none; font: inherit; width: 100%; background: transparent; }
+  .results { margin: 1rem 0 1.25rem; color: var(--text-muted); font-size: .95rem; min-height: 1.5em; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+  .grid__item { transition: opacity .4s var(--ease-out), transform .5s var(--ease-out); }
+  .grid__item > div { height: 100%; }
+  .grid__item.is-hidden, .grid__item.is-paged-out { display: none; }
+  .grid__item.is-entering { opacity: 0; transform: translateY(24px) scale(.97); }
+  .empty { text-align: center; padding: 3rem 0; color: var(--text-muted); }
+  .more { text-align: center; margin-top: 2.5rem; }
+  .more [hidden] { display: none; }
+
+  .links { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  .links__list { display: grid; gap: .8rem; list-style: none; margin: 0; padding: 0; }
+  .link-card { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.3rem; border-radius: 16px; background: var(--white); border: 1px solid var(--line); text-decoration: none; color: var(--text); box-shadow: var(--shadow); }
+  .link-card strong { display: block; color: var(--blue-teal); font-family: var(--font-display); }
+  .link-card small { color: var(--text-muted); font-size: .9rem; }
+  .link-card__arrow { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--turquoise-tint); color: var(--blue-teal); font-weight: 700; transition: background .2s, transform .3s; }
+  .link-card:hover .link-card__arrow { background: var(--turquoise); transform: rotate(45deg); }
+
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } .links { grid-template-columns: 1fr; } .filters { position: static; } }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } .search { min-width: 0; width: 100%; } }
+</style>
+
+<script>
+  const grid = document.querySelector<HTMLElement>('[data-grid]');
+  if (grid) {
+    const items = [...grid.querySelectorAll<HTMLElement>('[data-item]')];
+    const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-topic]')];
+    const search = document.querySelector<HTMLInputElement>('[data-search]')!;
+    const more = document.querySelector<HTMLButtonElement>('[data-more]')!;
+    const results = document.querySelector<HTMLElement>('[data-results]')!;
+    const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+    const PAGE = Number(more.dataset.page) || 12;
+    let topic = 'all';
+    let shown = PAGE;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const apply = (animate = true) => {
+      const q = search.value.trim().toLowerCase();
+      const matches = items.filter((li) => {
+        const card = li.querySelector<HTMLElement>('[data-topics]')!;
+        const okTopic = topic === 'all' || card.dataset.topics!.split(' ').includes(topic);
+        const okText = !q || card.dataset.title!.includes(q) || (card.textContent || '').toLowerCase().includes(q);
+        return okTopic && okText;
+      });
+      items.forEach((li) => {
+        const idx = matches.indexOf(li);
+        const visible = idx > -1 && idx < shown;
+        const wasHidden = li.classList.contains('is-hidden') || li.classList.contains('is-paged-out');
+        li.classList.toggle('is-hidden', idx === -1);
+        li.classList.toggle('is-paged-out', idx >= shown);
+        if (visible) {
+          li.querySelector('[data-reveal]')?.classList.add('is-in');
+          if (wasHidden && animate && !reduced) {
+            li.classList.add('is-entering');
+            li.style.transitionDelay = `${Math.min(idx % PAGE, 8) * 40}ms`;
+            requestAnimationFrame(() => requestAnimationFrame(() => li.classList.remove('is-entering')));
+          }
+        }
+      });
+      more.hidden = matches.length <= shown;
+      empty.hidden = matches.length > 0;
+      const filtered = topic !== 'all' || q;
+      results.textContent = filtered ? `${matches.length} article${matches.length === 1 ? '' : 's'} found` : '';
+    };
+
+    chips.forEach((c) => c.addEventListener('click', () => {
+      topic = c.dataset.topic!;
+      chips.forEach((x) => { x.classList.toggle('is-active', x === c); x.setAttribute('aria-pressed', String(x === c)); });
+      shown = PAGE; apply();
+    }));
+    let t: number | undefined;
+    search.addEventListener('input', () => { clearTimeout(t); t = window.setTimeout(() => { shown = PAGE; apply(); }, 120); });
+    more.addEventListener('click', () => { shown += PAGE; apply(); });
+    apply(false);
+  }
+</script>

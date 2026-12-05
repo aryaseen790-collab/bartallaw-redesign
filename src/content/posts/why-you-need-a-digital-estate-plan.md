@@ -59,4 +59,4 @@ readingMinutes: 7
  <p>Secure your online footprint now—<strong>because your digital life deserves a plan, too.</strong></p>
  <h3>Get a discounted Peace of Mind Session</h3>
 <p>Book a Peace of Mind Planning Session with a Spring Discount applied, when you mention this blog post.</p>
-<a href="/estate-planning-services/" class="btn btn--dark">Schedule your consultation today</a>
+<a href="/estate-planning-services-in-new-york/" class="btn btn--dark">Schedule your consultation today</a>

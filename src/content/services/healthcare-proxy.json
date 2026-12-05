@@ -40,7 +40,7 @@
     {
       "kind": "content",
       "heading": "What You Need to Know About Healthcare Proxy Documents",
-      "lead": "<p>Healthcare proxy documents empower someone you trust to act in your best interests when you can’t. With explicit state-compliant guidelines, you’ll gain peace of mind knowing your healthcare decisions will be honored.</p><p><strong> <strong>Why Choose Us? </strong></strong></p>",
+      "lead": "<p>Healthcare proxy documents empower someone you trust to act in your best interests when you can’t. With explicit state-compliant guidelines, you’ll gain peace of mind knowing your healthcare decisions will be honored.</p><ul> <li>Understand state-specific laws.</li> <li>Easily set up legally sound, personalized documents.</li> <li>Ensure your choices are clear and respected.</li> </ul><p><strong> <strong>Why Choose Us? </strong></strong></p>",
       "items": [
         {
           "title": "Expert Guidance",
@@ -72,7 +72,7 @@
           "html": "<p>Receive tailored advice and clear steps to protect your assets and set up your Healthcare Proxy. </p>"
         },
         {
-          "title": "Peace of Maind",
+          "title": "Peace of Mind",
           "html": "<p>Secure your family’s financial stability and healthcare decisions with plans you can trust. </p>"
         }
       ],

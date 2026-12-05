@@ -2,13 +2,13 @@
 title: "Life Happens: Update Your Estate Plan"
 description: "Life is full of unexpected turns. You fall in love, get married, start a family, or unfortunately, experience loss. While these are significant milestones…"
 date: 2024-09-04
-image: ""
-imageAlt: "Life Happens: Update Your Estate Plan"
+image: "/images/wp/2024/09/Life-Happens-Update-Your-Estate-Plan-1-1024x576.webp"
+imageAlt: "Life Happens Update Your Estate Plan Thumbnail"
 readingMinutes: 1
 ---
 
 <p>Life is full of unexpected turns. You fall in love, get married, start a family, or unfortunately, experience loss. While these are significant milestones, they also signal a crucial time to revisit your estate plan. Let’s break it down.</p>
- <p><img src="/images/wp/2024/09/Life-Happens-Update-Your-Estate-Plan-1-1024x576.webp" alt="Life Happens Update Your Estate Plan Thumbnail" width="1024" height="576" loading="lazy" decoding="async" /></p>
+ <p></p>
    <h2>Getting Married</h2>
    <p>Congratulations on finding your forever plus one! But have you thought about updating your legal documents? Marriage can dramatically change your financial picture. It’s the perfect time to either update your will or trust, or, if you don’t have a will or trust, get one.. Don’t forget about beneficiary designations on your retirement accounts and life insurance policies.</p>
    <h2>Going Your Separate Ways</h2>

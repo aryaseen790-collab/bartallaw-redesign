@@ -2,7 +2,7 @@
 title: "When Is Financial Guardianship Needed?"
 description: "Learn about financial guardianship, when it’s needed, and alternative options. Discover how Bartal Law Life & Legacy Planning Firm can guide you in…"
 date: 2024-03-31
-image: "/images/wp/2024/03/When-Is-Financial-Guardianship-Needed.jpg"
+image: "/images/wp/2024/03/When-Is-Financial-Guardianship-Needed.webp"
 imageAlt: "When Is Financial Guardianship Needed?"
 readingMinutes: 2
 ---

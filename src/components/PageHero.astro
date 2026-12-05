@@ -1,0 +1,66 @@
+---
+// Hero band for inner pages: breadcrumbs, split-word headline, optional photo in a
+// 3D-tilted frame with scroll parallax, and floating orbs.
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  crumbs?: { label: string; href?: string }[];
+  image?: string;
+  imageAlt?: string;
+  imagePos?: string;
+  compact?: boolean;
+}
+const { eyebrow, title, lead, crumbs = [], image, imageAlt = '', imagePos = '50% 50%', compact = false } = Astro.props;
+const trail = [{ label: 'Home', href: '/' }, ...crumbs];
+const crumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: trail.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, ...(c.href ? { item: new URL(c.href, Astro.site).toString() } : {}) })),
+};
+---
+<section class:list={['page-hero', 'grain', { 'page-hero--image': image, 'page-hero--compact': compact }]}>
+  <div class="orbs" aria-hidden="true" data-parallax="0.25"><span class="orb orb--a"></span><span class="orb orb--b"></span><span class="orb orb--c"></span></div>
+  <div class="container ph">
+    <div class="ph__copy">
+      <nav aria-label="Breadcrumb" data-reveal="down">
+        <ol class="breadcrumbs">
+          {trail.map((c, i) => <li>{c.href && i < trail.length - 1 ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>)}
+        </ol>
+      </nav>
+      {eyebrow && <p class="eyebrow" data-reveal="up">{eyebrow}</p>}
+      <h1 data-split>{title}</h1>
+      {lead && <p class="lead" data-reveal="up" data-reveal-delay="250" set:html={lead} />}
+      {Astro.slots.has('actions') && <div class="ph__actions" data-reveal="up" data-reveal-delay="380"><slot name="actions" /></div>}
+    </div>
+    {image && (
+      <div class="ph__media" data-reveal="flip" data-reveal-delay="200">
+        <div class="ph__frame" data-tilt="7">
+          <div class="ph__img" data-zoom="1.2"><img src={image} alt={imageAlt} style={`object-position:${imagePos}`} loading="eager" fetchpriority="high" decoding="async" /></div>
+          <span class="ph__badge lift"><slot name="badge" /></span>
+        </div>
+      </div>
+    )}
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(crumbSchema)} />
+</section>
+
+<style>
+  .ph { position: relative; display: grid; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .page-hero--image .ph { grid-template-columns: 1.15fr .85fr; }
+  .page-hero--compact { padding-bottom: clamp(3rem, 6vw, 4.5rem); }
+  .ph__actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.75rem; }
+  .ph__actions:empty { display: none; }
+  .ph__media { position: relative; }
+  .ph__frame { border-radius: 28px; box-shadow: 0 50px 90px -40px rgba(0,0,0,.6); }
+  .ph__img { border-radius: 28px; aspect-ratio: 4 / 5; max-height: 520px; width: 100%; }
+  .ph__img img { width: 100%; height: 100%; object-fit: cover; }
+  .ph__frame::before { content: ''; position: absolute; inset: -14px 14px 14px -14px; border: 2px solid rgba(41,213,197,.55); border-radius: 30px; transform: translateZ(-30px); }
+  .ph__badge { position: absolute; left: -1.5rem; bottom: 1.75rem; }
+  .ph__badge:empty { display: none; }
+  @media (max-width: 900px) {
+    .page-hero--image .ph { grid-template-columns: 1fr; }
+    .ph__media { max-width: 420px; }
+    .ph__badge { left: .75rem; }
+  }
+</style>

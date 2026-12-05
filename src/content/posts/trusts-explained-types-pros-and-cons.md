@@ -10,16 +10,20 @@ readingMinutes: 6
 <p>Planning your monetary future? Enter the interesting globe of counts on, where you hand over assets to a person (trustee) for the advantage of on your own or others (recipients). Yet picking the right depend on needs recognizing the subtleties, especially the battle between revocable and irrevocable trust funds.</p>
    <h2>What is a Trust?</h2>
 <p>A trust is a legal arrangement where a person (the grantor) transfers assets to a trustee, who manages them for the benefit of designated beneficiaries. Trusts are often used for estate planning, asset protection, and tax benefits. They offer flexibility and control over how assets are distributed.</p>
-<a href="/estate-planning-services/" class="btn btn--dark">Look at our Estate Planning services</a>   <h2>Types of Trusts</h2>
+<a href="/estate-planning-services-in-new-york/" class="btn btn--dark">Look at our Estate Planning services</a>   <h2>Types of Trusts</h2>
    1<h3>Revocable Trusts</h3>
 <p>Think of revocable trusts as your ever-evolving wardrobe. You can add, remove, or change clothes (assets) any time you please. Want to change Trustees? Simply amend the trust. Want to add your new grandchild? Consider it done.</p>
    <h4>Pros:</h4>
-  Ultimate control: You’re the fashionista in charge, tweaking your financial outfit as needed. Avoids probate: Assets skip the court process, ensuring a smoother transition to beneficiaries. Disability protection: A designated successor trustee steps in if you become incapacitated.  <h4>Cons:</h4>
-  No creditor protection: Assets remain vulnerable to lawsuits and debts. Tax implications: Your estate still includes the trust assets for tax purposes.      2<h3>Irrevocable Trusts</h3>
+ <ul> <li>Ultimate control: You’re the fashionista in charge, tweaking your financial outfit as needed.</li> <li>Avoids probate: Assets skip the court process, ensuring a smoother transition to beneficiaries.</li> <li>Disability protection: A designated successor trustee steps in if you become incapacitated.</li> </ul>
+ <h4>Cons:</h4>
+ <ul> <li>No creditor protection: Assets remain vulnerable to lawsuits and debts.</li> <li>Tax implications: Your estate still includes the trust assets for tax purposes.</li> </ul>
+     2<h3>Irrevocable Trusts</h3>
 <p>Now for the irrevocable trust, which, unlike a stubborn pair of jeans, cannot be easily returned once donated. Once you form the trust and move assets in, they’re out of your taxable estate for good. This could help lower your estate tax bill. But, like a diamond-encrusted pair of heels, they come with a cost: limited control. You can’t easily take them back or change beneficiaries.</p>
    <h4>Pros:</h4>
-  Asset protection: Shields assets from creditors and lawsuits, offering financial security for your loved ones. Tax benefits: Removes assets from your taxable estate, potentially saving your heirs a hefty tax bill. Medicaid eligibility: Can help qualify for Medicaid assistance if needed.  <h4>Cons:</h4>
-  Limited control: Once you donate, those assets are out of your hands. Say goodbye to wardrobe swaps. Complexities: Setting up and maintaining an irrevocable trust can be intricate, so seek professional guidance.     <h2>5 Key Benefits of Using a Trust</h2>
+ <ul> <li>Asset protection: Shields assets from creditors and lawsuits, offering financial security for your loved ones.</li> <li>Tax benefits: Removes assets from your taxable estate, potentially saving your heirs a hefty tax bill.</li> <li>Medicaid eligibility: Can help qualify for Medicaid assistance if needed.</li> </ul>
+ <h4>Cons:</h4>
+ <ul> <li>Limited control: Once you donate, those assets are out of your hands. Say goodbye to wardrobe swaps.</li> <li>Complexities: Setting up and maintaining an irrevocable trust can be intricate, so seek professional guidance.</li> </ul>
+    <h2>5 Key Benefits of Using a Trust</h2>
 <p>So, you’re thinking about estate planning? Smart move! And heard of a Will, and perhaps also of a Trust right? But what is a Trust and why should you often use it instead of a Will. So let’s talk about one of the coolest tools you can use: the Revocable Living Trust. Trust me, its a sophisticated tool that every family should consider as it’s downright awesome! In this blog post, we’ll break down the top five reasons why a revocable living trust might just be the perfect fit for your and your family needs.</p>
    <h3>Skip the Probate Drama</h3>
  <p>Okay, nobody likes drama, especially when it involves your hard-earned assets. We strive to preserve family harmony during life, and let alone after death. We want to ensure our children all continue to get along and work together, that’s the hope.</p>
@@ -57,4 +61,4 @@ readingMinutes: 6
  <p>We’re here to help you create a customized trust-based estate plan that meets your needs.</p>
  <h3>Get a discounted Peace of Mind Session</h3>
 <p>Book a Peace of Mind Planning Session for a limited-time discounted rate of $350 when you mention this blog post.</p>
-<a href="/estate-planning-services/" class="btn btn--dark">Schedule your consultation today</a>
+<a href="/estate-planning-services-in-new-york/" class="btn btn--dark">Schedule your consultation today</a>

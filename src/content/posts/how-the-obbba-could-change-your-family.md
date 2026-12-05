@@ -25,7 +25,7 @@ readingMinutes: 7
  <ul> <li><strong>Original bonus:</strong> The government pays the first $1,000 for kids born between 2025 and 2028.</li> <li><strong>Employer perk:</strong> Employers can also add up to $2,500 a year, tax-free to the employee.</li> </ul>
  <p>Trump Accounts are meant to provide more flexibility than 529 college savings plans because the money is not earmarked for educational spending. After the child reaches 18, the money can be withdrawn for any purpose — college tuition and a home down payment as well as capital to start a business.</p>
  <p>Simpler than traditional trusts, which don’t have the same kind of legal overhead or significant administrative fees a Trump Account still does not offer the <a href="/nyc-asset-protection-lawyer-services/">asset protection</a> or control over distributions.</p>
-    <figure><img src="/images/wp/2024/02/Green-and-White-Simple-Blog-Post-Guide-LinkedIn-Article-Cover-Image-5-1024x307.png" alt="Will Your Estate, and Assets Be Subject To Taxes" width="604" height="181" loading="lazy" decoding="async" /></figure>
+    <figure><img src="/images/wp/2024/02/Green-and-White-Simple-Blog-Post-Guide-LinkedIn-Article-Cover-Image-5-1024x307.webp" alt="Will Your Estate, and Assets Be Subject To Taxes" width="604" height="181" loading="lazy" decoding="async" /></figure>
  <p>Discover how we can help you minimize gift and estate taxes.</p>
   <a href="/2025-annual-gift-tax-exclusion/" class="btn btn--dark"><em>Find out more</em></a>      <h2>Planning for the Next Generation</h2>
  <p>With larger exemptions and flexible savings tools available, families have the opportunity to recalibrate how they pass money on. Here is how the OBBBA revolutionizes the game:</p>
@@ -50,8 +50,8 @@ readingMinutes: 7
  <p>Leave nothing about these choices to chance. If you are in New York, the compassionate attorneys at Bartal Law in Fresh Meadows can help. Visit bartallaw. com to arrange a private consultation and ask how the OBBBA’s which present themselves can serve your legacy and family best. Protect what is most important to you — contact Bartal Law today.</p>
  <p><a href="/contact-us/">Contact Us</a> Now or call <strong><a href="tel:+17184752115">+1-718-475-2115</a></strong> to schedule your session.</p>
  <h3>Get a discounted Peace of Mind Session</h3>
-<p><a href="/estate-planning-services/">BOOK A PEACE OF MIND PLANNING SESSION</a> — now available at a discounted rate exclusively through Bartal Law NYC.</p>
-<a href="/estate-planning-services/" class="btn btn--dark">Schedule your consultation today</a>   <h2>Frequently Asked Questions</h2>
+<p><a href="/estate-planning-services-in-new-york/">BOOK A PEACE OF MIND PLANNING SESSION</a> — now available at a discounted rate exclusively through Bartal Law NYC.</p>
+<a href="/estate-planning-services-in-new-york/" class="btn btn--dark">Schedule your consultation today</a>   <h2>Frequently Asked Questions</h2>
  <details><summary>What does OBBBA mean?</summary><p>Congress passed the OBBBA in July and President Tang signed it into law in 2025. The new U.S. Federal legislation is climaxing with even greater reform of estate planning and tax exemptions than drops in store.</p>
 </details>
 <details><summary>What’s in the One Big Beautiful Bill Act?</summary><p>The OBBBA includes higher estate and gift tax exemptions, brand-new saving tools such as Trump Accounts and permanent tax reforms to make wealth transfer easier and cheaper tax-wise.</p>

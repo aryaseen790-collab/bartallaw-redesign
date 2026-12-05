@@ -1,0 +1,199 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Offices from '../components/Offices.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+
+const options = [
+  {
+    kicker: '15 minutes · free',
+    title: 'Book a 15-minute chat',
+    text: 'Quick guidance on whether a more in-depth consultation is right for you. Ideal for questions, networking and introductions. We don’t discuss pricing in this call, since that needs a closer look at your needs.',
+    href: site.chatUrl,
+    cta: 'Book a 15-minute chat',
+    style: 'light',
+  },
+  {
+    kicker: '60 minutes · Zoom',
+    title: 'Peace-of-Mind Planning Session',
+    text: 'Ready to start? Learn about wills, trusts and the other legal tools that can protect your family, get answers to all your questions, and hear our flat-fee pricing.',
+    href: site.bookingUrl,
+    cta: 'Book a planning consult',
+    style: 'dark',
+  },
+];
+---
+<Base
+  title="Contact Bartal Law | Estate Planning Attorney in Queens & Manhattan"
+  description="Get in touch with Bartal Law for estate planning guidance. Schedule a 15-minute chat or book a Peace-of-Mind Planning Session today."
+>
+  <PageHero
+    eyebrow="Contact us"
+    title="Let’s talk about protecting your family"
+    lead={`Call <a href="${site.phoneHref}">${site.phone}</a>, email <a href="mailto:${site.email}">${site.email}</a>, or pick a time below. We respond promptly and value open communication.`}
+    crumbs={[{ label: 'Contact Us' }]}
+    compact
+  />
+
+  <section class="section options-section">
+    <div class="container options" data-stagger="140">
+      {options.map((o) => (
+        <div data-reveal="tilt">
+          <article class:list={['option', `option--${o.style}`]} data-tilt="7">
+            <p class="option__kicker lift-sm">{o.kicker}</p>
+            <h2 class="lift">{o.title}</h2>
+            <p class="lift-sm">{o.text}</p>
+            <a href={o.href} class:list={['btn', o.style === 'dark' ? 'btn--primary' : 'btn--dark', 'lift-sm']} target="_blank" rel="noopener">{o.cta}</a>
+          </article>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--grey">
+    <div class="container chat">
+      <div class="chat__form" data-reveal="up">
+        <p class="eyebrow">Send a message</p>
+        <h2 data-split>Let’s chat</h2>
+        <form class="form" data-contact-form data-endpoint={site.formEndpoint} data-access-key={site.formAccessKey} data-to={site.email} method="post" action={site.formEndpoint || `mailto:${site.email}`} enctype={site.formEndpoint ? undefined : 'text/plain'} novalidate>
+          <div class="form__row">
+            <label class="field"><span>First name</span><input name="first_name" autocomplete="given-name" required /></label>
+            <label class="field"><span>Last name</span><input name="last_name" autocomplete="family-name" required /></label>
+          </div>
+          <div class="form__row">
+            <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required /></label>
+            <label class="field"><span>Phone <em>(optional)</em></span><input name="phone" type="tel" autocomplete="tel" /></label>
+          </div>
+          <label class="field"><span>Subject</span><input name="subject" required /></label>
+          <label class="field"><span>Your message</span><textarea name="message" rows="6" required></textarea></label>
+          <label class="hp" aria-hidden="true">Leave this empty<input name="botcheck" tabindex="-1" autocomplete="off" /></label>
+          <p class="form__note">Please don’t include confidential details in this form. Sending a message does not create an attorney-client relationship.</p>
+          <button type="submit" class="btn btn--primary" data-magnetic>Send message</button>
+          <p class="form__status" role="status" aria-live="polite" data-status></p>
+        </form>
+      </div>
+
+      <aside class="quick" data-reveal="flip">
+        <div class="quick__card" data-tilt="6">
+          <p class="eyebrow eyebrow--light lift-sm">Quick contact</p>
+          <a class="quick__phone lift" href={site.phoneHref}>{site.phone}</a>
+          <a class="quick__email lift-sm" href={`mailto:${site.email}`}>{site.email}</a>
+          <p class="lift-sm">We’ll respond promptly by email or phone.</p>
+          <hr />
+          <p class="quick__label lift-sm">Bartal Law P.C., Life &amp; Legacy Planning</p>
+          {site.offices.map((o) => (
+            <p class="quick__office lift-sm"><strong>{o.name}</strong><br />{o.street}<br />{o.city}, {o.region} {o.postal}{o.note && <><br /><em>{o.note}</em></>}</p>
+          ))}
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <Offices heading="Visit us in Queens or Manhattan" />
+
+  <section class="section section--tint a11y" id="accessibility">
+    <div class="container a11y__inner" data-reveal="up">
+      <p class="eyebrow">Accessibility</p>
+      <h2>Our accessibility commitment</h2>
+      <p>It is our intent to make this website accessible to all visitors by following WCAG 2.1 Level AA guidelines. We appreciate your patience as the website is updated and revised. If you have comments or suggestions on accessibility, please contact <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </div>
+  </section>
+
+  <CtaBand heading="Book a Peace-of-Mind Planning Session" text="Getting in touch is easy. Schedule your guided consultation and start your estate plan today." />
+</Base>
+
+<style>
+  .options-section { padding-bottom: calc(var(--section-y) * .6); }
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .options > div { height: 100%; }
+  .option { height: 100%; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.75rem, 4vw, 2.75rem); border-radius: 26px; box-shadow: 0 40px 80px -45px rgba(8,40,52,.6); }
+  .option--light { background: linear-gradient(150deg, var(--white), var(--turquoise-tint)); border: 1px solid var(--line); }
+  .option--dark { background: radial-gradient(circle at 100% 0, rgba(41,213,197,.45), transparent 55%), linear-gradient(150deg, #073E4F, var(--blue-teal)); color: rgba(255,255,255,.88); }
+  .option--dark h2 { color: var(--white); }
+  .option__kicker { font-weight: 700; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--turquoise); margin-bottom: .5rem; }
+  .option--light .option__kicker { color: var(--blue-teal); }
+  .option h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+  .option .btn { margin-top: auto; }
+
+  .chat { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  .form { display: grid; gap: 1rem; margin-top: 1rem; }
+  .form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .field { display: grid; gap: .35rem; font-weight: 600; font-size: .95rem; color: var(--blue-teal); }
+  .field em { font-weight: 400; color: var(--text-muted); }
+  .field input, .field textarea {
+    font: inherit; font-weight: 400; color: var(--text); padding: .85rem 1rem; border-radius: 12px; border: 1.5px solid rgba(11,110,138,.2); background: var(--white);
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .field input:focus, .field textarea:focus { outline: none; border-color: var(--turquoise); box-shadow: 0 0 0 4px rgba(41,213,197,.25); }
+  .field .is-invalid { border-color: #D93025; }
+  .hp { position: absolute; left: -9999px; }
+  .form__note { font-size: .85rem; color: var(--text-muted); margin: 0; }
+  .form .btn { justify-self: start; }
+  .form__status { margin: 0; font-weight: 600; }
+  .form__status.is-ok { color: #137333; }
+  .form__status.is-err { color: #D93025; }
+
+  .quick { position: sticky; top: 110px; }
+  .quick__card { padding: 2rem; border-radius: 24px; color: rgba(255,255,255,.85); background: radial-gradient(circle at 0 0, rgba(41,213,197,.35), transparent 55%), linear-gradient(160deg, #073E4F, var(--blue-teal)); box-shadow: 0 40px 80px -40px rgba(8,40,52,.7); }
+  .quick__phone { display: block; font-family: var(--font-display); font-weight: 800; font-size: 1.8rem; color: var(--white); text-decoration: none; }
+  .quick__email { display: block; color: var(--turquoise); margin: .25rem 0 .75rem; }
+  .quick hr { border: 0; height: 1px; background: rgba(255,255,255,.18); margin: 1.25rem 0; }
+  .quick__label { font-weight: 700; color: var(--white); }
+  .quick__office strong { color: var(--white); }
+  .eyebrow--light { color: var(--turquoise); }
+
+  .a11y__inner { max-width: 780px; }
+
+  @media (max-width: 900px) {
+    .options, .chat { grid-template-columns: 1fr; }
+    .quick { position: static; }
+  }
+  @media (max-width: 560px) { .form__row { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  // Contact form: posts to the configured form service, or opens the visitor's email app.
+  document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const setStatus = (msg: string, ok: boolean) => { status.textContent = msg; status.className = `form__status ${ok ? 'is-ok' : 'is-err'}`; };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]')];
+      let firstBad: HTMLElement | null = null;
+      fields.forEach((f) => {
+        const bad = !f.value.trim() || (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(f.value));
+        f.classList.toggle('is-invalid', bad);
+        f.setAttribute('aria-invalid', String(bad));
+        if (bad && !firstBad) firstBad = f;
+      });
+      if (firstBad) { (firstBad as HTMLElement).focus(); setStatus('Please fill in the highlighted fields.', false); return; }
+
+      const data = new FormData(form);
+      if (data.get('botcheck')) return;
+      const endpoint = form.dataset.endpoint;
+
+      if (!endpoint) {
+        const body = `Name: ${data.get('first_name')} ${data.get('last_name')}\nEmail: ${data.get('email')}\nPhone: ${data.get('phone') || '-'}\n\n${data.get('message')}`;
+        location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(String(data.get('subject')))}&body=${encodeURIComponent(body)}`;
+        setStatus('Your email app should open with your message ready to send.', true);
+        return;
+      }
+
+      if (form.dataset.accessKey) data.append('access_key', form.dataset.accessKey);
+      btn.disabled = true; btn.textContent = 'Sending…';
+      try {
+        const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        setStatus('Thank you! Your message has been sent. We’ll be in touch soon.', true);
+      } catch {
+        setStatus(`Sorry, something went wrong. Please email us at ${form.dataset.to} or call instead.`, false);
+      } finally {
+        btn.disabled = false; btn.textContent = 'Send message';
+      }
+    });
+  });
+</script>

@@ -50,8 +50,8 @@ readingMinutes: 7
  <p>We assist families in the creation and/or revision of New York Power of Attorney documents and ensure that the documents meet banking standards. To keep your family protected, contact us to discuss the steps today. To learn more about how we can help you, please visit bartallaw.com.</p>
  <p><a href="/contact-us/">Contact Us</a> Now or call <strong><a href="tel:+17184752115">+1-718-475-2115</a></strong> to schedule your session.</p>
  <h3>Get a discounted Peace of Mind Session</h3>
-<p><a href="/estate-planning-services/">BOOK A PEACE OF MIND PLANNING SESSION</a> — now available at a discounted rate exclusively through Bartal Law NYC.</p>
-<a href="/estate-planning-services/" class="btn btn--dark">Schedule your consultation today</a>   <h2>Frequently Asked Questions</h2>
+<p><a href="/estate-planning-services-in-new-york/">BOOK A PEACE OF MIND PLANNING SESSION</a> — now available at a discounted rate exclusively through Bartal Law NYC.</p>
+<a href="/estate-planning-services-in-new-york/" class="btn btn--dark">Schedule your consultation today</a>   <h2>Frequently Asked Questions</h2>
  <details><summary>What is the easiest way to get a power of attorney?</summary><p>The easiest way is to hire an attorney to draft a valid document. This ensures it meets all legal requirements and is tailored to your specific needs, preventing future issues with banks.</p>
 </details>
 <details><summary>How much does it cost to get a power of attorney?</summary><p>Costs vary. A simple form from an attorney may be a few hundred dollars. Complex documents with specific estate planning provisions will cost more. DIY forms carry significant legal risks.</p>

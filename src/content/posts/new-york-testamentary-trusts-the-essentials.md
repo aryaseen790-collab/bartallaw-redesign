@@ -49,8 +49,8 @@ readingMinutes: 10
  <p>This path is not clear sailing. In New York, the probate process is lengthy and open to public scrutiny. Weighing this option against a living trust is a tactical choice considering your assets, your familial relationships, and your finances.</p>
  <p>The New York legal system is not a place to go alone. It’s vital to have professional help, whether you are creating a will, or dealing with the probate process of a loved one. If a testamentary trust suits your objectives, consult a professional in estate planning. It’s a matter of your peace of mind and your family’s future.</p>
  <h3>Get a discounted Peace of Mind Session</h3>
-<p><a href="/estate-planning-services/">BOOK A PEACE OF MIND PLANNING SESSION</a> — now available at a discounted rate exclusively through Bartal Law NYC.</p>
-<a href="/estate-planning-services/" class="btn btn--dark">Schedule your consultation today</a> <h2>Frequently Asked Questions</h2>
+<p><a href="/estate-planning-services-in-new-york/">BOOK A PEACE OF MIND PLANNING SESSION</a> — now available at a discounted rate exclusively through Bartal Law NYC.</p>
+<a href="/estate-planning-services-in-new-york/" class="btn btn--dark">Schedule your consultation today</a> <h2>Frequently Asked Questions</h2>
  <details><summary>What is the purpose of a testamentary trust?</summary><p>To administer and allocate a person’s assets as per the instructions of the deceased’s will. As a result, controlled inheritance might be provided for minor beneficiaries or other beneficiaries.</p>
 </details>
 <details><summary>What is the difference between a testamentary trust and a normal trust?</summary><p>What is usually termed a “normal” or living trust is one established during the grantor’s lifetime. By contrast, a testamentary trust is one that is established only upon the grantor’s death through the instructions in the will.</p>

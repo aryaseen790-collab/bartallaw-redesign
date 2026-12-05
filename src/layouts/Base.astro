@@ -11,8 +11,10 @@ interface Props {
   title: string;
   description: string;
   schema?: Record<string, unknown>[];
+  image?: string;
+  type?: 'website' | 'article';
 }
-const { title, description, schema = [] } = Astro.props;
+const { title, description, schema = [], image = '/images/daphne-bartal.jpg', type = 'website' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
 const firm = {
@@ -48,21 +50,34 @@ const firm = {
     <meta name="theme-color" content="#0B6E8A" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL('/images/daphne-bartal.jpg', Astro.site)} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify([firm, ...schema])} />
+    <!-- Hide animated elements before first paint (only when motion is allowed), and reveal
+         everything anyway if the motion script has not run within 2.5 s. -->
+    <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('motion-on');
+        setTimeout(function () { if (!window.__motionReady) document.querySelectorAll('[data-reveal]').forEach(function (el) { el.classList.add('is-in'); }); }, 2500);
+      }
+    </script>
   </head>
   <body>
+    <div class="reading-bar" data-reading-bar aria-hidden="true"></div>
     <a class="skip-link" href="#main">Skip to content</a>
     <Header />
     <main id="main">
       <slot />
     </main>
     <Footer />
+    <script>
+      import '../scripts/motion';
+      (window as any).__motionReady = true;
+    </script>
   </body>
 </html>

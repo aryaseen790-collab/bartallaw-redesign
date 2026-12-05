@@ -32,7 +32,7 @@ const year = new Date().getFullYear();
     <div>
       <h2 class="footer__title">Services</h2>
       <ul class="footer__links">
-        {services.slice(0, 6).map((s) => <li><a href={s.href}>{s.label}</a></li>)}
+        {services.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
       </ul>
     </div>
 

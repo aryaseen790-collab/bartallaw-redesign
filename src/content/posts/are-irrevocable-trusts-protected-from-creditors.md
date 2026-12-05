@@ -8,7 +8,7 @@ readingMinutes: 4
 ---
 
 <p>An irrevocable trust is an effective way to safeguard assets against lawsuits and creditor action, because once funds have been transferred into it they no longer considered your property and typically cannot be reached by creditors.</p>
- <p>Establishing an irrevocable trust can be a significant task, necessitating significant legal and financial costs. To understand the broader benefits and drawbacks, check out <a href="/trusts-the-pros-cons/">Trusts: The Pros and Cons</a></p>
+ <p>Establishing an irrevocable trust can be a significant task, necessitating significant legal and financial costs. To understand the broader benefits and drawbacks, check out <a href="/trusts-explained-types-pros-and-cons/">Trusts: The Pros and Cons</a></p>
  <h2>Table of Contents</h2>
  <h2>Does a Trust Protect Assets from Creditors?</h2>
   <p>If your assets exceed the federal estate tax exclusion limit, an irrevocable trust may be an ideal way to reduce taxes and protect yourself. An irrevocable trust works by moving assets out of your personal name and control and into one belonging to someone else; thereby lowering estate values for tax purposes while helping shield assets from being sued or threatened with claims from creditors in the future.</p>

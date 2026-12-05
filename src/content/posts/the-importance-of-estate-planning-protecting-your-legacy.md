@@ -2,7 +2,7 @@
 title: "The Importance of Estate Planning: Protecting Your Legacy"
 description: "As estate planning attorneys, we understand that planning for the future can feel overwhelming. However, the importance of estate planning cannot be…"
 date: 2024-03-01
-image: "/images/wp/2024/02/The-Importance-of-Estate-Planning-1.png"
+image: "/images/wp/2024/02/The-Importance-of-Estate-Planning-1.webp"
 imageAlt: "The Importance of Estate Planning: Protecting Your Legacy"
 readingMinutes: 1
 ---

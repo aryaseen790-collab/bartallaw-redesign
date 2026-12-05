@@ -7,7 +7,7 @@ imageAlt: "A poster with the text \"ESTATE PLANNING FOR ONLINE ASSETS SECURE YOU
 readingMinutes: 1
 ---
 
-<p>In today’s world, we accumulate more than just physical assets—think about all the digital accounts and online assets you have, like bank accounts, investment portfolios, social media accounts, and even valuable digital currencies like Bitcoin. Without proper <a href="/a-comprehensive-guide-to-effective-estate-planning/">estate planning</a>, your loved ones could face difficulties accessing or managing these assets when you’re gone.</p>
+<p>In today’s world, we accumulate more than just physical assets—think about all the digital accounts and online assets you have, like bank accounts, investment portfolios, social media accounts, and even valuable digital currencies like Bitcoin. Without proper <a href="/effective-estate-planning-guide-mistakes-myths/">estate planning</a>, your loved ones could face difficulties accessing or managing these assets when you’re gone.</p>
   <h2>Table of Contents</h2>
  <h2>Taking Stock of Your Digital Assets</h2>
  <p>From social media accounts and email addresses to digital currency and online subscriptions, it is essential to create a detailed inventory that includes login credentials and specific instructions for each digital asset. Regularly updating this inventory ensures that your digital assets are accounted for and can be easily managed by your beneficiaries.</p>

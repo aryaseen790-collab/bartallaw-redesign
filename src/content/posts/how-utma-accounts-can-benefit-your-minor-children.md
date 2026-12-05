@@ -25,7 +25,7 @@ readingMinutes: 3
  <p>Once contributions are made, they cannot be reversed. It’s essential to discuss these accounts with an attorney or financial advisor to avoid surprises and align with long-term goals.</p>
  <h2>UTMA Withdrawal Rules in California</h2>
  <h3>UTMA vs. UGMA Accounts</h3>
- <p>UTMA accounts allow for direct gifting of assets to minors without the need for formal trust documents. A custodian manages these funds until the child reaches adulthood. A detailed comparison of UGMA and UTMA accounts can help clarify your best options. Must have a look at <a href="/trusts-the-pros-cons/">Trusts: The Pros and Cons</a>.</p>
+ <p>UTMA accounts allow for direct gifting of assets to minors without the need for formal trust documents. A custodian manages these funds until the child reaches adulthood. A detailed comparison of UGMA and UTMA accounts can help clarify your best options. Must have a look at <a href="/trusts-explained-types-pros-and-cons/">Trusts: The Pros and Cons</a>.</p>
  <h3>Usage of UTMA Funds</h3>
  <p>UTMA funds can cover educational costs, medical bills, or other expenses for the beneficiary. However, these assets may impact college financial aid eligibility, which families should consider carefully.</p>
  <h2>What Can UTMA Funds Be Used For?</h2>

@@ -2,7 +2,7 @@
 title: "Ensuring Your Will’s Legitimacy in New York"
 description: "Is your will legitimate? Learn about ensuring the legitimacy of your will in New York, common pitfalls to avoid, and the role of witnesses. Get professional…"
 date: 2024-04-19
-image: "/images/wp/2024/04/Ensuring-Your-Wills-Legitimacy-in-New-York.png"
+image: "/images/wp/2024/04/Ensuring-Your-Wills-Legitimacy-in-New-York.webp"
 imageAlt: "Ensuring Your Will’s Legitimacy in New York"
 readingMinutes: 3
 ---

@@ -2,8 +2,8 @@
 title: "Trust Tussle: Navigating the Maze of Revocable vs. Irrevocable Trusts"
 description: "✦ Ultimate control: You’re the fashionista in charge, tweaking your financial outfit as needed."
 date: 2024-03-09
-image: ""
-imageAlt: "Trust Tussle: Navigating the Maze of Revocable vs. Irrevocable Trusts"
+image: "/images/wp/2024/03/Green-and-White-Simple-Blog-Post-Guide-LinkedIn-Article-Cover-Image-18.png"
+imageAlt: "Book Now!"
 readingMinutes: 2
 ---
 
@@ -37,4 +37,4 @@ readingMinutes: 2
 <p>Then, if we decide we are a good fit to work together, we’ll discuss the next steps.</p>
            <p>This session is normally <strong>$450</strong> but mention this blog post and we’ll waive the fee!</p>
 <p><strong>Book your Peace of Mind Planning Session HERE.</strong></p>
-           <a href="https://calendly.com/bartallaw/peace-of-mind-planning-session" target="_blank" rel="noopener"><img src="/images/wp/2024/03/Green-and-White-Simple-Blog-Post-Guide-LinkedIn-Article-Cover-Image-18.png" alt="Book Now!" width="2000" height="600" loading="lazy" decoding="async" /></a>
+           <a href="https://calendly.com/bartallaw/peace-of-mind-planning-session" target="_blank" rel="noopener"></a>

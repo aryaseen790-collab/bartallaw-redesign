@@ -47,8 +47,8 @@ readingMinutes: 8
  <p>Regardless getting paid or not, every executor or a person self-planning an estate and facing similar challenges is exposed to “Bartal Law”. We pride ourselves in serving clients facing probate and estate planning dilemmas, and tackle every case with a solution-first mindset. We urge every client to have a consultation with our specialized legal team to ease the estate management complexities.</p>
  <p><a href="/contact-us/">Contact Us</a> Now or call <strong><a href="tel:+17184752115">+1-718-475-2115</a></strong> to schedule your session.</p>
  <h3>Get a discounted Peace of Mind Session</h3>
-<p><a href="/estate-planning-services/">BOOK A PEACE OF MIND PLANNING SESSION</a> — now available at a discounted rate exclusively through Bartal Law NYC.</p>
-<a href="/estate-planning-services/" class="btn btn--dark">Schedule your consultation today</a>   <h2>Frequently Asked Questions</h2>
+<p><a href="/estate-planning-services-in-new-york/">BOOK A PEACE OF MIND PLANNING SESSION</a> — now available at a discounted rate exclusively through Bartal Law NYC.</p>
+<a href="/estate-planning-services-in-new-york/" class="btn btn--dark">Schedule your consultation today</a>   <h2>Frequently Asked Questions</h2>
  <details><summary>Who is appointed in the will to manage the distribution of the estate?</summary><p>The executor appointed in the will plays the vital role for managing the distribution of the estate. The distribution is done as per the will and other assets of the deceased person is also managed.</p>
 </details>
 <details><summary>How does an estate get distributed?</summary><p>Estate distribution is done after collection of debts and payment of required taxes. The executor has the responsibility of distributing assets as per the will. In the absence of a will, the distribution is done in line with the rules of the state.</p>

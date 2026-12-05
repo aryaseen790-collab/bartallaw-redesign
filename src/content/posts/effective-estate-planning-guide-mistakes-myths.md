@@ -8,7 +8,7 @@ readingMinutes: 6
 ---
 
 <p>Estate planning is a vital component of financial management and a proactive step toward securing your legacy. Whether you’re just starting your journey or revisiting your existing plan, understanding what goes into an effective estate plan is crucial. At Bartal Law Firm, we specialize in crafting tailored estate plans that provide peace of mind and protection for you and your loved ones.</p>
-     <p>Learn how to craft an effective estate plan to secure your legacy and provide for your loved ones. Discover the key elements and why Bartal Law Firm is your trusted partner for <a href="/estate-planning-services/">estate planning in new york</a>.</p>
+     <p>Learn how to craft an effective estate plan to secure your legacy and provide for your loved ones. Discover the key elements and why Bartal Law Firm is your trusted partner for <a href="/estate-planning-services-in-new-york/">estate planning in new york</a>.</p>
     <h2>Key Elements for Effective Estate Planning</h2>
  Let’s explore the key elements that make an estate plan truly effective.   <h2>Starting Early and Regular Reviews</h2>
  <p>The journey towards an effective estate plan begins now. It’s not a task to be postponed but a proactive measure to be undertaken today. Starting early allows you to lay a strong foundation and make informed decisions about your future. However, estate planning isn’t a one-time event. Life is dynamic, and your plan should evolve with it. Regular reviews ensure that your plan remains aligned with your goals, values, and changing circumstances.</p>
@@ -61,4 +61,4 @@ readingMinutes: 6
  <p><strong>Schedule an initial consultation with us today</strong>, and take the first step towards securing a brighter tomorrow for yourself and your family. Your legacy matters, and we’re here to help protect it.</p>
  <h3>Get a discounted Peace of Mind Session</h3>
 <p>Book a Peace of Mind Planning Session with a Spring Discount applied, when you mention this blog post.</p>
-<a href="/estate-planning-services/" class="btn btn--dark">Schedule your consultation today</a>
+<a href="/estate-planning-services-in-new-york/" class="btn btn--dark">Schedule your consultation today</a>

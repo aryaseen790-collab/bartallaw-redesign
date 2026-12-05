@@ -1,0 +1,44 @@
+---
+import { formatDate, topicsFor, type Post } from '../lib/posts';
+interface Props { post: Post; featured?: boolean; eager?: boolean }
+const { post, featured = false, eager = false } = Astro.props;
+const { title, description, date, image, imageAlt, readingMinutes } = post.data;
+---
+<article class:list={['pc', { 'pc--featured': featured }]} data-topics={topicsFor(title).join(' ')} data-title={title.toLowerCase()} data-tilt={featured ? '4' : '7'}>
+  <a href={`/${post.id}/`} class="pc__link">
+    <div class="pc__media">
+      {image
+        ? <img src={image} alt={imageAlt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+        : <div class="pc__cover" aria-hidden="true"><span>{title}</span></div>}
+    </div>
+    <div class="pc__body lift-sm">
+      <p class="pc__meta"><time datetime={date.toISOString()}>{formatDate(date)}</time> · {readingMinutes} min read</p>
+      <h3 class="pc__title">{title}</h3>
+      {featured && <p class="pc__desc">{description}</p>}
+      <span class="pc__more">Read article</span>
+    </div>
+  </a>
+</article>
+
+<style>
+  .pc { height: 100%; border-radius: 20px; background: var(--white); border: 1px solid var(--line); box-shadow: var(--shadow); overflow: hidden; }
+  .pc:hover { box-shadow: 0 30px 60px -30px rgba(8,40,52,.45); }
+  .pc__link { display: flex; flex-direction: column; height: 100%; color: inherit; text-decoration: none; }
+  .pc__media { aspect-ratio: 16 / 9; overflow: hidden; background: var(--blue-teal-tint); }
+  .pc__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+  .pc:hover .pc__media img { transform: scale(1.08); }
+  .pc__cover { height: 100%; display: grid; place-items: center; padding: 1.5rem; text-align: center; background: radial-gradient(circle at 80% 0%, rgba(41,213,197,.5), transparent 55%), linear-gradient(135deg, #073E4F, var(--blue-teal)); }
+  .pc__cover span { font-family: var(--font-display); font-weight: 800; color: var(--white); font-size: 1.15rem; line-height: 1.25; }
+  .pc__body { display: flex; flex-direction: column; gap: .5rem; padding: 1.35rem 1.4rem 1.5rem; flex: 1; }
+  .pc__meta { margin: 0; font-size: .85rem; color: var(--text-muted); }
+  .pc__title { margin: 0; font-size: 1.1rem; line-height: 1.35; color: var(--blue-teal); }
+  .pc__desc { margin: 0; color: var(--text-muted); }
+  .pc__more { margin-top: auto; padding-top: .5rem; font-weight: 600; color: var(--link); font-size: .95rem; }
+  .pc__more::after { content: ' →'; transition: margin .2s; }
+  .pc:hover .pc__more::after { margin-left: 4px; }
+  .pc--featured .pc__link { display: grid; grid-template-columns: 1.25fr 1fr; }
+  .pc--featured .pc__media { aspect-ratio: auto; min-height: 340px; }
+  .pc--featured .pc__body { justify-content: center; padding: clamp(1.5rem, 4vw, 3rem); }
+  .pc--featured .pc__title { font-size: clamp(1.4rem, 2.4vw, 2rem); }
+  @media (max-width: 800px) { .pc--featured .pc__link { grid-template-columns: 1fr; } .pc--featured .pc__media { min-height: 0; aspect-ratio: 16/9; } }
+</style>

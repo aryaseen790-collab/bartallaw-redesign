@@ -2,10 +2,23 @@
 import Base from '../layouts/Base.astro';
 import FaqList from '../components/FaqList.astro';
 import HeroSlider from '../components/HeroSlider.astro';
-import { site, credentials, audiences, tiers, process, sessionPromises, associations, reviews } from '../data/site';
+import Reviews from '../components/Reviews.astro';
+import Offices from '../components/Offices.astro';
+import PostCard from '../components/PostCard.astro';
+import { site, audiences, tiers, process, sessionPromises, associations } from '../data/site';
+import { googleProfile } from '../data/reviews';
 import { faqs } from '../data/faq';
+import { getPosts } from '../lib/posts';
 
 const featuredFaqs = faqs.filter((f) => f.featured);
+const latest = (await getPosts()).slice(0, 3);
+
+const stats = [
+  { value: 15, suffix: '+', label: 'Years of practice' },
+  { value: googleProfile.rating, decimals: 1, suffix: '★', label: 'Google rating' },
+  { value: googleProfile.count, label: 'Five-star reviews' },
+  { value: 3, label: 'Bars: NY, CA & D.C.' },
+];
 
 const icons: Record<string, string> = {
   family: '<circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M2.5 20c.6-3.6 2.8-5.5 5.5-5.5s4.9 1.9 5.5 5.5M13.5 20c.4-2.6 1.8-4 3.5-4s3.1 1.4 3.5 4"/>',
@@ -23,14 +36,20 @@ const icons: Record<string, string> = {
   <!-- 1. Hero slider -->
   <HeroSlider />
 
-  <!-- 2. Trust bar: proof directly under the hero -->
+  <!-- 2. Proof: animated stats floating over the hero edge + association logos -->
   <section class="trust" aria-label="Credentials">
     <div class="container">
-      <ul class="trust__facts">
-        {credentials.map((c) => <li>{c}</li>)}
-        <li class="trust__stars"><span aria-hidden="true">★★★★★</span> Google reviews</li>
+      <ul class="stats" data-stagger="100">
+        {stats.map((s) => (
+          <li data-reveal="tilt">
+            <div class="stat" data-tilt="10">
+              <span class="stat__num lift"><span data-count={s.value} data-decimals={s.decimals || 0}>{s.decimals ? s.value.toFixed(s.decimals) : s.value}</span>{s.suffix && <span class="stat__suffix">{s.suffix}</span>}</span>
+              <span class="stat__label lift-sm">{s.label}</span>
+            </div>
+          </li>
+        ))}
       </ul>
-      <div class="trust__logos" aria-label="Associations and memberships">
+      <div class="trust__logos" aria-label="Associations and memberships" data-reveal="blur">
         <div class="trust__track">
           {[...associations, ...associations].map((a, i) => (
             <img src={`/images/associations/${a.file}`} alt={i < associations.length ? a.name : ''} aria-hidden={i >= associations.length ? 'true' : undefined} loading="lazy" height="40" />
@@ -44,17 +63,18 @@ const icons: Record<string, string> = {
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Who we help</p>
-        <h2>Estate planning for every kind of family</h2>
-        <p class="lead">Whatever stage of life you’re in, there’s a plan that fits. Find yourself below.</p>
+        <p class="eyebrow" data-reveal="up">Who we help</p>
+        <h2 data-split>Estate planning for every kind of family</h2>
+        <p class="lead" data-reveal="up" data-reveal-delay="200">Whatever stage of life you’re in, there’s a plan that fits. Find yourself below.</p>
       </div>
-      <ul class="audiences">
+      <ul class="audiences" data-stagger="80">
         {audiences.map((a) => (
-          <li>
-            <a href={a.href} class="audience">
-              <span class="audience__icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[a.icon]} /></span>
-              <span class="audience__title">{a.title}</span>
+          <li data-reveal="tilt">
+            <a href={a.href} class="audience" data-tilt="10">
+              <span class="audience__icon lift"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[a.icon]} /></span>
+              <span class="audience__title lift-sm">{a.title}</span>
               <span class="audience__text">{a.text}</span>
+              <span class="audience__arrow" aria-hidden="true">→</span>
             </a>
           </li>
         ))}
@@ -63,248 +83,229 @@ const icons: Record<string, string> = {
   </section>
 
   <!-- 4. What we do: the three tiers -->
-  <section class="section section--grey" id="services">
+  <section class="section section--grey tiers-section" id="services">
+    <div class="tiers-bg" aria-hidden="true" data-parallax="0.35"></div>
     <div class="container">
       <div class="section-head section-head--center">
-        <p class="eyebrow">What we do</p>
-        <h2>Prepared for emergencies, planning and legacy</h2>
-        <p class="lead">Personalized estate planning for New York individuals and families, organized around what matters most to you.</p>
+        <p class="eyebrow" data-reveal="up">What we do</p>
+        <h2 data-split>Prepared for emergencies, planning and legacy</h2>
+        <p class="lead" data-reveal="up" data-reveal-delay="200">Personalized estate planning for New York individuals and families, organized around what matters most to you.</p>
       </div>
-      <div class="tiers">
+      <div class="tiers" data-stagger="140">
         {tiers.map((t, i) => (
-          <article class="tier">
-            <span class="tier__num">0{i + 1}</span>
-            <h3>{t.name}</h3>
-            <p>{t.blurb}</p>
-            <ul>{t.items.map((item) => <li>{item}</li>)}</ul>
-          </article>
+          <div data-reveal="tilt">
+            <article class="tier" data-tilt="7">
+              <span class="tier__num lift">0{i + 1}</span>
+              <h3 class="lift-sm">{t.name}</h3>
+              <p>{t.blurb}</p>
+              <ul>{t.items.map((item) => <li>{item}</li>)}</ul>
+            </article>
+          </div>
         ))}
       </div>
-      <div class="center-cta">
+      <div class="center-cta" data-reveal="up">
         <a href="/estate-planning-services-in-new-york/" class="btn btn--ghost">See all services</a>
       </div>
     </div>
   </section>
 
-  <!-- 5. Meet Daphne -->
-  <section class="section">
+  <!-- 5. Meet Daphne: cut-out portrait breaking out of a 3D frame -->
+  <section class="section meet">
     <div class="container about">
-      <div class="about__photo">
-        <img src="/images/daphne-bartal.jpg" alt="Daphne Bartal, Esq., estate planning attorney" width="768" height="576" loading="lazy" />
+      <div class="portrait" data-reveal="zoom">
+        <div class="portrait__stage" data-tilt="8">
+          <div class="portrait__frame"></div>
+          <div class="portrait__ring" aria-hidden="true"></div>
+          <img class="portrait__img" src="/images/wp/2024/12/Daphne-Bartal-Professional-Image.webp" alt="Daphne Bartal, Esq., estate planning attorney" width="1080" height="1350" loading="lazy" />
+          <div class="portrait__chip portrait__chip--a"><strong><span data-count="15">15</span>+</strong> years of practice</div>
+          <div class="portrait__chip portrait__chip--b"><strong>Tax LL.M.</strong> Wills &amp; trusts</div>
+        </div>
       </div>
       <div class="about__copy">
-        <p class="eyebrow">Meet your attorney</p>
-        <h2>Daphne Bartal, Esq., Tax LL.M.</h2>
-        <p>Hi, I’m Daphne: wills and trusts attorney, busy mom, and singer and music lover. For over 15 years I’ve focused on estate, trust, elder, family and legacy planning, serving families across Queens, Manhattan, Brooklyn, the Bronx and Long Island.</p>
-        <p>As a mom to children of different ages and needs, and part of the sandwich generation, I know how personal family planning is. Our boutique firm takes on a select number of clients each month, so every family gets individual attention at family-friendly rates.</p>
-        <ul class="chips">
-          <li>15+ years of practice</li>
-          <li>Tax LL.M.</li>
-          <li>Wills &amp; Trusts Attorney</li>
-          <li>Admitted in NY, CA &amp; D.C.</li>
+        <p class="eyebrow" data-reveal="up">Meet your attorney</p>
+        <h2 data-split>Daphne Bartal, Esq., Tax LL.M.</h2>
+        <p data-reveal="up">Hi, I’m Daphne: wills and trusts attorney, busy mom, and singer and music lover. For over 15 years I’ve focused on estate, trust, elder, family and legacy planning, serving families across Queens, Manhattan, Brooklyn, the Bronx and Long Island.</p>
+        <p data-reveal="up" data-reveal-delay="100">As a mom to children of different ages and needs, and part of the sandwich generation, I know how personal family planning is. Our boutique firm takes on a select number of clients each month, so every family gets individual attention at family-friendly rates.</p>
+        <ul class="chips" data-stagger="70">
+          <li data-reveal="zoom">15+ years of practice</li>
+          <li data-reveal="zoom">Tax LL.M.</li>
+          <li data-reveal="zoom">Wills &amp; Trusts Attorney</li>
+          <li data-reveal="zoom">Admitted in NY, CA &amp; D.C.</li>
         </ul>
-        <a href="/about/" class="text-link">Read Daphne’s full story</a>
+        <a href="/about/" class="text-link" data-reveal="up">Read Daphne’s full story</a>
       </div>
     </div>
   </section>
 
-  <!-- 6. Our process -->
+  <!-- 6. Our process: line fills as you scroll -->
   <section class="section section--tint" id="process">
     <div class="container">
       <div class="section-head section-head--center">
-        <p class="eyebrow">Our process</p>
-        <h2>A simple, guided process from first call to signed plan</h2>
-        <p class="lead">I’ll guide you through every step. Together we’ll plan for your life and your legacy.</p>
+        <p class="eyebrow" data-reveal="up">Our process</p>
+        <h2 data-split>A simple, guided process from first call to signed plan</h2>
+        <p class="lead" data-reveal="up" data-reveal-delay="200">I’ll guide you through every step. Together we’ll plan for your life and your legacy.</p>
       </div>
-      <ol class="steps">
-        {process.map((s, i) => (
-          <li class="step">
-            <span class="step__num">{i + 1}</span>
-            <h3>{s.title}</h3>
-            <p>{s.text}</p>
-          </li>
-        ))}
-      </ol>
+      <div class="steps-wrap" data-scroll-progress>
+        <span class="steps__rail" aria-hidden="true"><span class="steps__fill"></span></span>
+        <ol class="steps" data-stagger="120">
+          {process.map((s, i) => (
+            <li class="step" data-reveal="up">
+              <span class="step__num">{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
     </div>
   </section>
 
   <!-- 7. Conversion band -->
-  <section class="book">
+  <section class="book grain">
+    <div class="orbs" aria-hidden="true" data-parallax="0.3"><span class="orb orb--a"></span><span class="orb orb--c"></span></div>
     <div class="container book__grid">
       <div>
-        <p class="eyebrow eyebrow--light">Start your estate plan today</p>
-        <h2>Your Peace-of-Mind Planning Session</h2>
-        <p class="book__intro">During our 60-minute Zoom, here’s my commitment to you:</p>
-        <a href={site.bookingUrl} class="btn btn--primary" target="_blank" rel="noopener">Book Your Session</a>
+        <p class="eyebrow eyebrow--light" data-reveal="up">Start your estate plan today</p>
+        <h2 data-split>Your Peace-of-Mind Planning Session</h2>
+        <p class="book__intro" data-reveal="up">During our 60-minute Zoom, here’s my commitment to you:</p>
+        <div data-reveal="zoom"><a href={site.bookingUrl} class="btn btn--primary" target="_blank" rel="noopener" data-magnetic>Book Your Session</a></div>
       </div>
-      <ol class="promises">
+      <ol class="promises" data-stagger="110">
         {sessionPromises.map((p) => (
-          <li><strong>{p.lead}</strong> {p.rest}</li>
+          <li data-reveal="flip"><strong>{p.lead}</strong> {p.rest}</li>
         ))}
       </ol>
     </div>
   </section>
 
-  <!-- 8. Testimonials -->
-  <section class="section">
+  <!-- 8. Real Google reviews -->
+  <Reviews />
+
+  <!-- 9. Latest articles -->
+  <section class="section section--grey">
     <div class="container">
-      <div class="section-head section-head--center">
-        <p class="eyebrow">Testimonials</p>
-        <h2>What families say about working with us</h2>
-        <p class="lead"><span class="stars" aria-hidden="true">★★★★★</span> Five-star reviews on Google</p>
+      <div class="latest__head">
+        <div class="section-head">
+          <p class="eyebrow" data-reveal="up">News &amp; insights</p>
+          <h2 data-split>Plain-English guides to planning in New York</h2>
+        </div>
+        <div data-reveal="up"><a href="/news-links/" class="btn btn--ghost">All articles</a></div>
       </div>
-      <ul class="reviews">
-        {reviews.map((r) => (
-          <li class="review">
-            <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
-            <blockquote>{r.text}</blockquote>
-            <p class="review__by">
-              <span class="review__avatar" aria-hidden="true">{r.name.charAt(0)}</span>
-              <a href={r.url} target="_blank" rel="nofollow noopener">{r.name}</a>
-              <span class="review__src">via Google</span>
-            </p>
-          </li>
-        ))}
-      </ul>
+      <div class="latest" data-stagger="110">
+        {latest.map((p) => <div data-reveal="tilt"><PostCard post={p} /></div>)}
+      </div>
     </div>
   </section>
 
-  <!-- 9. FAQ preview -->
-  <section class="section section--grey" id="faq">
+  <!-- 10. FAQ preview -->
+  <section class="section" id="faq">
     <div class="container faq-preview">
       <div class="section-head">
-        <p class="eyebrow">Answers</p>
-        <h2>Frequently asked questions</h2>
-        <p class="lead">The questions people ask most before booking a session.</p>
-        <a href="/faq/" class="text-link">See all questions</a>
+        <p class="eyebrow" data-reveal="up">Answers</p>
+        <h2 data-split>Frequently asked questions</h2>
+        <p class="lead" data-reveal="up">The questions people ask most before booking a session.</p>
+        <a href="/faq/" class="text-link" data-reveal="up">See all questions</a>
       </div>
-      <FaqList items={featuredFaqs} openFirst />
+      <div data-reveal="up"><FaqList items={featuredFaqs} openFirst /></div>
     </div>
   </section>
 
-  <!-- 10. Locations & contact -->
-  <section class="section" id="contact">
-    <div class="container">
-      <div class="section-head section-head--center">
-        <p class="eyebrow">Where we work</p>
-        <h2>Two New York offices, one phone number</h2>
-        <p class="lead">Most clients never need to visit. We work virtually across New York, but you’re always welcome in person.</p>
-      </div>
-      <div class="contact">
-        <div class="contact__card contact__card--primary">
-          <h3>Call or email</h3>
-          <p><a href={site.phoneHref} class="contact__big">{site.phone}</a></p>
-          <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
-          <a href={site.bookingUrl} class="btn btn--primary" target="_blank" rel="noopener">Book a Session</a>
-        </div>
-        {site.offices.map((o) => (
-          <div class="contact__card">
-            <h3>{o.name}</h3>
-            <address>{o.street}<br />{o.city}, {o.region} {o.postal}</address>
-            {o.note && <p class="contact__note">{o.note}</p>}
-            <a href={o.maps} class="text-link" target="_blank" rel="noopener">Get directions</a>
-          </div>
-        ))}
-      </div>
-      <div class="map">
-        <iframe
-          title="Map of the Bartal Law Queens office"
-          src="https://www.google.com/maps?q=61-43%20186th%20St%20Ste%20465%20Fresh%20Meadows%20NY%2011365&output=embed"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"></iframe>
-      </div>
-    </div>
-  </section>
+  <!-- 11. Locations & contact -->
+  <div class="section--grey"><Offices /></div>
 </Base>
 
 <style>
-  /* Trust bar */
-  .trust { background: var(--grey); padding: 1.75rem 0; border-bottom: 1px solid var(--line); }
-  .trust__facts { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 2rem; list-style: none; margin: 0 0 1.5rem; padding: 0; font-family: var(--font-display); font-weight: 700; font-size: .95rem; color: var(--blue-teal); }
-  .trust__facts li { display: flex; align-items: center; gap: .5rem; }
-  .trust__facts li:not(.trust__stars)::before { content: '✓'; color: var(--turquoise); font-weight: 800; }
-  .trust__stars span { color: #F5A524; letter-spacing: 1px; }
+  /* Stats + logos */
+  .trust { position: relative; z-index: 3; background: var(--grey); padding: 0 0 1.75rem; border-bottom: 1px solid var(--line); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; list-style: none; margin: -3.25rem 0 1.75rem; padding: 0; }
+  .stat { display: grid; gap: .25rem; padding: 1.35rem 1.25rem; text-align: center; border-radius: 18px; background: var(--white); border: 1px solid var(--line); box-shadow: 0 30px 50px -28px rgba(8,40,52,.45); }
+  .stat__num { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.8rem, 3.4vw, 2.5rem); line-height: 1; color: var(--blue-teal); }
+  .stat__suffix { color: var(--turquoise); margin-left: 2px; }
+  .stat__label { font-size: .9rem; color: var(--text-muted); font-weight: 500; }
   .trust__logos { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
   .trust__track { display: flex; gap: 3rem; width: max-content; align-items: center; animation: marquee 40s linear infinite; }
   .trust__logos:hover .trust__track { animation-play-state: paused; }
-  .trust__track img { height: 40px; width: auto; filter: grayscale(1); opacity: .75; transition: filter .2s, opacity .2s; }
-  .trust__track img:hover { filter: none; opacity: 1; }
+  .trust__track img { height: 40px; width: auto; filter: grayscale(1); opacity: .75; transition: filter .2s, opacity .2s, transform .3s; }
+  .trust__track img:hover { filter: none; opacity: 1; transform: scale(1.1); }
   @keyframes marquee { to { transform: translateX(-50%); } }
 
   /* Audiences */
   .audiences { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; list-style: none; margin: 0; padding: 0; }
-  .audience { display: grid; gap: .35rem; height: 100%; padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--text); transition: border-color .2s, transform .2s, box-shadow .2s; }
-  .audience:hover { border-color: var(--turquoise); transform: translateY(-2px); box-shadow: var(--shadow); }
-  .audience__icon { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; background: var(--blue-teal-tint); color: var(--blue-teal); margin-bottom: .5rem; }
-  .audience__title { font-family: var(--font-display); font-weight: 700; color: var(--blue-teal); font-size: 1.05rem; }
+  .audience { display: grid; gap: .35rem; height: 100%; padding: 1.6rem; border: 1px solid var(--line); border-radius: 20px; text-decoration: none; color: var(--text); background: var(--white); }
+  .audience:hover { border-color: var(--turquoise); box-shadow: 0 30px 50px -30px rgba(8,40,52,.45); }
+  .audience__icon { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(135deg, var(--blue-teal-tint), var(--turquoise-tint)); color: var(--blue-teal); margin-bottom: .6rem; transition: background .3s, color .3s; }
+  .audience:hover .audience__icon { background: var(--blue-teal); color: var(--turquoise); }
+  .audience__title { font-family: var(--font-display); font-weight: 700; color: var(--blue-teal); font-size: 1.07rem; }
   .audience__text { color: var(--text-muted); font-size: .97rem; }
+  .audience__arrow { margin-top: .4rem; color: var(--link); font-weight: 700; transition: transform .3s var(--ease-out); }
+  .audience:hover .audience__arrow { transform: translateX(6px); }
 
   /* Tiers */
-  .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; align-items: start; }
-  .tier { background: var(--white); border-radius: var(--radius); padding: 2rem; box-shadow: var(--shadow); border-top: 4px solid var(--turquoise); }
-  .tier__num { font-family: var(--font-display); font-weight: 800; color: var(--turquoise); font-size: .9rem; letter-spacing: .1em; }
-  .tier h3 { font-size: 1.5rem; margin: .35rem 0 .5rem; }
+  .tiers-section { position: relative; overflow: hidden; isolation: isolate; }
+  .tiers-bg { position: absolute; right: -10%; top: -20%; width: 60vw; height: 60vw; z-index: -1; border-radius: 50%; background: radial-gradient(circle, rgba(41,213,197,.18), transparent 65%); }
+  .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; align-items: stretch; }
+  .tiers > div { height: 100%; }
+  .tier { height: 100%; background: var(--white); border-radius: 22px; padding: 2rem; box-shadow: 0 30px 60px -35px rgba(8,40,52,.45); border-top: 4px solid var(--turquoise); }
+  .tier__num { display: inline-block; font-family: var(--font-display); font-weight: 800; font-size: 2.6rem; line-height: 1; -webkit-text-stroke: 1.5px var(--blue-teal); color: transparent; }
+  .tier h3 { font-size: 1.5rem; margin: .5rem 0 .5rem; }
   .tier p { color: var(--text-muted); }
   .tier ul { list-style: none; margin: 1.25rem 0 0; padding: 1.25rem 0 0; border-top: 1px solid var(--line); display: grid; gap: .5rem; }
   .tier li { display: flex; gap: .6rem; }
   .tier li::before { content: ''; flex: none; width: 7px; height: 7px; margin-top: .65em; border-radius: 50%; background: var(--blue-teal); }
   .center-cta { text-align: center; margin-top: 2.5rem; }
 
-  /* About */
+  /* Meet Daphne */
+  .meet { overflow: hidden; }
   .about { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
-  .about__photo { position: relative; }
-  .about__photo::before { content: ''; position: absolute; inset: 1.5rem -1.5rem -1.5rem 1.5rem; background: var(--turquoise); border-radius: var(--radius); }
-  .about__photo img { position: relative; border-radius: var(--radius); width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .portrait { max-width: 440px; width: 100%; margin-inline: auto; }
+  .portrait__stage { position: relative; aspect-ratio: 4 / 5; }
+  .portrait__frame { position: absolute; inset: 24% 4% 0 4%; border-radius: 32px; background: radial-gradient(circle at 30% 20%, #5EE6D9, var(--turquoise) 40%, var(--blue-teal) 100%); box-shadow: 0 50px 80px -40px rgba(8,40,52,.7); }
+  .portrait__ring { position: absolute; inset: 6% -6% 34% 34%; border-radius: 50%; border: 2px dashed rgba(11,110,138,.3); animation: orb-spin 50s linear infinite; }
+  .portrait__img { position: absolute; left: 4%; bottom: 0; width: 92%; height: auto; transform: translateZ(50px); filter: drop-shadow(0 30px 30px rgba(8,40,52,.35)); border-radius: 0 0 32px 32px; }
+  .portrait__chip { position: absolute; padding: .7rem 1rem; border-radius: 14px; background: var(--white); box-shadow: 0 20px 40px -15px rgba(8,40,52,.45); font-size: .85rem; color: var(--text-muted); line-height: 1.25; }
+  .portrait__chip strong { display: block; font-family: var(--font-display); color: var(--blue-teal); font-size: 1.15rem; }
+  .portrait__chip--a { left: -6%; top: 40%; transform: translateZ(80px); }
+  .portrait__chip--b { right: -4%; bottom: 10%; transform: translateZ(70px); }
   .chips { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 1.5rem 0; padding: 0; }
   .chips li { background: var(--blue-teal-tint); color: var(--blue-teal); font-weight: 600; font-size: .9rem; padding: .35rem .85rem; border-radius: 999px; }
 
   /* Steps */
+  .steps-wrap { position: relative; }
+  .steps__rail { position: absolute; top: 26px; left: 10%; right: 10%; height: 3px; border-radius: 3px; background: rgba(11,110,138,.15); }
+  .steps__fill { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, var(--turquoise), var(--blue-teal)); transform-origin: left; transform: scaleX(var(--progress, 0)); }
   .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.25rem; list-style: none; margin: 0; padding: 0; position: relative; }
-  .steps::before { content: ''; position: absolute; top: 26px; left: 10%; right: 10%; height: 2px; background: repeating-linear-gradient(90deg, var(--blue-teal) 0 8px, transparent 8px 14px); opacity: .35; }
   .step { position: relative; text-align: center; }
-  .step__num { display: grid; place-items: center; width: 54px; height: 54px; margin: 0 auto 1.25rem; border-radius: 50%; background: var(--blue-teal); color: var(--white); font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; box-shadow: 0 0 0 6px var(--turquoise-tint); }
+  .step__num { display: grid; place-items: center; width: 54px; height: 54px; margin: 0 auto 1.25rem; border-radius: 50%; background: var(--blue-teal); color: var(--white); font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; box-shadow: 0 0 0 6px var(--turquoise-tint), 0 14px 24px -10px rgba(8,40,52,.6); }
   .step h3 { font-size: 1.05rem; }
   .step p { font-size: .95rem; color: var(--text-muted); margin: 0; }
 
   /* Book band */
-  .book { background: var(--blue-teal); color: rgba(255,255,255,.9); padding: var(--section-y) 0; }
+  .book { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(135deg, #062F3C, var(--blue-teal) 60%, #0B8199); color: rgba(255,255,255,.9); padding: var(--section-y) 0; }
   .book__grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
   .book h2 { color: var(--white); }
   .eyebrow--light { color: var(--turquoise); }
   .book__intro { font-size: 1.15rem; margin-bottom: 2rem; }
   .promises { list-style: none; counter-reset: p; margin: 0; padding: 0; display: grid; gap: .9rem; }
-  .promises li { counter-increment: p; position: relative; padding: 1rem 1.25rem 1rem 4rem; background: rgba(255,255,255,.07); border-radius: var(--radius-sm); }
+  .promises li { counter-increment: p; position: relative; padding: 1rem 1.25rem 1rem 4rem; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); border-radius: 14px; backdrop-filter: blur(8px); }
   .promises li::before { content: counter(p); position: absolute; left: 1.25rem; top: 1rem; width: 30px; height: 30px; border-radius: 50%; background: var(--yellow); color: #1B1B1B; display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: .9rem; }
   .promises strong { color: var(--white); }
+  .book .orb--c { right: auto; bottom: auto; left: 40%; top: 9%; width: 64px; height: 64px; }
 
-  /* Reviews */
-  .stars { color: #F5A524; letter-spacing: 2px; }
-  .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
-  .review { display: flex; flex-direction: column; gap: .75rem; padding: 1.75rem; border: 1px solid var(--line); border-radius: var(--radius); }
-  .review blockquote { margin: 0; flex: 1; font-size: 1rem; }
-  .review__by { display: flex; align-items: center; gap: .6rem; margin: 0; font-size: .95rem; }
-  .review__by a { font-weight: 700; color: var(--blue-teal); text-decoration: none; }
-  .review__avatar { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--turquoise); color: #06323F; font-weight: 700; }
-  .review__src { color: var(--text-muted); font-size: .85rem; margin-left: auto; }
+  /* Latest */
+  .latest__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .latest__head .section-head { margin: 0; }
+  .latest { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .latest > div { height: 100%; }
 
   /* FAQ preview */
   .faq-preview { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
   .faq-preview .section-head { position: sticky; top: 110px; }
 
-  /* Contact */
-  .contact { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
-  .contact__card { padding: 1.75rem; border: 1px solid var(--line); border-radius: var(--radius); }
-  .contact__card--primary { background: var(--blue-teal-tint); border-color: transparent; }
-  .contact__card address { font-style: normal; margin-bottom: .75rem; }
-  .contact__big { font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; color: var(--blue-teal); text-decoration: none; }
-  .contact__note { color: var(--text-muted); font-style: italic; }
-  .map { margin-top: 1.25rem; border-radius: var(--radius); overflow: hidden; height: 360px; background: var(--grey); }
-  .map iframe { width: 100%; height: 100%; border: 0; }
-
   /* Responsive */
   @media (max-width: 1000px) {
     .steps { grid-template-columns: 1fr; gap: 0; max-width: 560px; margin-inline: auto; }
-    .steps::before { left: 26px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; background: repeating-linear-gradient(180deg, var(--blue-teal) 0 8px, transparent 8px 14px); }
+    .steps__rail { left: max(calc(50% - 280px + 25px), 25px); right: auto; top: 0; bottom: 2rem; width: 3px; height: auto; }
+    .steps__fill { transform-origin: top; transform: scaleY(var(--progress, 0)); background: linear-gradient(180deg, var(--turquoise), var(--blue-teal)); }
     .step { display: grid; grid-template-columns: 54px 1fr; column-gap: 1.25rem; text-align: left; padding-bottom: 2rem; }
     .step__num { grid-row: span 2; margin: 0; }
     .step h3 { margin-top: .75rem; }
@@ -312,11 +313,15 @@ const icons: Record<string, string> = {
   @media (max-width: 900px) {
     .about, .book__grid, .faq-preview { grid-template-columns: 1fr; }
     .faq-preview .section-head { position: static; }
-    .audiences, .tiers, .reviews, .contact { grid-template-columns: 1fr 1fr; }
-    .about__photo { max-width: 520px; }
+    .audiences, .tiers, .latest { grid-template-columns: 1fr 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 600px) {
-    .audiences, .tiers, .reviews, .contact { grid-template-columns: 1fr; }
-    .about__photo::before { inset: 1rem -.75rem -.75rem 1rem; }
+    .audiences, .tiers, .latest { grid-template-columns: 1fr; }
+    .stats { margin-top: -2.5rem; gap: .6rem; }
+    .stat { padding: 1rem .75rem; }
+    .portrait__chip { font-size: .78rem; }
+    .portrait__chip--a { left: 0; }
+    .portrait__chip--b { right: 0; }
   }
 </style>

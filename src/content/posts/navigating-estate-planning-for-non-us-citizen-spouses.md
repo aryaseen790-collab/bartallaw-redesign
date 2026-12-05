@@ -7,7 +7,7 @@ imageAlt: "A family consulting with a professional in an office, discussing esta
 readingMinutes: 2
 ---
 
-<p>Did you know that when it comes to <a href="/a-comprehensive-guide-to-effective-estate-planning/">estate planning</a>, married couples often have specific considerations to keep in mind, especially when one spouse is a non-citizen? This unique situation requires careful planning and understanding of the legal implications for the non-citizen spouse in the event that the other spouse has died.</p>
+<p>Did you know that when it comes to <a href="/effective-estate-planning-guide-mistakes-myths/">estate planning</a>, married couples often have specific considerations to keep in mind, especially when one spouse is a non-citizen? This unique situation requires careful planning and understanding of the legal implications for the non-citizen spouse in the event that the other spouse has died.</p>
  <h2>Table of Contents</h2>
  <h2>Understanding Tax Implications</h2>
  <p>Non-citizen spouses are subject to estate and gift tax laws that differ from those applicable to US citizens. It’s crucial to be aware of the potential tax implications that may arise during the transfer of assets between spouses at death.</p>

@@ -1,0 +1,18 @@
+---
+// Serves the migrated blog posts and the nine service pages at their original
+// WordPress addresses (e.g. /probate-services/, /what-is-a-family-trust/).
+import { getCollection } from 'astro:content';
+import ServicePage from '../components/ServicePage.astro';
+import PostPage from '../components/PostPage.astro';
+
+export async function getStaticPaths() {
+  const services = await getCollection('services');
+  const posts = await getCollection('posts');
+  return [
+    ...services.map((entry) => ({ params: { slug: entry.data.slug }, props: { kind: 'service' as const, entry } })),
+    ...posts.map((entry) => ({ params: { slug: entry.id }, props: { kind: 'post' as const, entry } })),
+  ];
+}
+const { kind, entry } = Astro.props;
+---
+{kind === 'service' ? <ServicePage entry={entry as any} /> : <PostPage entry={entry as any} />}

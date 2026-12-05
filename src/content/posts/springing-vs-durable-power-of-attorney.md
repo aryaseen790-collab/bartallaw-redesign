@@ -11,8 +11,8 @@ readingMinutes: 7
      <h2>What is a Power of Attorney?</h2>
 <p>A Power of Attorney (POA) grants another person, known as an agent or attorney-in-fact, the authority to make decisions on your behalf in financial, legal, or medical matters. Depending on your needs, there are several types of POAs, each with distinct characteristics. Two common types are the Springing Power of Attorney and the Durable Power of Attorney, each serving different purposes and activated under different circumstances.</p>
   <h3>Importance of Powers of Attorney</h3>
- <p>Understanding the different types of POAs is essential for safeguarding your interests and securing your future. For more details on how Powers of Attorney fit into broader estate planning, check out our comprehensive <a href="/a-comprehensive-guide-to-effective-estate-planning/">guide to effective estate planning</a></p>
- <a href="/a-comprehensive-guide-to-effective-estate-planning/">Read More</a>   <h2>Springing vs Durable Power of Attorney</h2>
+ <p>Understanding the different types of POAs is essential for safeguarding your interests and securing your future. For more details on how Powers of Attorney fit into broader estate planning, check out our comprehensive <a href="/effective-estate-planning-guide-mistakes-myths/">guide to effective estate planning</a></p>
+ <a href="/effective-estate-planning-guide-mistakes-myths/">Read More</a>   <h2>Springing vs Durable Power of Attorney</h2>
       <h3>Springing Power of Attorney</h3>
 <p>A Springing Power of Attorney comes into effect only when a specific event, such as incapacitation, occurs. For example, it could activate when a medical professional determines that you are mentally incompetent and unable to make decisions. This type of POA “springs” into action once the predetermined condition is met and confirmed, meaning the agent cannot act on your behalf until that moment.<br /><br />However, this type of POA can present delays, as the triggering event must be verified. These delays could potentially cause hardship, especially if the circumstances requiring action are urgent. The activation process must be clearly defined in the document to avoid ambiguity and disputes.</p>
    <h3>Durable Power of Attorney</h3>
@@ -51,4 +51,4 @@ readingMinutes: 7
  <p>At Bartal Law, we specialize in guiding clients through the complexities of estate planning, helping you understand the distinctions between different POA options, and ensuring that your wishes are legally protected. Contact us today to schedule a consultation and take the first step toward securing your future.</p>
  <h3>Get a discounted Peace of Mind Session</h3>
 <p>Book a Peace of Mind Planning Session for a limited-time discounted rate of $350 when you mention this blog post.</p>
-<a href="/estate-planning-services/" class="btn btn--dark">Schedule your consultation today</a>
+<a href="/estate-planning-services-in-new-york/" class="btn btn--dark">Schedule your consultation today</a>

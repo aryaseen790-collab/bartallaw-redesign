@@ -51,4 +51,4 @@ readingMinutes: 5
  <p>We specialize in helping <strong>LGBTQ+ individuals</strong> and couples create estate plans that provide clarity, security, and confidence for the future. Book your Peace of Mind Planning Session today and take the first step toward protecting what matters most.</p>
  <h3>Get a discounted Peace of Mind Session</h3>
 <p>Book a Peace of Mind Planning Session for a limited-time discounted rate when you mention this blog post.</p>
-<a href="/estate-planning-services/" class="btn btn--dark">Schedule your consultation today</a>
+<a href="/estate-planning-services-in-new-york/" class="btn btn--dark">Schedule your consultation today</a>

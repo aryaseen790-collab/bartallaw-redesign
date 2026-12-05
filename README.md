@@ -15,7 +15,13 @@ npm run build      # production build into dist/
 | What | File |
 |---|---|
 | Colours, fonts, spacing | `src/styles/global.css` (the `:root` block at the top) |
-| Phone, email, offices, booking link, nav, services, reviews | `src/data/site.ts` |
+| Phone, email, offices, booking links, nav, services, form endpoint | `src/data/site.ts` |
+| Google reviews (verbatim, with dates and owner replies) | `src/data/reviews.ts` |
+| Blog posts (70, one Markdown file each) | `src/content/posts/` |
+| Service pages (9, structured JSON sections) | `src/content/services/` |
+| Page templates for posts and services | `src/components/PostPage.astro`, `src/components/ServicePage.astro` |
+| Scroll / 3D / parallax / zoom animation engine | `src/scripts/motion.ts` (driven by `data-*` attributes) |
+| Old-URL 301 redirects | `public/_redirects` (generated from `scripts/redirects.mjs`) |
 | FAQ questions and answers | `src/data/faq.ts` (`featured: true` = also shown on the homepage) |
 | Homepage | `src/pages/index.astro` |
 | Header / footer | `src/components/Header.astro`, `src/components/Footer.astro` |
@@ -40,6 +46,26 @@ Run the **Fetch site assets** workflow once (GitHub → Actions → Fetch site a
 or run `npm run fetch-assets` on any computer, then commit `public/images/`.
 This must be done **before** the domain is switched away from WordPress.
 
+## Re-importing content from WordPress
+
+Run in this order (the live site is fetched by the **Fetch site assets** GitHub Action, mode `content`, `images` or `reviews`):
+
+1. `node scripts/fetch-content.mjs` → `content-src/` (WordPress REST + rendered HTML)
+2. `node scripts/migrate-wp.mjs` → posts, services, `_redirects`, media manifest
+3. `node scripts/fetch-assets.mjs` → downloads any images the manifest lists
+4. `node scripts/optimize-images.mjs` → resizes and converts to WebP (always re-run after step 2)
+
+`scripts/fetch-reviews.mjs` scrapes the public Google Maps listing into `content-src/google-reviews.json`;
+copy new reviews into `src/data/reviews.ts` by hand (verbatim — never edit review text).
+
+## Motion system
+
+Add attributes to any element: `data-reveal="up|down|left|right|zoom|tilt|flip|blur|clip|words"`,
+`data-stagger="90"` on a parent, `data-split` on headings, `data-count="37"`, `data-parallax="0.15"`,
+`data-zoom`, `data-scroll-progress`, `data-tilt="8"`, `data-magnetic`. Everything is disabled for visitors
+who ask for reduced motion. Don't combine `data-reveal` with `data-tilt`/`data-parallax` on the same element
+(both set `transform`) — wrap one in a `<div>`.
+
 ## Deploying (Cloudflare Pages, free)
 
 1. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → pick this repo.
@@ -56,5 +82,9 @@ Page addresses match the WordPress site (`/about/`, `/probate-services/`, etc.) 
 
 - [x] Homepage redesign
 - [x] FAQ page (`/faq/`)
-- [ ] About, Contact, service pages, News & Links, Privacy Policy
-- [ ] Contact form (form service to be chosen)
+- [x] About, Contact, 9 service pages, 70 blog posts, News & Links, Privacy Policy, 404
+- [x] Real Google reviews (11 verifiable of 37) on home, about and every service page
+- [x] 301 redirects for removed WordPress URLs
+- [ ] Contact form service: set `formEndpoint` (+ `formAccessKey` for Web3Forms) in `src/data/site.ts`.
+      Until then the form opens the visitor's email app.
+- [ ] Remaining 26 Google reviews (export from Google Business Profile)

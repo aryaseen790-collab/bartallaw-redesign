@@ -1,7 +1,7 @@
 // Downloads the images the site uses from the current WordPress site into public/images,
 // so the new site no longer depends on WordPress once the domain is switched over.
 // Run once with `npm run fetch-assets` (or via the "Fetch site assets" GitHub Action).
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile, readFile, access } from 'node:fs/promises';
 import { dirname } from 'node:path';
 
 const BASE = 'https://bartallaw.com/wp-content/uploads';
@@ -25,8 +25,13 @@ const assets = {
   'public/images/associations/suffolk-county-bar.webp': '/2024/12/suffolk-county.webp',
 };
 
+// Images used by the migrated blog posts and service pages (written by scripts/migrate-wp.mjs)
+const manifest = JSON.parse(await readFile('content-src/media-manifest.json', 'utf8').catch(() => '{}'));
+for (const [local, url] of Object.entries(manifest)) assets[`public${local}`] = url.slice(BASE.length);
+
 let failed = 0;
 for (const [dest, path] of Object.entries(assets)) {
+  if (await access(dest).then(() => true, () => false)) continue; // already downloaded
   const res = await fetch(BASE + path, { headers: { 'User-Agent': 'Mozilla/5.0 (asset migration)' } });
   if (!res.ok) {
     console.error(`✗ ${path} → HTTP ${res.status}`);

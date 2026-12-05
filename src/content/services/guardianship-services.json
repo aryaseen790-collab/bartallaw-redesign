@@ -1,0 +1,134 @@
+{
+  "slug": "guardianship-services",
+  "title": "Guardianship Services",
+  "description": "Need guardianship services in New York? Bartal Law provides personalized services for minors, adults with disabilities, and emergency guardianships. Call now!",
+  "sections": [
+    {
+      "kind": "content",
+      "heading": "Reliable Guardianship Services in New York",
+      "lead": "<p><strong><em><strong>Ensure the safety and well-being of those who matter most. At Bartal Law, we provide expert guardianship services in New York, offering families peace of mind with personalized legal support for minors, adults with disabilities, and temporary guardianship cases.</strong></em></strong></p><p><strong>Peace of mind for you. Protection for your loved ones.</strong></p><p>When life requires extra care, Bartal Law ensures your family’s needs are met with compassion and expertise.</p>",
+      "items": [],
+      "images": [],
+      "links": [
+        {
+          "href": "https://calendly.com/bartallaw/peace-of-mind-planning-session",
+          "label": "Schedule Your Discounted Consultation"
+        }
+      ]
+    },
+    {
+      "kind": "content",
+      "heading": "What is Guardianship and Why Does it Matter?",
+      "lead": "<p>Guardianship is a legal process that ensures the protection and care of individuals who cannot make decisions for themselves. This includes:</p><strong>Minors</strong><strong>Temporary Situations</strong><strong>Adults with Disabilities</strong><p>At Bartal Law, we specialize in guiding families through these critical matters, ensuring the best outcomes for everyone involved.</p><p><strong>Why Choose Bartal Law for Your Guardianship Needs?</strong></p>",
+      "items": [
+        {
+          "title": "Experience You Can Trust",
+          "html": "<p>With years of experience in estate planning and guardianship law in New York, Daphne Bartal has built a trusted reputation for successfully navigating complex cases.</p>"
+        },
+        {
+          "title": "Personalized, Compassionate Legal Support",
+          "html": "<p>Your family’s needs are unique, and we treat them as such. Every case is handled with care, empathy, and tailored solutions built just for you.</p>"
+        },
+        {
+          "title": "Deep Knowledge of New York Laws",
+          "html": "<p>Our firm provides a comprehensive understanding of New York guardianship laws, ensuring your case is managed with expert precision.</p>"
+        }
+      ],
+      "images": [],
+      "links": []
+    },
+    {
+      "kind": "content",
+      "heading": "Comprehensive Guardianship Services",
+      "lead": "<p><strong>We offer a full range of guardianship solutions tailored to your specific circumstances.</strong></p>",
+      "items": [
+        {
+          "title": "Guardianship for Minor Children",
+          "html": "<p>Safeguard the future of your children by securing guardianship to protect them in the absence of a parent.</p>"
+        },
+        {
+          "title": "Guardianship for Adults with Disabilities",
+          "html": "<p>Provide essential care and decision-making support for loved ones with physical or mental disabilities.</p>"
+        },
+        {
+          "title": "Temporary Guardianship",
+          "html": "<p>Whether for emergencies or short-term needs, we can help facilitate temporary guardianship for seamless care transitions.</p>"
+        },
+        {
+          "title": "Guardianship Over Estate and Financial Affairs",
+          "html": "<p>Ensure financial assets and responsibilities are managed professionally and efficiently for those unable to handle their own finances.</p>"
+        }
+      ],
+      "images": [],
+      "links": []
+    },
+    {
+      "kind": "location",
+      "heading": "Our Location In New York"
+    },
+    {
+      "kind": "content",
+      "heading": "How the Guardianship Process Works",
+      "lead": "<p><strong>Navigating guardianship in New York can be complex—but with Bartal Law by your side, it’s never overwhelming.</strong></p>",
+      "items": [
+        {
+          "title": "Step 1 – Filing the Guardianship Petition",
+          "html": "<p>We’ll help you prepare and submit the required legal documents to start your case.</p>"
+        },
+        {
+          "title": "Step 2 – Gathering Supporting Evidence",
+          "html": "<p>From medical records to personal affidavits, we handle the details that support your case.</p>"
+        },
+        {
+          "title": "Step 3 – Court Hearings & Representation",
+          "html": "<p>We represent you at hearings, ensuring your case is presented confidently and effectively.</p>"
+        },
+        {
+          "title": "Step 4 – Finalizing Guardianship",
+          "html": "<p>With court approval, guardianship is established. We continue providing legal assistance as needed.</p>"
+        }
+      ],
+      "images": [],
+      "links": []
+    },
+    {
+      "kind": "reviews",
+      "heading": "What Clients Are Saying"
+    },
+    {
+      "kind": "faq",
+      "heading": "Frequently Asked Questions",
+      "items": [
+        {
+          "q": "What’s the difference between guardianship and conservatorship?",
+          "a": "<p>Guardianship focuses on personal care, while conservatorship is about financial decision-making. Bartal Law can help with both based on your needs.</p>"
+        },
+        {
+          "q": "How long does the guardianship process take?",
+          "a": "<p>The timeline varies depending on the complexity of the case. Most cases take a few weeks to a few months.</p>"
+        },
+        {
+          "q": "Can guardianship be contested by family members?",
+          "a": "<p>Yes, and we’ll stand by you to protect your best interests throughout the process.</p>"
+        },
+        {
+          "q": "Do I need a lawyer to apply for guardianship in New York?",
+          "a": "<p>While not mandatory, having an experienced attorney ensures a smoother process and better outcomes.</p>"
+        }
+      ]
+    },
+    {
+      "kind": "content",
+      "heading": "Protect Your Family and Loved Ones Today!",
+      "lead": "<p><strong>Don’t wait to secure the care and protection your family deserves. At Bartal Law, we take the stress and complexity out of guardianship so you can focus on what truly matters—your loved ones.</strong></p>",
+      "items": [],
+      "images": [],
+      "links": [
+        {
+          "href": "https://calendly.com/bartallaw/peace-of-mind-planning-session",
+          "label": "Schedule Your Peace-of-Mind Consultation Today"
+        }
+      ]
+    }
+  ]
+}

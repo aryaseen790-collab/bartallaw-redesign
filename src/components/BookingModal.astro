@@ -1,0 +1,123 @@
+---
+// Booking pop-up: every link to /book-a-session/ opens the full booking form here instead of
+// leaving the page. The /book-a-session/ page stays as the fallback (no JavaScript, new tab,
+// direct visits and search). Links can set ?type=intro|planning|question and ?topic=<service>.
+import LeadForm from './LeadForm.astro';
+import { site } from '../data/site';
+import { googleProfile } from '../data/reviews';
+---
+<dialog class="bm" data-booking-modal aria-labelledby="bm-title">
+  <div class="bm__panel">
+    <header class="bm__head">
+      <img class="bm__avatar" src="/images/daphne-bartal.jpg" alt="" width="56" height="56" loading="lazy" decoding="async" />
+      <div>
+        <h2 id="bm-title" class="bm__title">Request your session</h2>
+        <p class="bm__sub">Two minutes. We usually reply within one business day.</p>
+      </div>
+      <button type="button" class="bm__close" data-bm-close aria-label="Close">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+      </button>
+    </header>
+    <div class="bm__body" data-lf-scroll>
+      <LeadForm variant="booking" id="bm-form" />
+    </div>
+    <footer class="bm__foot">
+      <span><span class="bm__stars" aria-hidden="true">★★★★★</span> {googleProfile.rating.toFixed(1)} on Google ({googleProfile.count} reviews)</span>
+      <span>Flat-fee pricing</span>
+      <a href={site.phoneHref} data-cta="booking-modal-call">Prefer to call? {site.phone}</a>
+    </footer>
+  </div>
+</dialog>
+
+<style>
+  .bm { width: min(760px, calc(100% - 2rem)); max-height: min(92vh, 980px); padding: 0; border: 0; border-radius: 26px; background: transparent; overflow: visible; color: var(--text); }
+  .bm::backdrop { background: rgba(4, 33, 43, .62); backdrop-filter: blur(6px); }
+  .bm__panel { display: flex; flex-direction: column; max-height: min(92vh, 980px); border-radius: 26px; background: var(--white); box-shadow: 0 60px 140px -40px rgba(0,0,0,.6); overflow: hidden; }
+  .bm__head { display: grid; grid-template-columns: 56px 1fr auto; gap: 1rem; align-items: center; padding: 1.1rem 1.25rem 1.1rem 1.5rem; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, var(--turquoise-tint), #fff); }
+  .bm__avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: 62% 30%; border: 3px solid #fff; box-shadow: 0 6px 16px -6px rgba(8,40,52,.45); }
+  .bm__title { margin: 0; font-size: clamp(1.2rem, 2.4vw, 1.5rem); color: var(--blue-teal); }
+  .bm__sub { margin: .15rem 0 0; font-size: .9rem; color: var(--text-muted); }
+  .bm__close { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; color: var(--blue-teal); cursor: pointer; box-shadow: 0 4px 14px -6px rgba(8,40,52,.4); transition: transform .2s var(--ease-out), background .2s; }
+  .bm__close:hover { transform: rotate(90deg); background: var(--turquoise-tint); }
+  .bm__body { overflow-y: auto; overscroll-behavior: contain; padding: clamp(1rem, 3vw, 1.75rem); }
+  /* Keep Back / Continue / Send in view while the steps scroll. */
+  .bm__body :global(.lf__foot) { position: sticky; bottom: calc(-1 * clamp(1rem, 3vw, 1.75rem)); z-index: 2; gap: .6rem; margin: 0 calc(-1 * clamp(1rem, 3vw, 1.75rem)) calc(-1 * clamp(1rem, 3vw, 1.75rem)); padding: .85rem clamp(1rem, 3vw, 1.75rem); background: rgba(255,255,255,.97); backdrop-filter: blur(6px); box-shadow: 0 -12px 24px -18px rgba(8,40,52,.45); }
+  .bm__body :global(.lf__alt), .bm__body :global(.lf__status:empty) { display: none; }
+  .bm__body :global(.lf__consent) { font-size: .82rem; }
+  .bm__foot { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; justify-content: center; padding: .8rem 1.25rem; border-top: 1px solid var(--line); font-size: .82rem; color: var(--text-muted); background: #FAFCFC; }
+  .bm__foot a { color: var(--blue-teal); font-weight: 600; }
+  .bm__stars { color: #F4B400; letter-spacing: .05em; }
+
+  .bm[open] .bm__panel { animation: bm-in .45s var(--ease-out) both; }
+  .bm[open]::backdrop { animation: bm-fade .3s ease both; }
+  .bm.is-closing .bm__panel { animation: bm-out .22s ease-in both; }
+  .bm.is-closing::backdrop { animation: bm-fade .22s ease reverse both; }
+  @keyframes bm-in { from { opacity: 0; transform: translateY(28px) scale(.97); } to { opacity: 1; transform: none; } }
+  @keyframes bm-out { to { opacity: 0; transform: translateY(16px) scale(.98); } }
+  @keyframes bm-fade { from { opacity: 0; } to { opacity: 1; } }
+
+  @media (max-width: 640px) {
+    .bm { width: 100%; max-width: 100%; max-height: 100%; height: 100%; margin: 0; border-radius: 0; }
+    .bm__panel { max-height: 100%; height: 100%; border-radius: 0; }
+    .bm__head { grid-template-columns: 44px 1fr auto; padding: .8rem .9rem; gap: .7rem; }
+    .bm__avatar { width: 44px; height: 44px; }
+    .bm__sub { font-size: .82rem; }
+    .bm__body { flex: 1; }
+    .bm__foot { justify-content: flex-start; font-size: .78rem; }
+    @keyframes bm-in { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+  }
+  @media (prefers-reduced-motion: reduce) { .bm[open] .bm__panel, .bm[open]::backdrop, .bm.is-closing .bm__panel, .bm.is-closing::backdrop { animation: none; } }
+  :global(html.bm-lock) { overflow: hidden; }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-booking-modal]');
+  const onBookPage = location.pathname.startsWith('/book-a-session');
+  if (dialog && !onBookPage && typeof dialog.showModal === 'function') {
+    const form = dialog.querySelector<HTMLFormElement>('form')!;
+    let pushed = false;
+
+    const open = (href: string) => {
+      const url = new URL(href, location.href);
+      if (!dialog.open) {
+        dialog.showModal();
+        document.documentElement.classList.add('bm-lock');
+        history.pushState({ bookingModal: true }, '');
+        pushed = true;
+        window.dispatchEvent(new CustomEvent('booking-modal', { detail: { open: true } }));
+      }
+      // Run after the attribution script has stored which button was clicked.
+      setTimeout(() => form.dispatchEvent(new CustomEvent('lf:prefill', { detail: { search: url.search, page: location.pathname } })), 0);
+      (window as any).dataLayer?.push({ event: 'booking_modal_open', link: url.pathname + url.search });
+    };
+    const close = (fromHistory = false) => {
+      if (!dialog.open) return;
+      dialog.classList.add('is-closing');
+      setTimeout(() => {
+        dialog.classList.remove('is-closing');
+        dialog.close();
+        document.documentElement.classList.remove('bm-lock');
+        window.dispatchEvent(new CustomEvent('booking-modal', { detail: { open: false } }));
+      }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 200);
+      if (pushed && !fromHistory) { pushed = false; history.back(); }
+    };
+    (window as any).openBookingModal = open;
+
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href]');
+      if (!a || a.target === '_blank' || dialog.contains(a)) return;
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin || !url.pathname.startsWith('/book-a-session')) return;
+      e.preventDefault();
+      open(a.href);
+    });
+    dialog.querySelector('[data-bm-close]')!.addEventListener('click', () => close());
+    dialog.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) close(); });
+    // Phone "back" closes the pop-up instead of leaving the page.
+    addEventListener('popstate', () => { if (dialog.open) { pushed = false; close(true); } });
+    // Links like /?book or /#book open it straight away (handy for emails and ads).
+    if (/[?&]book\b/.test(location.search) || location.hash === '#book') open('/book-a-session/');
+  }
+</script>

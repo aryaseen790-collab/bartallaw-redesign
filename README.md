@@ -104,3 +104,8 @@ Page addresses match the WordPress site (`/about/`, `/probate-services/`, etc.) 
       sends to support@bartallaw.com (or switch `site.form.provider` to Web3Forms/Formspree)
 - [ ] Install Google Analytics 4 / Tag Manager to report the `generate_lead` and `lead_thank_you` events
 - [ ] Remaining 26 Google reviews (export from Google Business Profile)
+
+## Pop-ups
+
+- **Booking pop-up** (`src/components/BookingModal.astro`): any link to `/book-a-session/` opens the booking form in a pop-up instead of leaving the page. `?type=intro|planning|question` and `?topic=<service>` on the link pre-fill it; the service page you are on is pre-ticked. Phone "back" and Esc close it. `/?book` or `#book` opens it from an email or ad. The `/book-a-session/` page remains for direct visits, search and no-JavaScript.
+- **Promo pop-up** (`src/components/PromoPopup.astro`): offers the free 15-minute call 6 seconds after the page has fully loaded. Once per visit; 7 days' rest after "No thanks", 90 days after a click, call or enquiry; never on Book, Contact, Thank-you or 404, never over the booking form or while someone is typing. Phones get a bottom card that doesn't block the page (Google penalises full-screen mobile pop-ups). Test with `?promo=1` (show now) or `?promo=0` (hide). Events: `promo_view`, `promo_click`, `promo_dismiss`, `booking_modal_open`.

@@ -273,17 +273,22 @@ const steps = booking ? ['What you need', 'About you', 'Final details'] : ['Your
     let step = 0;
 
     // Prefill from the link that brought the visitor here (?type=intro, ?topic=probate) or the page they came from.
-    const q = new URLSearchParams(location.search);
-    const type = q.get('type');
-    if (type) form.querySelector<HTMLInputElement>(`input[name="session"][value="${CSS.escape(type)}"]`)?.click();
-    const attr = getAttribution();
-    const fromPage = (q.get('topic') || attr.cta_clicked.match(/on \/([^/]+)\/?\)/)?.[1] || '').toLowerCase();
-    if (fromPage) {
-      const box = [...form.querySelectorAll<HTMLInputElement>('input[name="topics"]')].find((i) => i.dataset.slug && (i.dataset.slug === fromPage || i.dataset.slug.startsWith(fromPage)));
-      if (box) box.checked = true;
-      const opt = [...form.querySelectorAll<HTMLOptionElement>('select[name="topics"] option')].find((o) => o.dataset.slug && (o.dataset.slug === fromPage || o.dataset.slug.startsWith(fromPage)));
-      if (opt) opt.selected = true;
-    }
+    // In the booking pop-up the button's own link is passed in through the 'lf:prefill' event.
+    const prefill = (search: string, pagePath?: string) => {
+      const q = new URLSearchParams(search);
+      const type = q.get('type');
+      if (type) form.querySelector<HTMLInputElement>(`input[name="session"][value="${CSS.escape(type)}"]`)?.click();
+      const fromCta = getAttribution().cta_clicked.match(/on \/([^/]+)\/?\)/)?.[1];
+      const fromPage = (q.get('topic') || pagePath?.split('/').filter(Boolean)[0] || fromCta || '').toLowerCase();
+      if (fromPage) {
+        const box = [...form.querySelectorAll<HTMLInputElement>('input[name="topics"]')].find((i) => i.dataset.slug && (i.dataset.slug === fromPage || i.dataset.slug.startsWith(fromPage)));
+        if (box) box.checked = true;
+        const opt = [...form.querySelectorAll<HTMLOptionElement>('select[name="topics"] option')].find((o) => o.dataset.slug && (o.dataset.slug === fromPage || o.dataset.slug.startsWith(fromPage)));
+        if (opt) opt.selected = true;
+      }
+    };
+    if (!form.closest('dialog')) prefill(location.search);
+    form.addEventListener('lf:prefill', (e) => { const d = (e as CustomEvent).detail || {}; prefill(d.search || '', d.page); });
 
     const setStatus = (msg: string, ok = false) => { status.textContent = msg; status.className = `lf__status ${msg ? (ok ? 'is-ok' : 'is-err') : ''}`; };
 
@@ -323,8 +328,9 @@ const steps = booking ? ['What you need', 'About you', 'Final details'] : ['Your
       if (back) back.hidden = i === 0;
       submit.hidden = !last;
       consent.hidden = !last;
-      const top = form.getBoundingClientRect().top;
-      if (top < 80) scrollBy({ top: top - 110, behavior: 'smooth' });
+      const box = form.closest<HTMLElement>('[data-lf-scroll]');
+      if (box) box.scrollTo({ top: 0, behavior: 'smooth' });
+      else { const top = form.getBoundingClientRect().top; if (top < 80) scrollBy({ top: top - 110, behavior: 'smooth' }); }
       panels[i].querySelector<HTMLElement>('input:not([type="radio"]):not([type="checkbox"]), select, textarea')?.focus({ preventScroll: true });
     };
     next?.addEventListener('click', () => { if (validate(panels[step])) show(step + 1); });

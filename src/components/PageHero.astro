@@ -19,7 +19,7 @@ const crumbSchema = {
   itemListElement: trail.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, ...(c.href ? { item: new URL(c.href, Astro.site).toString() } : {}) })),
 };
 ---
-<section class:list={['page-hero', 'grain', { 'page-hero--image': image, 'page-hero--compact': compact }]}>
+<section class:list={['page-hero', 'grain', { 'page-hero--image': image, 'page-hero--compact': compact, 'page-hero--side': Astro.slots.has('side') }]}>
   <div class="orbs" aria-hidden="true" data-parallax="0.25"><span class="orb orb--a"></span><span class="orb orb--b"></span><span class="orb orb--c"></span></div>
   <div class="container ph">
     <div class="ph__copy">
@@ -33,6 +33,7 @@ const crumbSchema = {
       {lead && <p class="lead" data-reveal="up" data-reveal-delay="250" set:html={lead} />}
       {Astro.slots.has('actions') && <div class="ph__actions" data-reveal="up" data-reveal-delay="380"><slot name="actions" /></div>}
     </div>
+    {Astro.slots.has('side') && <div class="ph__side"><slot name="side" /></div>}
     {image && (
       <div class="ph__media" data-reveal="flip" data-reveal-delay="200">
         <div class="ph__frame" data-tilt="7">
@@ -48,6 +49,9 @@ const crumbSchema = {
 <style>
   .ph { position: relative; display: grid; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
   .page-hero--image .ph { grid-template-columns: 1.15fr .85fr; }
+  .page-hero--side .ph { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: start; }
+  .ph__side { position: relative; }
+  @media (max-width: 960px) { .page-hero--side .ph { grid-template-columns: 1fr; } }
   .page-hero--compact { padding-bottom: clamp(3rem, 6vw, 4.5rem); }
   .ph__actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.75rem; }
   .ph__actions:empty { display: none; }

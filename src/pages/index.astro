@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import FaqList from '../components/FaqList.astro';
+import HeroSlider from '../components/HeroSlider.astro';
 import { site, credentials, audiences, tiers, process, sessionPromises, associations, reviews } from '../data/site';
 import { faqs } from '../data/faq';
 
@@ -19,33 +20,8 @@ const icons: Record<string, string> = {
   title="NYC Estate Planning Attorney | Bartal Law Life & Legacy"
   description="Flat-fee wills, trusts and estate planning for individuals and families across New York, with offices in Queens and Manhattan. Book your Peace-of-Mind Planning Session."
 >
-  <!-- 1. Hero: one message, one action -->
-  <section class="hero">
-    <div class="container hero__grid">
-      <div class="hero__copy">
-        <p class="hero__kicker">“We make a life by what we give.”</p>
-        <h1>Estate planning that protects your family and your legacy</h1>
-        <p class="hero__sub">Wills, trusts and complete estate plans for individuals and families across New York, California and D.C. Flat fees, virtual-first, and personal from the first conversation.</p>
-        <div class="hero__actions">
-          <a href={site.bookingUrl} class="btn btn--primary" target="_blank" rel="noopener">Book Your Peace-of-Mind Session</a>
-          <a href="#process" class="hero__secondary">See how it works ↓</a>
-        </div>
-      </div>
-      <div class="hero__card" aria-label="What we help with">
-        <p class="hero__card-title">Do something today your future self will thank you for.</p>
-        <ul>
-          {tiers.map((t) => (
-            <li>
-              <a href="#services">
-                <strong>{t.name}</strong>
-                <span>{t.items.slice(0, 3).join(', ')}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  </section>
+  <!-- 1. Hero slider -->
+  <HeroSlider />
 
   <!-- 2. Trust bar: proof directly under the hero -->
   <section class="trust" aria-label="Credentials">
@@ -242,24 +218,6 @@ const icons: Record<string, string> = {
 </Base>
 
 <style>
-  /* Hero */
-  .hero { background: var(--blue-teal); color: rgba(255,255,255,.9); padding: clamp(3.5rem, 8vw, 6.5rem) 0; position: relative; overflow: hidden; }
-  .hero::after { content: ''; position: absolute; right: -180px; top: -180px; width: 520px; height: 520px; border-radius: 50%; border: 70px solid rgba(41,213,197,.12); pointer-events: none; }
-  .hero__grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; position: relative; z-index: 1; }
-  .hero__kicker { color: var(--turquoise); font-style: italic; font-size: 1.05rem; margin-bottom: 1rem; }
-  .hero h1 { color: var(--white); }
-  .hero__sub { font-size: 1.2rem; max-width: 560px; color: rgba(255,255,255,.88); }
-  .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; margin-top: 2rem; }
-  .hero__secondary { color: var(--white); font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--turquoise); padding-bottom: 2px; }
-  .hero__secondary:hover { color: var(--turquoise); }
-  .hero__card { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); border-radius: var(--radius); padding: 1.75rem; }
-  .hero__card-title { font-family: var(--font-display); font-weight: 700; color: var(--white); font-size: 1.1rem; margin-bottom: 1.25rem; }
-  .hero__card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
-  .hero__card a { display: grid; gap: .15rem; padding: 1rem 1.1rem; border-radius: var(--radius-sm); background: rgba(255,255,255,.06); color: var(--white); text-decoration: none; border-left: 3px solid var(--turquoise); transition: background .2s; }
-  .hero__card a:hover { background: rgba(255,255,255,.13); }
-  .hero__card strong { font-family: var(--font-display); }
-  .hero__card span { font-size: .92rem; color: rgba(255,255,255,.75); }
-
   /* Trust bar */
   .trust { background: var(--grey); padding: 1.75rem 0; border-bottom: 1px solid var(--line); }
   .trust__facts { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 2rem; list-style: none; margin: 0 0 1.5rem; padding: 0; font-family: var(--font-display); font-weight: 700; font-size: .95rem; color: var(--blue-teal); }
@@ -352,7 +310,7 @@ const icons: Record<string, string> = {
     .step h3 { margin-top: .75rem; }
   }
   @media (max-width: 900px) {
-    .hero__grid, .about, .book__grid, .faq-preview { grid-template-columns: 1fr; }
+    .about, .book__grid, .faq-preview { grid-template-columns: 1fr; }
     .faq-preview .section-head { position: static; }
     .audiences, .tiers, .reviews, .contact { grid-template-columns: 1fr 1fr; }
     .about__photo { max-width: 520px; }
@@ -360,7 +318,5 @@ const icons: Record<string, string> = {
   @media (max-width: 600px) {
     .audiences, .tiers, .reviews, .contact { grid-template-columns: 1fr; }
     .about__photo::before { inset: 1rem -.75rem -.75rem 1rem; }
-    .hero__actions .btn { width: 100%; }
-    .hero__card { display: none; }
   }
 </style>

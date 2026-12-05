@@ -1,0 +1,387 @@
+---
+// Full-bleed hero slider: crossfading photos with a slow zoom, word-by-word headline reveal,
+// progress tabs, pause control, swipe and keyboard support. Respects reduced-motion settings.
+import { site } from '../data/site';
+
+const slides = [
+  {
+    tab: 'An everlasting gift',
+    eyebrow: 'For all families',
+    headline: 'Estate planning is an everlasting gift you give yourself and your loved ones.',
+    sub: 'Wills, trusts and complete estate plans for New York families. Flat fees, virtual-first, and personal from the first conversation.',
+    img: '/images/hero/slide-1.webp',
+    alt: 'A family meeting with their estate planning attorney',
+    pos: '78% 30%',
+    drift: '-2%, 1%',
+  },
+  {
+    tab: 'Life & legacy',
+    eyebrow: 'Bartal Law: Life & Legacy',
+    headline: 'We make a living by what we get, but we make a life by what we give.',
+    sub: 'Pass on more than assets: your values, your stories and your generosity, carried forward for generations.',
+    img: '/images/hero/slide-2.webp',
+    alt: 'Hands of a family together holding a small tree growing from coins',
+    pos: '60% 50%',
+    drift: '2%, -1%',
+  },
+  {
+    tab: 'Plan ahead',
+    eyebrow: 'Start your estate plan today',
+    headline: 'Do something today that your future self will thank you for.',
+    sub: 'Book a 60-minute Peace-of-Mind Planning Session over Zoom and leave knowing exactly what your family needs.',
+    img: '/images/hero/slide-3.webp',
+    alt: 'A green road sign reading Plan Ahead against a blue sky',
+    pos: '50% 60%',
+    drift: '-1.5%, -1.5%',
+    side: true,
+  },
+];
+const DURATION = 7000;
+---
+<section
+  class="hs"
+  aria-roledescription="carousel"
+  aria-label="Bartal Law highlights"
+  data-slider
+  data-duration={DURATION}
+  style={`--hs-duration:${DURATION}ms`}
+>
+  <div class="hs__media" aria-hidden="true">
+    {slides.map((s, i) => (
+      <div class:list={['hs__bg', { 'is-active': i === 0, 'hs__bg--side': s.side }]} style={`--drift:${s.drift}`} data-bg>
+        <img
+          src={s.img}
+          alt=""
+          style={`object-position:${s.pos}`}
+          loading={i === 0 ? 'eager' : 'lazy'}
+          fetchpriority={i === 0 ? 'high' : 'auto'}
+          decoding="async"
+        />
+      </div>
+    ))}
+    <div class="hs__shade"></div>
+    <div class="hs__rings"></div>
+  </div>
+
+  <div class="container hs__inner">
+    <h1 class="hs__title">
+      <span class="hs__title-mark"></span>
+      Bartal Law <span class="hs__title-sep">·</span> NYC Estate Planning Attorney
+    </h1>
+
+    <div class="hs__copy" aria-live="off" data-live>
+      {slides.map((s, i) => (
+        <div
+          class:list={['hs__slide', { 'is-active': i === 0 }]}
+          role="group"
+          aria-roledescription="slide"
+          aria-label={`${i + 1} of ${slides.length}`}
+          aria-hidden={i === 0 ? undefined : 'true'}
+          data-slide
+        >
+          <p class="hs__eyebrow">{s.eyebrow}</p>
+          <p class="hs__headline">
+            {s.headline.split(' ').map((w, wi) => (
+              <><span class="hs__word" style={`--w:${wi}`}><span>{w}</span></span>{' '}</>
+            ))}
+          </p>
+          <p class="hs__sub">{s.sub}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="hs__actions">
+      <a href={site.bookingUrl} class="btn btn--primary" target="_blank" rel="noopener">Book a Session</a>
+      <a href="#process" class="btn btn--ghost-light">Our Process</a>
+      <a href="#services" class="hs__link">Services</a>
+    </div>
+  </div>
+
+  <div class="hs__bar">
+    <div class="container hs__bar-inner">
+      <div class="hs__tabs" role="tablist" aria-label="Choose a slide">
+        {slides.map((s, i) => (
+          <button
+            class:list={['hs__tab', { 'is-active': i === 0 }]}
+            role="tab"
+            type="button"
+            aria-selected={i === 0 ? 'true' : 'false'}
+            aria-label={`Slide ${i + 1}: ${s.tab}`}
+            data-tab={i}
+          >
+            <span class="hs__tab-num">0{i + 1}</span>
+            <span class="hs__tab-label">{s.tab}</span>
+            <span class="hs__tab-track"><span class="hs__tab-fill"></span></span>
+          </button>
+        ))}
+      </div>
+      <div class="hs__controls">
+        <button type="button" class="hs__ctrl" data-prev aria-label="Previous slide">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="hs__ctrl" data-toggle aria-label="Pause slideshow">
+          <svg class="i-pause" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <svg class="i-play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>
+        </button>
+        <button type="button" class="hs__ctrl" data-next aria-label="Next slide">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hs {
+    position: relative; isolation: isolate; overflow: hidden; color: var(--white);
+    min-height: clamp(600px, 88vh, 820px); display: flex; flex-direction: column; justify-content: center;
+    background: var(--blue-teal);
+  }
+
+  /* Background layers */
+  .hs__media { position: absolute; inset: 0; z-index: -1; }
+  .hs__bg {
+    position: absolute; inset: -3%; opacity: 0; transition: opacity 1.4s cubic-bezier(.4,0,.2,1);
+    transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+  }
+  .hs__bg img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.14); filter: saturate(1.08) contrast(1.03); }
+  .hs__bg.is-active { opacity: 1; }
+  /* photo kept to the right half so its subject never sits behind the headline */
+  .hs__bg--side { left: 38%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 30%); mask-image: linear-gradient(90deg, transparent 0, #000 30%); }
+  .hs__bg.is-active img { animation: hs-zoom calc(var(--hs-duration) + 2000ms) cubic-bezier(.25,.1,.25,1) forwards; }
+  @keyframes hs-zoom { from { transform: scale(1.14) translate(0, 0); } to { transform: scale(1.02) translate(var(--drift)); } }
+
+  .hs__shade {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(90deg, rgba(5, 45, 58, .96) 0%, rgba(11, 110, 138, .88) 34%, rgba(11, 110, 138, .45) 62%, rgba(11, 110, 138, .12) 100%),
+      linear-gradient(0deg, rgba(5, 45, 58, .85) 0%, rgba(5, 45, 58, 0) 32%);
+  }
+  .hs__rings {
+    position: absolute; right: -12vw; top: -20vh; width: 60vw; aspect-ratio: 1; border-radius: 50%;
+    border: clamp(40px, 6vw, 90px) solid rgba(41, 213, 197, .10); pointer-events: none;
+    animation: hs-spin 60s linear infinite;
+  }
+  .hs__rings::after { content: ''; position: absolute; inset: 18%; border-radius: 50%; border: 2px dashed rgba(255, 223, 1, .22); }
+  @keyframes hs-spin { to { transform: rotate(360deg); } }
+
+  /* Copy */
+  .hs__inner { position: relative; padding-block: clamp(3.5rem, 8vh, 5rem) 8.5rem; }
+  .hs__title {
+    display: inline-flex; align-items: center; gap: .65rem; margin: 0 0 1.5rem;
+    font-size: .82rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--turquoise);
+  }
+  .hs__title-mark { width: 34px; height: 3px; border-radius: 2px; background: var(--yellow); }
+  .hs__title-sep { color: rgba(255,255,255,.5); }
+
+  .hs__copy { display: grid; max-width: 760px; }
+  .hs__slide { grid-area: 1 / 1; visibility: hidden; }
+  .hs__slide.is-active { visibility: visible; }
+
+  .hs__eyebrow {
+    display: inline-block; margin: 0 0 1rem; padding: .3rem .85rem; border-radius: 999px;
+    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(6px);
+    font-size: .9rem; font-weight: 600; color: var(--white);
+    opacity: 0; transform: translateY(10px); transition: opacity .6s .1s, transform .6s .1s;
+  }
+  .hs__headline {
+    font-family: var(--font-display); font-weight: 800; line-height: 1.12; letter-spacing: -.015em;
+    font-size: clamp(2.1rem, 4.6vw, 3.75rem); margin: 0 0 1.25rem; color: var(--white);
+    text-wrap: balance;
+  }
+  .hs__word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+  .hs__word > span {
+    display: inline-block; transform: translateY(105%); opacity: 0;
+    transition: transform .8s cubic-bezier(.2,.7,.2,1), opacity .5s;
+    transition-delay: calc(var(--w) * 45ms + 150ms);
+  }
+  .hs__sub {
+    font-size: clamp(1.05rem, 1.4vw, 1.22rem); max-width: 600px; color: rgba(255,255,255,.88); margin: 0;
+    opacity: 0; transform: translateY(14px); transition: opacity .7s .55s, transform .7s .55s;
+  }
+  .hs__slide.is-active .hs__eyebrow,
+  .hs__slide.is-active .hs__sub { opacity: 1; transform: none; }
+  .hs__slide.is-active .hs__word > span { transform: none; opacity: 1; }
+  /* leaving slide fades out quickly with no stagger */
+  .hs__slide:not(.is-active) * { transition-delay: 0s !important; transition-duration: .35s !important; }
+
+  .hs__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; margin-top: 2.25rem; }
+  .hs__link { color: var(--white); font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--turquoise); padding-bottom: 2px; }
+  .hs__link:hover { color: var(--turquoise); }
+
+  /* Bottom bar: tabs + controls */
+  .hs__bar { position: absolute; left: 0; right: 0; bottom: 0; }
+  .hs__bar-inner { display: flex; align-items: flex-end; gap: 1.5rem; padding-bottom: 1.75rem; }
+  .hs__tabs { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .hs__tab {
+    display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: .15rem .6rem; text-align: left;
+    background: none; border: 0; padding: .5rem 0 0; color: rgba(255,255,255,.62); cursor: pointer; font: inherit;
+    transition: color .3s;
+  }
+  .hs__tab:hover, .hs__tab.is-active { color: var(--white); }
+  .hs__tab-num { font-family: var(--font-display); font-weight: 800; font-size: .85rem; color: var(--turquoise); }
+  .hs__tab-label { font-weight: 600; font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hs__tab-track { grid-column: 1 / -1; height: 3px; margin-top: .6rem; border-radius: 3px; background: rgba(255,255,255,.22); overflow: hidden; }
+  .hs__tab-fill { display: block; height: 100%; width: 100%; background: var(--yellow); transform: scaleX(0); transform-origin: left; }
+  .hs__tab.is-done .hs__tab-fill { transform: scaleX(1); background: rgba(255,255,255,.55); }
+  .hs__tab.is-active .hs__tab-fill { animation: hs-fill var(--hs-duration) linear forwards; }
+  .hs.is-paused .hs__tab.is-active .hs__tab-fill { animation-play-state: paused; }
+  .hs.is-static .hs__tab.is-active .hs__tab-fill { animation: none; transform: scaleX(1); }
+  @keyframes hs-fill { to { transform: scaleX(1); } }
+
+  .hs__controls { display: flex; gap: .5rem; }
+  .hs__ctrl {
+    width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+    color: var(--white); background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.28); backdrop-filter: blur(6px);
+    transition: background .2s, border-color .2s, color .2s;
+  }
+  .hs__ctrl:hover { background: var(--yellow); border-color: var(--yellow); color: #1B1B1B; }
+  .hs__ctrl .i-play { display: none; }
+  .hs.is-user-paused .hs__ctrl .i-play, .hs.is-static .hs__ctrl .i-play { display: block; }
+  .hs.is-user-paused .hs__ctrl .i-pause, .hs.is-static .hs__ctrl .i-pause { display: none; }
+
+  @media (max-width: 760px) {
+    .hs { min-height: auto; justify-content: flex-start; }
+    .hs__shade {
+      background: linear-gradient(180deg, rgba(5,45,58,.55) 0%, rgba(11,110,138,.82) 40%, rgba(5,45,58,.97) 100%);
+    }
+    .hs__inner { padding-block: 2.75rem 7.5rem; }
+    .hs__title { display: block; font-size: .72rem; letter-spacing: .12em; }
+    .hs__bg--side { left: -3%; -webkit-mask-image: none; mask-image: none; }
+    .hs__title-mark { display: none; }
+    .hs__actions .btn { flex: 1 1 100%; }
+    .hs__tabs { gap: .6rem; }
+    .hs__tab-label { display: none; }
+    .hs__bar-inner { padding-bottom: 1.25rem; align-items: center; }
+    .hs__rings { width: 110vw; right: -50vw; top: -10vh; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hs__bg.is-active img { animation: none; transform: scale(1.04); }
+    .hs__rings { animation: none; }
+    .hs__word > span, .hs__eyebrow, .hs__sub { transition: opacity .3s !important; transform: none !important; }
+  }
+</style>
+
+<script>
+  function initSlider(root: HTMLElement) {
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
+    const bgs = [...root.querySelectorAll<HTMLElement>('[data-bg]')];
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+    const live = root.querySelector<HTMLElement>('[data-live]')!;
+    const toggle = root.querySelector<HTMLButtonElement>('[data-toggle]')!;
+    const duration = Number(root.dataset.duration) || 7000;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let index = 0;
+    let timer: number | undefined;
+    let remaining = duration;
+    let startedAt = 0;
+    let userPaused = reduced; // no autoplay when the visitor prefers reduced motion
+    let hoverPaused = false;
+
+    if (reduced) root.classList.add('is-static');
+
+    const restartFill = (tab: HTMLElement) => {
+      const fill = tab.querySelector<HTMLElement>('.hs__tab-fill');
+      if (!fill) return;
+      fill.style.animation = 'none';
+      void fill.offsetWidth; // restart CSS animation
+      fill.style.animation = '';
+    };
+
+    const go = (next: number, fromUser = false) => {
+      const n = (next + slides.length) % slides.length;
+      if (n === index && !fromUser) return;
+      index = n;
+      slides.forEach((s, i) => {
+        const on = i === n;
+        s.classList.toggle('is-active', on);
+        on ? s.removeAttribute('aria-hidden') : s.setAttribute('aria-hidden', 'true');
+      });
+      bgs.forEach((b, i) => {
+        const on = i === n;
+        if (on) { const img = b.querySelector('img'); if (img) { img.style.animation = 'none'; void img.offsetWidth; img.style.animation = ''; } }
+        b.classList.toggle('is-active', on);
+      });
+      tabs.forEach((t, i) => {
+        t.classList.toggle('is-active', i === n);
+        t.classList.toggle('is-done', i < n);
+        t.setAttribute('aria-selected', String(i === n));
+      });
+      restartFill(tabs[n]);
+      remaining = duration;
+      schedule();
+    };
+
+    const clear = () => { if (timer) { clearTimeout(timer); timer = undefined; } };
+    const schedule = () => {
+      clear();
+      if (userPaused || hoverPaused || document.hidden) return;
+      startedAt = performance.now();
+      timer = window.setTimeout(() => go(index + 1), remaining);
+    };
+    const pause = () => {
+      if (timer) remaining -= performance.now() - startedAt;
+      clear();
+      root.classList.add('is-paused');
+    };
+    const resume = () => {
+      if (userPaused || hoverPaused || document.hidden) return;
+      root.classList.remove('is-paused');
+      schedule();
+    };
+
+    const setUserPaused = (p: boolean) => {
+      userPaused = p;
+      root.classList.toggle('is-user-paused', p);
+      root.classList.remove('is-static');
+      toggle.setAttribute('aria-label', p ? 'Play slideshow' : 'Pause slideshow');
+      live.setAttribute('aria-live', p ? 'polite' : 'off');
+      p ? pause() : (remaining = Math.max(remaining, 800), root.classList.remove('is-paused'), schedule());
+    };
+
+    tabs.forEach((t, i) => t.addEventListener('click', () => go(i, true)));
+    root.querySelector('[data-prev]')!.addEventListener('click', () => go(index - 1, true));
+    root.querySelector('[data-next]')!.addEventListener('click', () => go(index + 1, true));
+    toggle.addEventListener('click', () => setUserPaused(!userPaused));
+
+    // Pause while a keyboard user is inside the slider (the pause button covers everyone else)
+    root.addEventListener('focusin', () => { if (root.querySelector(':focus-visible')) { hoverPaused = true; pause(); } });
+    root.addEventListener('focusout', (e) => { if (!root.contains(e.relatedTarget as Node)) { hoverPaused = false; resume(); } });
+    document.addEventListener('visibilitychange', () => (document.hidden ? pause() : resume()));
+
+    // Keyboard arrows when focus is inside the slider
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { go(index + 1, true); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { go(index - 1, true); e.preventDefault(); }
+    });
+
+    // Swipe on touch screens
+    let x0: number | null = null;
+    root.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') x0 = e.clientX; });
+    root.addEventListener('pointerup', (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) go(index + (dx < 0 ? 1 : -1), true);
+    });
+
+    // Gentle parallax on desktop pointers
+    if (!reduced && window.matchMedia('(pointer: fine)').matches) {
+      let raf = 0;
+      root.addEventListener('pointermove', (e) => {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          const r = root.getBoundingClientRect();
+          const px = ((e.clientX - r.left) / r.width - 0.5) * -18;
+          const py = ((e.clientY - r.top) / r.height - 0.5) * -12;
+          bgs.forEach((b) => { b.style.setProperty('--px', `${px}px`); b.style.setProperty('--py', `${py}px`); });
+        });
+      });
+    }
+
+    schedule();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-slider]').forEach(initSlider);
+</script>

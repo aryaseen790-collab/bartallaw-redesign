@@ -15,7 +15,9 @@ npm run build      # production build into dist/
 | What | File |
 |---|---|
 | Colours, fonts, spacing | `src/styles/global.css` (the `:root` block at the top) |
-| Phone, email, offices, booking links, nav, services, form endpoint | `src/data/site.ts` |
+| Phone, email, offices, nav, services, **form delivery settings** | `src/data/site.ts` |
+| Enquiry forms (3-step booking request + contact message) | `src/components/LeadForm.astro` |
+| Lead-source tracking (UTM, Google Ads click, referrer, button clicked, pages viewed) | `src/scripts/attribution.ts` |
 | Google reviews (verbatim, with dates and owner replies) | `src/data/reviews.ts` |
 | Blog posts (70, one Markdown file each) | `src/content/posts/` |
 | Service pages (9, structured JSON sections) | `src/content/services/` |
@@ -58,6 +60,18 @@ Run in this order (the live site is fetched by the **Fetch site assets** GitHub 
 `scripts/fetch-reviews.mjs` scrapes the public Google Maps listing into `content-src/google-reviews.json`;
 copy new reviews into `src/data/reviews.ts` by hand (verbatim — never edit review text).
 
+## Enquiries and lead tracking
+
+Every "Book a Session" button goes to `/book-a-session/` (no direct Calendly links). Each enquiry email
+lists what the visitor asked for plus where they came from: tracked channel (Google Ads, Google search,
+Google Business Profile, Facebook, referral site, direct…), UTM campaign, ad click ID, first and latest
+landing page, number of visits, the button they clicked, the pages they viewed, and a lead ID.
+After sending, `/thank-you/` offers Calendly with their name/email prefilled and the lead source in
+Calendly's UTM fields, so bookings made there are traceable too.
+
+Tip: tag links you share, e.g. the Google Business Profile website link
+`https://bartallaw.com/?utm_source=gbp&utm_medium=organic`, newsletters `?utm_source=newsletter&utm_medium=email`.
+
 ## Motion system
 
 Add attributes to any element: `data-reveal="up|down|left|right|zoom|tilt|flip|blur|clip|words"`,
@@ -85,6 +99,8 @@ Page addresses match the WordPress site (`/about/`, `/probate-services/`, etc.) 
 - [x] About, Contact, 9 service pages, 70 blog posts, News & Links, Privacy Policy, 404
 - [x] Real Google reviews (11 verifiable of 37) on home, about and every service page
 - [x] 301 redirects for removed WordPress URLs
-- [ ] Contact form service: set `formEndpoint` (+ `formAccessKey` for Web3Forms) in `src/data/site.ts`.
-      Until then the form opens the visitor's email app.
+- [x] Own enquiry forms (`/book-a-session/`, `/contact-us/`) with lead-source tracking → `/thank-you/`
+- [ ] Activate form delivery: send one test request, then click "Activate Form" in the email FormSubmit
+      sends to support@bartallaw.com (or switch `site.form.provider` to Web3Forms/Formspree)
+- [ ] Install Google Analytics 4 / Tag Manager to report the `generate_lead` and `lead_thank_you` events
 - [ ] Remaining 26 Google reviews (export from Google Business Profile)

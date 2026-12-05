@@ -38,6 +38,7 @@ const steps = booking ? ['What you need', 'About you', 'Final details'] : ['Your
   data-lead-form={variant}
   data-provider={site.form.provider}
   data-to={site.form.to || site.email}
+  data-email={site.email}
   data-phone={site.phone}
   data-w3f={site.form.web3formsKey}
   data-fsp={site.form.formspreeEndpoint}
@@ -405,14 +406,25 @@ const steps = booking ? ['What you need', 'About you', 'Final details'] : ['Your
       try {
         const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
         const json = await res.json().catch(() => ({}));
-        if (!res.ok || json.success === false || json.success === 'false') throw new Error(json.message || String(res.status));
+        if (!res.ok || json.success === false || json.success === 'false') {
+          const msg = String(json.message || res.status);
+          console.warn('Form provider said:', msg);
+          // FormSubmit's first submission to a new address only sends an activation email.
+          if (/activat/i.test(msg)) {
+            setStatus(`This form is waiting to be switched on. An activation email has been sent to ${form.dataset.to}: click “Activate Form” in it, then send this again.`);
+            submit.disabled = false; submit.textContent = label; form.removeAttribute('aria-busy');
+            return;
+          }
+          throw new Error(msg);
+        }
         try {
           sessionStorage.setItem('bl_lead', JSON.stringify({ id: leadId, first: String(data.get('first_name') || ''), name, email: fields.email, phone: fields.Phone || '', session: String(data.get('session') || variant), source: a.lead_source, campaign: a.utm_campaign }));
         } catch { /* ignore */ }
         reportConversion('generate_lead', { form: variant, request: session, lead_source: a.lead_source, lead_id: leadId });
         location.href = `/thank-you/?ref=${variant}`;
-      } catch {
-        setStatus(`Sorry, your request didn’t go through. Please call ${form.dataset.phone} or email ${form.dataset.to} and we’ll help right away.`);
+      } catch (err) {
+        console.warn('Form send failed:', err);
+        setStatus(`Sorry, your request didn’t go through. Please call ${form.dataset.phone} or email ${form.dataset.email} and we’ll help right away.`);
         submit.disabled = false;
         submit.textContent = label;
         form.removeAttribute('aria-busy');

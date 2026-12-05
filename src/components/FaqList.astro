@@ -1,0 +1,15 @@
+---
+import type { Faq } from '../data/faq';
+interface Props { items: Faq[]; openFirst?: boolean }
+const { items, openFirst = false } = Astro.props;
+---
+<div class="faq-list">
+  {items.map((f, i) => (
+    <details class="faq-item" open={openFirst && i === 0}>
+      <summary>{f.q}</summary>
+      <div class="faq-answer">
+        {f.a.map((p) => (Array.isArray(p) ? <ul>{p.map((li) => <li>{li}</li>)}</ul> : <p>{p}</p>))}
+      </div>
+    </details>
+  ))}
+</div>

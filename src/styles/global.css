@@ -1,0 +1,111 @@
+/* ---------- Brand tokens ----------
+   Palette taken from the live bartallaw.com, with the dark teal (#007272)
+   replaced by blue-teal (#0B6E8A). Change a value here to restyle the whole site. */
+:root {
+  --blue-teal: #0B6E8A;        /* nav, hero, footer, headings, dark buttons */
+  --blue-teal-deep: #08566C;   /* hover / pressed state of blue-teal */
+  --blue-teal-tint: #E7F2F5;   /* soft wash of blue-teal for cards */
+  --turquoise: #29D5C5;        /* top bar, accent bands, accents on dark */
+  --turquoise-tint: #E3F8F6;
+  --yellow: #FFDF01;           /* primary call-to-action buttons */
+  --yellow-deep: #E9CC00;
+  --link: #1D63FF;             /* links on white */
+  --grey: #F5F5F5;             /* alternating light sections */
+  --text: #222222;
+  --text-muted: #5A5F66;
+  --white: #FFFFFF;
+  --line: rgba(11, 110, 138, 0.14);
+
+  --font-display: 'Montserrat', system-ui, sans-serif;
+  --font-body: 'Jost Variable', 'Jost', system-ui, sans-serif;
+
+  --max: 1180px;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --section-y: clamp(4rem, 8vw, 6.5rem);
+  --shadow: 0 1px 2px rgba(8, 40, 52, 0.06), 0 8px 24px rgba(8, 40, 52, 0.07);
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--link); text-underline-offset: 3px; }
+h1, h2, h3, h4 { font-family: var(--font-display); color: var(--blue-teal); line-height: 1.2; margin: 0 0 0.6em; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.2rem, 4.6vw, 3.5rem); font-weight: 800; }
+h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 800; }
+h3 { font-size: 1.25rem; font-weight: 700; }
+p { margin: 0 0 1em; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+
+.container { width: min(100% - 2.5rem, var(--max)); margin-inline: auto; }
+.section { padding-block: var(--section-y); }
+.section--grey { background: var(--grey); }
+.section--tint { background: var(--turquoise-tint); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link { position: absolute; left: 1rem; top: -100px; z-index: 100; background: var(--yellow); color: var(--text); padding: .6rem 1rem; border-radius: var(--radius-sm); font-weight: 600; }
+.skip-link:focus { top: 1rem; }
+
+/* Section heading block */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: .6rem;
+  font-family: var(--font-display); font-size: .8rem; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--blue-teal);
+  margin-bottom: .9rem;
+}
+.eyebrow::before { content: ''; width: 28px; height: 3px; background: var(--turquoise); border-radius: 2px; }
+.section-head { max-width: 720px; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.section-head--center { margin-inline: auto; text-align: center; }
+.section-head--center .eyebrow { justify-content: center; }
+.lead { font-size: 1.15rem; color: var(--text-muted); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 48px; padding: .8rem 1.5rem; border-radius: 999px;
+  font-family: var(--font-display); font-weight: 700; font-size: .95rem;
+  text-decoration: none; border: 2px solid transparent; cursor: pointer;
+  transition: background-color .2s, color .2s, border-color .2s, transform .2s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn--primary { background: var(--yellow); color: #1B1B1B; }
+.btn--primary:hover { background: var(--yellow-deep); }
+.btn--dark { background: var(--blue-teal); color: var(--white); }
+.btn--dark:hover { background: var(--blue-teal-deep); }
+.btn--ghost { border-color: currentColor; color: var(--blue-teal); background: transparent; }
+.btn--ghost:hover { background: var(--blue-teal); color: var(--white); border-color: var(--blue-teal); }
+.btn--ghost-light { border-color: rgba(255,255,255,.55); color: var(--white); background: transparent; }
+.btn--ghost-light:hover { background: rgba(255,255,255,.12); border-color: var(--white); }
+.text-link { font-weight: 600; color: var(--link); text-decoration: none; display: inline-flex; align-items: center; gap: .35rem; }
+.text-link:hover { text-decoration: underline; }
+.text-link::after { content: '→'; transition: transform .2s; }
+.text-link:hover::after { transform: translateX(3px); }
+
+/* ---------- FAQ (shared by homepage and /faq/) ---------- */
+.faq-list { display: grid; gap: .75rem; }
+.faq-item { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.faq-item summary {
+  list-style: none; cursor: pointer; padding: 1.1rem 3.2rem 1.1rem 1.25rem; position: relative;
+  font-family: var(--font-display); font-weight: 700; font-size: 1.02rem; color: var(--blue-teal);
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: ''; position: absolute; right: 1.25rem; top: 50%; width: 12px; height: 12px; margin-top: -8px;
+  border-right: 2px solid var(--blue-teal); border-bottom: 2px solid var(--blue-teal);
+  transform: rotate(45deg); transition: transform .2s;
+}
+.faq-item[open] summary::after { transform: rotate(225deg); margin-top: -2px; }
+.faq-item[open] { border-color: var(--turquoise); }
+.faq-answer { padding: 0 1.25rem 1.1rem; color: var(--text-muted); }
+.faq-answer ul { margin: 0 0 1em; padding-left: 1.2rem; }
+.faq-answer > :last-child { margin-bottom: 0; }

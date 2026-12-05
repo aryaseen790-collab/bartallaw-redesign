@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import FaqList from '../components/FaqList.astro';
+import { faqs } from '../data/faq';
+import { site } from '../data/site';
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a.flat().join(' ') },
+  })),
+}];
+---
+<Base
+  title="Estate Planning FAQ | Bartal Law Life & Legacy"
+  description="Answers to common estate planning questions: costs, timelines, wills vs. trusts, probate, guardianship and how our flat-fee process works in New York."
+  schema={schema}
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Answers</p>
+      <h1>Frequently asked questions</h1>
+      <p class="lead">Everything people usually ask before booking a session. Still have a question? <a href={`mailto:${site.email}`}>Email us</a> or call <a href={site.phoneHref}>{site.phone}</a>.</p>
+    </div>
+  </section>
+  <section class="section section--grey">
+    <div class="container faq-page">
+      <FaqList items={faqs} openFirst />
+      <div class="faq-page__cta">
+        <a href={site.bookingUrl} class="btn btn--dark" target="_blank" rel="noopener">Book a Peace-of-Mind Planning Session</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page-hero { background: var(--blue-teal); color: rgba(255,255,255,.9); padding: clamp(3.5rem, 7vw, 5.5rem) 0; }
+  .page-hero h1 { color: var(--white); }
+  .page-hero .eyebrow { color: var(--turquoise); }
+  .page-hero .lead { color: rgba(255,255,255,.85); max-width: 640px; margin: 0; }
+  .page-hero a { color: var(--turquoise); }
+  .faq-page { max-width: 860px; }
+  .faq-page__cta { margin-top: 2.5rem; text-align: center; }
+</style>

@@ -18,6 +18,9 @@ export const site = {
   //  - 'web3forms': get a free access key at web3forms.com and paste it in `web3formsKey`.
   //  - 'formspree': paste your form endpoint (https://formspree.io/f/xxxx) in `formspreeEndpoint`.
   form: {
+    // Where enquiries are emailed. TEMPORARY: a test inbox while the form is checked.
+    // Set back to '' (empty = the firm's email above) once testing is done.
+    to: 'aryaseen790@gmail.com',
     provider: 'formsubmit' as 'formsubmit' | 'web3forms' | 'formspree',
     web3formsKey: '',
     formspreeEndpoint: '',

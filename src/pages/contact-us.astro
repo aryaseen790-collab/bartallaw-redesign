@@ -5,6 +5,8 @@ import Offices from '../components/Offices.astro';
 import CtaBand from '../components/CtaBand.astro';
 import LeadForm from '../components/LeadForm.astro';
 import { site } from '../data/site';
+import { googleProfile, featuredReviews } from '../data/reviews';
+const quote = featuredReviews.find((r) => r.text.length > 140 && r.text.length < 300) ?? featuredReviews[0];
 
 const options = [
   {
@@ -72,6 +74,22 @@ const options = [
             <p class="quick__office lift-sm"><strong>{o.name}</strong><br />{o.street}<br />{o.city}, {o.region} {o.postal}{o.note && <><br /><em>{o.note}</em></>}</p>
           ))}
         </div>
+              <figure class="qrev" data-reveal="up">
+          <a class="qrev__rating" href={googleProfile.url} target="_blank" rel="noopener">
+            <strong>{googleProfile.rating.toFixed(1)}</strong>
+            <span><span class="qrev__stars" aria-hidden="true">★★★★★</span>{googleProfile.count} Google reviews</span>
+          </a>
+          {quote && <blockquote>“{quote.text}”</blockquote>}
+          {quote && <figcaption>{quote.name}</figcaption>}
+        </figure>
+        <div class="qnext" data-reveal="up">
+          <p class="qnext__title">What happens after you write</p>
+          <ol>
+            <li>We read your message the same business day.</li>
+            <li>We reply by email or phone, usually within one business day.</li>
+            <li>If it helps, we’ll suggest a time for a short call or a planning session.</li>
+          </ol>
+        </div>
       </aside>
     </div>
   </section>
@@ -105,7 +123,17 @@ const options = [
   .chat { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
   .chat__card { margin-top: 1.25rem; padding: clamp(1.25rem, 3vw, 2rem); border-radius: 24px; background: var(--white); border: 1px solid var(--line); box-shadow: var(--shadow); }
 
-  .quick { position: sticky; top: 110px; }
+  .quick { display: grid; gap: 1rem; }
+  .qrev { margin: 0; padding: 1.4rem; border-radius: 22px; background: var(--white); border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .qrev__rating { display: flex; align-items: center; gap: .75rem; text-decoration: none; color: var(--text-muted); font-size: .88rem; margin-bottom: .75rem; }
+  .qrev__rating strong { font-family: var(--font-display); font-size: 2rem; line-height: 1; color: var(--blue-teal); }
+  .qrev__rating > span { display: grid; }
+  .qrev__stars { color: #F4B400; letter-spacing: .1em; }
+  .qrev blockquote { margin: 0 0 .5rem; font-size: .95rem; font-style: italic; color: var(--text); }
+  .qrev figcaption { font-weight: 700; font-size: .88rem; color: var(--blue-teal); }
+  .qnext { padding: 1.3rem 1.4rem; border-radius: 22px; background: var(--turquoise-tint); }
+  .qnext__title { margin: 0 0 .6rem; font-family: var(--font-display); font-weight: 700; color: var(--blue-teal); }
+  .qnext ol { margin: 0; padding-left: 1.2rem; display: grid; gap: .4rem; font-size: .92rem; color: var(--text); }
   .quick__card { padding: 2rem; border-radius: 24px; color: rgba(255,255,255,.85); background: radial-gradient(circle at 0 0, rgba(41,213,197,.35), transparent 55%), linear-gradient(160deg, #073E4F, var(--blue-teal)); box-shadow: 0 40px 80px -40px rgba(8,40,52,.7); }
   .quick__phone { display: block; font-family: var(--font-display); font-weight: 800; font-size: 1.8rem; color: var(--white); text-decoration: none; }
   .quick__email { display: block; color: var(--turquoise); margin: .25rem 0 .75rem; }

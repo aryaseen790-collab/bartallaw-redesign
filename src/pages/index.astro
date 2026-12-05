@@ -205,8 +205,16 @@ const icons: Record<string, string> = {
         <h2 data-split>Frequently asked questions</h2>
         <p class="lead" data-reveal="up">The questions people ask most before booking a session.</p>
         <a href="/faq/" class="text-link" data-reveal="up">See all questions</a>
+        <div class="ask" data-reveal="up">
+          <img src="/images/daphne-bartal.jpg" alt="" width="64" height="64" loading="lazy" decoding="async" />
+          <div>
+            <p class="ask__title">Still have a question?</p>
+            <p class="ask__text">Ask Daphne directly. We usually reply within one business day.</p>
+            <p class="ask__links"><a href="/contact-us/#message">Send a question</a><a href={site.phoneHref}>{site.phone}</a></p>
+          </div>
+        </div>
       </div>
-      <div data-reveal="up"><FaqList items={featuredFaqs} openFirst /></div>
+      <div data-reveal="up"><FaqList items={featuredFaqs} /></div>
     </div>
   </section>
 
@@ -300,6 +308,11 @@ const icons: Record<string, string> = {
   /* FAQ preview */
   .faq-preview { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
   .faq-preview .section-head { position: sticky; top: 110px; }
+  .ask { display: grid; grid-template-columns: 64px 1fr; gap: 1rem; align-items: start; margin-top: 2rem; padding: 1.25rem; border-radius: 20px; background: var(--white); border: 1px solid var(--line); box-shadow: 0 24px 50px -36px rgba(8,40,52,.55); }
+  .ask img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: 62% 32%; border: 3px solid var(--turquoise-tint); }
+  .ask__title { margin: 0 0 .25rem; font-family: var(--font-display); font-weight: 700; color: var(--blue-teal); }
+  .ask__text { margin: 0 0 .6rem; font-size: .93rem; color: var(--text-muted); }
+  .ask__links { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin: 0; font-weight: 600; font-size: .93rem; }
 
   /* Responsive */
   @media (max-width: 1000px) {

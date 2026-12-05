@@ -47,9 +47,12 @@ const colors = ['#0B6E8A', '#29D5C5', '#F5A524', '#1D63FF', '#08566C', '#7A5AF8'
                 <svg class="rv__gsmall" viewBox="0 0 48 48" width="20" height="20" aria-label="Google review"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
               </div>
               <span class="rv__stars" aria-label={`${r.rating} out of 5 stars`}>{'★'.repeat(r.rating)}</span>
-              <blockquote class="rv__text">{r.text}</blockquote>
+              <blockquote class:list={['rv__text', r.text.length <= 180 ? 'rv__text--s' : r.text.length <= 300 ? 'rv__text--m' : 'rv__text--l']}>{r.text}</blockquote>
               {r.reply && (
-                <p class="rv__reply"><strong>Response from Bartal Law</strong> {r.reply}</p>
+                <p class="rv__reply" hidden data-reply><strong>Response from Bartal Law</strong> {r.reply}</p>
+              )}
+              {(r.text.length > 300 || r.reply) && (
+                <button type="button" class="rv__more" data-more data-label={r.text.length > 300 ? 'Read full review' : 'See Bartal Law’s reply'} aria-expanded="false">{r.text.length > 300 ? 'Read full review' : 'See Bartal Law’s reply'}</button>
               )}
             </div>
           </li>
@@ -104,8 +107,14 @@ const colors = ['#0B6E8A', '#29D5C5', '#F5A524', '#1D63FF', '#08566C', '#7A5AF8'
   .rv__date { font-size: .85rem; color: var(--text-muted); }
   .rv__text { margin: 0; flex: 1; font-size: 1.02rem; line-height: 1.65; }
   .rv__text::before { content: '“'; display: block; font-family: Georgia, serif; font-size: 3.2rem; line-height: .6; height: .9rem; color: var(--turquoise); }
+  .rv__text.rv__text--s { font-size: clamp(1.15rem, 1.6vw, 1.32rem); line-height: 1.55; color: var(--text); }
+  .rv__text.rv__text--m { font-size: clamp(1.02rem, 1.3vw, 1.12rem); }
+  .rv__text.rv__text--l { font-size: .98rem; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 7; overflow: hidden; flex: none; }
+  .rv__card.is-open .rv__text--l { -webkit-line-clamp: unset; display: block; }
+  .rv__more { align-self: flex-start; margin-top: auto; padding: 0; border: 0; background: none; font: inherit; font-weight: 600; font-size: .92rem; color: var(--link); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
   .rv__reply { margin: 0; padding: .75rem .9rem; border-radius: 12px; background: var(--blue-teal-tint); font-size: .9rem; color: var(--text-muted); }
-  .rv__reply strong { display: block; color: var(--blue-teal); font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; }
+  .rv__reply strong { display: block; color: var(--blue-teal); font-size: .85rem; }
+  .rv__reply[hidden] { display: none; }
 
   .rv__controls { display: none; align-items: center; justify-content: center; gap: 1rem; margin-top: 1.5rem; }
   .rv__btn { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; border: 1px solid var(--line); background: var(--white); color: var(--blue-teal); box-shadow: var(--shadow); transition: background .2s, color .2s, transform .2s; }
@@ -137,6 +146,15 @@ const colors = ['#0B6E8A', '#29D5C5', '#F5A524', '#1D63FF', '#08566C', '#7A5AF8'
 </style>
 
 <script>
+  // Long reviews open in place; their owner reply is shown with them.
+  document.querySelectorAll<HTMLButtonElement>('[data-more]').forEach((btn) => btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const card = btn.closest<HTMLElement>('[data-card]')!;
+    const open = card.classList.toggle('is-open');
+    card.querySelector<HTMLElement>('[data-reply]')?.toggleAttribute('hidden', !open);
+    btn.textContent = open ? 'Show less' : btn.dataset.label!;
+    btn.setAttribute('aria-expanded', String(open));
+  }));
   document.querySelectorAll<HTMLElement>('[data-coverflow]').forEach((stage) => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const track = stage.querySelector<HTMLElement>('[data-track]')!;

@@ -47,6 +47,7 @@ const featureList = feature === listFeature ? [...(feature?.lead || '').matchAll
 const faq = body.find((s) => s.kind === 'faq');
 // The booking strip sits just before the FAQ (or before the last section).
 const stripBefore = faq ?? body[body.length - 1];
+const words = (h = '') => h.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 const stepTitle = (t: string) => t.replace(/^Step\s*\d+\s*[:.–-]?\s*/i, '');
 const schema = [
   {
@@ -104,12 +105,12 @@ const others = services.filter((s) => s.href !== meta.href);
 
         if (s.kind === 'faq') return (
           <>{strip}<section class="sx sx--faq" id={id} aria-labelledby={`${id}-h`}>
-            <div class="container ed">
-              <div class="ed__head">
-                <h2 id={`${id}-h`}>{s.heading}</h2>
+            <div class="container">
+              <div class="sx__top">
+                <h2 id={`${id}-h`} class="rule">{s.heading}</h2>
                 <p class="ed__note">More answers on our <a href="/faq/">FAQ page</a>, or <a href="/contact-us/#message">send us your question</a>.</p>
               </div>
-              <div class="faq-list">
+              <div class="faq-list faq-list--wide">
                 {s.items!.map((f, i) => (
                   <details class="faq-item" open={i === 0}>
                     <summary>{f.q}</summary>
@@ -121,18 +122,21 @@ const others = services.filter((s) => s.href !== meta.href);
           </section></>
         );
 
+        const BTN_RE = /<a\b[^>]*class="[^"]*\bbtn\b[^"]*"[^>]*>[\s\S]*?<\/a>/g;
+        const areaBtns = isAreas(s) ? s.items!.flatMap((it) => it.html.match(BTN_RE) ?? []) : [];
         if (isAreas(s)) return (
           <>{strip}<section class="sx" id={id} aria-labelledby={`${id}-h`}>
-            <div class="container ed">
-              <div class="ed__head"><h2 id={`${id}-h`}>{s.heading}</h2></div>
+            <div class="container">
+              <div class="sx__top"><h2 id={`${id}-h`} class="rule">{s.heading}</h2></div>
               <ul class="areas">
                 {s.items!.map((it) => (
                   <li class="area">
                     <svg class="area__pin" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-                    <div><h3>{it.title!.replace(/^Estate Planning In /i, '')}</h3><div class="area__text" set:html={it.html} /></div>
+                    <div><h3>{it.title!.replace(/^Estate Planning In /i, '')}</h3><div class="area__text" set:html={it.html.replace(BTN_RE, '')} /></div>
                   </li>
                 ))}
               </ul>
+              {areaBtns.length > 0 && <p class="areas__cta" set:html={[...new Set(areaBtns)].join(' ')} />}
             </div>
           </section></>
         );
@@ -191,35 +195,67 @@ const others = services.filter((s) => s.href !== meta.href);
         );
 
         const img = s.images?.[0];
+        const n = words(s.lead);
+        const mode = img ? 'media' : n <= 70 ? 'side' : n <= 600 ? 'cols' : 'narrow';
+        const points = s.items && s.items.length > 0 && (
+          <ul class:list={['points', { 'points--3': s.items.length % 3 === 0 || s.items.length >= 5 }]}>
+            {s.items.map((it) => (
+              <li class="point">
+                <h3>{it.title}</h3>
+                <div class="prose" set:html={it.html} />
+              </li>
+            ))}
+          </ul>
+        );
+        const cta = s.links && s.links.length > 0 && (
+          <p class="ed__cta">
+            {s.links.map((l) => <a href={l.href} class="btn btn--dark" target={/^https?:/.test(l.href) ? '_blank' : undefined} rel={/^https?:/.test(l.href) ? 'noopener' : undefined}>{l.label}</a>)}
+          </p>
+        );
         return (
           <>{strip}<section class:list={['sx', { 'sx--tint': (s.items?.length ?? 0) > 0 && !img }]} id={id} aria-labelledby={`${id}-h`}>
-            <div class="container ed">
-              <div class="ed__head">
-                <h2 id={`${id}-h`}>{s.heading}</h2>
-                {img && (
-                  <figure class="ed__img" data-zoom="1.12">
-                    <img src={img.src} alt={img.alt} loading="lazy" decoding="async" />
+            <div class="container">
+              {mode === 'media' && (
+                <div class="media">
+                  <div class="media__text">
+                    <h2 id={`${id}-h`} class="rule">{s.heading}</h2>
+                    {s.lead && <div class="prose ed__prose" set:html={s.lead} />}
+                    {s.items && s.items.length > 0 && (
+                      <ul class="media__points">
+                        {s.items.map((it) => (
+                          <li class="point"><h3>{it.title}</h3><div class="prose" set:html={it.html} /></li>
+                        ))}
+                      </ul>
+                    )}
+                    {cta}
+                  </div>
+                  <figure class="media__img" data-zoom="1.12">
+                    <img src={img!.src} alt={img!.alt} loading="lazy" decoding="async" />
                   </figure>
-                )}
-              </div>
-              <div class="ed__body">
-                {s.lead && <div class="prose ed__prose" set:html={s.lead} />}
-                {s.items && s.items.length > 0 && (
-                  <ul class="points">
-                    {s.items.map((it) => (
-                      <li class="point">
-                        <h3>{it.title}</h3>
-                        <div class="prose" set:html={it.html} />
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {s.links && s.links.length > 0 && (
-                  <p class="ed__cta">
-                    {s.links.map((l) => <a href={l.href} class="btn btn--dark" target={/^https?:/.test(l.href) ? '_blank' : undefined} rel={/^https?:/.test(l.href) ? 'noopener' : undefined}>{l.label}</a>)}
-                  </p>
-                )}
-              </div>
+                </div>
+              )}
+              {mode === 'side' && (
+                <div class="side">
+                  <h2 id={`${id}-h`} class="rule">{s.heading}</h2>
+                  <div>{s.lead && <div class="prose ed__prose" set:html={s.lead} />}{!points && cta}</div>
+                </div>
+              )}
+              {mode === 'cols' && (
+                <>
+                  <div class="sx__top"><h2 id={`${id}-h`} class="rule">{s.heading}</h2></div>
+                  {s.lead && <div class="prose ed__prose prose-cols" set:html={s.lead} />}
+                  {!points && cta}
+                </>
+              )}
+              {mode === 'narrow' && (
+                <div class="narrow">
+                  <h2 id={`${id}-h`} class="rule">{s.heading}</h2>
+                  {s.lead && <div class="prose ed__prose" set:html={s.lead} />}
+                  {!points && cta}
+                </div>
+              )}
+              {mode !== 'media' && points}
+              {points && mode !== 'media' && cta}
             </div>
           </section></>
         );
@@ -258,24 +294,45 @@ const others = services.filter((s) => s.href !== meta.href);
   /* ---------- section rhythm: quiet white sections divided by a hairline ---------- */
   .sx { position: relative; padding-block: clamp(3.5rem, 7vw, 6rem); scroll-margin-top: 100px; }
   .sx + .sx:not(.band):not(.sx--tint):not(.sx--steps):not(.sx--faq) { border-top: 1px solid var(--line); }
+  .sx h2.rule { margin: 0; }
   .sx--tint { background: linear-gradient(180deg, var(--turquoise-tint), rgba(255,255,255,0) 85%); }
   .sx h2 { font-size: clamp(1.75rem, 3.2vw, 2.6rem); line-height: 1.12; letter-spacing: -.01em; text-wrap: balance; margin: 0; }
 
-  /* Editorial split: sticky heading on the left, reading column on the right */
-  .ed { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
-  .ed__head { position: sticky; top: 110px; display: grid; gap: 1.5rem; }
-  .ed__head h2::after { content: ''; display: block; width: 56px; height: 4px; margin-top: 1.1rem; border-radius: 2px; background: var(--yellow); }
-  .ed__note { margin: 0; color: var(--text-muted); }
-  .ed__img { margin: 0; border-radius: 22px; overflow: hidden; aspect-ratio: 4 / 3; box-shadow: 18px 18px 0 -2px var(--turquoise-tint), 0 30px 60px -40px rgba(8,40,52,.6); }
-  .ed__img img { width: 100%; height: 100%; object-fit: cover; }
-  .ed__body { min-width: 0; max-width: 720px; }
-  .ed__prose :global(> p:first-child) { font-size: clamp(1.12rem, 1.5vw, 1.3rem); line-height: 1.6; color: var(--text); }
+  /* Headings carry a short yellow rule */
+  .rule::after { content: ''; display: block; width: 56px; height: 4px; margin-top: 1.1rem; border-radius: 2px; background: var(--yellow); }
+  .sx__top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 3rem; margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem); }
+  .sx__top h2 { max-width: 760px; }
+  .ed__note { margin: 0; color: var(--text-muted); max-width: 420px; }
+  .ed__prose :global(> p:first-child) { font-size: clamp(1.1rem, 1.4vw, 1.25rem); line-height: 1.6; color: var(--text); }
+  .ed__prose :global(p:last-child) { margin-bottom: 0; }
   .ed__cta { display: flex; flex-wrap: wrap; gap: 1rem; margin: 2rem 0 0; }
 
-  /* Points: plain columns under a turquoise rule (not cards, not numbered) */
-  .points { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 2.5rem; }
-  .ed__prose + .points { margin-top: 2.5rem; }
-  .point { padding-top: 1.1rem; border-top: 2px solid var(--turquoise); }
+  /* text + photo: the photo stretches to the height of the text */
+  .media { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: stretch; }
+  .media__text h2 { margin-bottom: 1.5rem; }
+  .media__text { align-self: center; }
+  .media__points { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.75rem; }
+  .media__points :global(.btn) { margin-top: 1rem; }
+  .media__points .point { margin: 0; }
+  .media__img { margin: 0; min-height: 340px; border-radius: 24px; overflow: hidden; box-shadow: 18px 18px 0 -2px var(--turquoise-tint), 0 30px 60px -40px rgba(8,40,52,.6); }
+  .media__img img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* short text: heading and text side by side */
+  .side { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+
+  /* medium text: two balanced columns */
+  .prose-cols { columns: 2 320px; column-gap: clamp(2.5rem, 5vw, 4.5rem); }
+  .prose-cols :global(> *) { break-inside: avoid-column; }
+  .prose-cols :global(> p:first-child) { margin-top: 0; }
+
+  /* long text: one centred reading column */
+  .narrow { max-width: 780px; margin-inline: auto; }
+  .narrow h2 { margin-bottom: 1.75rem; }
+
+  /* Points: flowing columns (no holes under short points) */
+  .points { list-style: none; margin: clamp(2.25rem, 4vw, 3rem) 0 0; padding: 0; columns: 2 300px; column-gap: clamp(2rem, 4vw, 3.5rem); }
+  .points--3 { columns: 3 260px; }
+  .point { break-inside: avoid; margin-bottom: 2.25rem; padding-top: 1.1rem; border-top: 2px solid var(--turquoise); }
   .point h3 { font-size: 1.12rem; margin: 0 0 .5rem; color: var(--blue-teal); }
   .point .prose { font-size: .98rem; color: var(--text-muted); }
   .point .prose :global(p:last-child) { margin-bottom: 0; }
@@ -324,12 +381,15 @@ const others = services.filter((s) => s.href !== meta.href);
   .path__text :global(p:last-child) { margin-bottom: 0; }
 
   /* ---------- areas served ---------- */
-  .areas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 2rem; }
+  .areas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem 2.5rem; }
   .area { display: grid; grid-template-columns: 28px 1fr; gap: .75rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+  .areas__cta { margin: 2.25rem 0 0; text-align: center; }
   .area__pin { color: var(--turquoise); margin-top: .15rem; }
   .area h3 { font-size: 1.02rem; margin: 0 0 .3rem; color: var(--blue-teal); }
   .area__text { font-size: .93rem; color: var(--text-muted); }
   .area__text :global(p) { margin: 0; }
+  .area__text :global(ul) { list-style: none; margin: .5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+  .area__text :global(li) { margin: 0; padding: .22rem .7rem; border-radius: 999px; background: var(--turquoise-tint); color: var(--blue-teal); font-size: .84rem; line-height: 1.4; }
 
   /* ---------- booking strip ---------- */
   .strip { background: var(--yellow); color: #2E2A00; }
@@ -343,6 +403,7 @@ const others = services.filter((s) => s.href !== meta.href);
 
   /* ---------- FAQ ---------- */
   .sx--faq { background: var(--grey); }
+  .faq-list--wide { max-width: none; }
 
   .insights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
   .insights > div { height: 100%; }
@@ -352,8 +413,9 @@ const others = services.filter((s) => s.href !== meta.href);
   .more-services a:hover { background: var(--blue-teal); color: var(--white); }
 
   @media (max-width: 960px) {
-    .ed, .band__head, .steps__head, .index__row { grid-template-columns: 1fr; }
-    .ed__head { position: static; }
+    .media, .side, .band__head, .steps__head, .index__row { grid-template-columns: 1fr; }
+    .media__img { min-height: 0; aspect-ratio: 4 / 3; }
+    .areas { grid-template-columns: 1fr 1fr; }
     .path__rail { left: 27px; right: auto; top: 28px; bottom: 28px; width: 3px; height: auto; }
     .path__fill { transform-origin: top; transform: scaleY(var(--progress, 0)); background: linear-gradient(180deg, var(--turquoise), var(--blue-teal)); }
     .path__list { grid-template-columns: 1fr; gap: 1.75rem; }

@@ -264,12 +264,13 @@ const schema = [{
   .virtual__float { position: absolute; right: -1.5rem; top: 12%; display: flex; align-items: center; gap: .5rem; padding: .8rem 1.1rem; border-radius: 16px; background: var(--white); box-shadow: 0 20px 40px -15px rgba(8,40,52,.5); font-weight: 600; color: var(--blue-teal); font-size: .92rem; }
   .virtual__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.75rem; }
 
-  .assoc__grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .assoc__grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .assoc__grid > li { flex: 0 0 calc((100% - 5rem) / 6); }
   .assoc__item { display: grid; place-items: center; height: 100px; padding: 1rem; border-radius: 16px; background: var(--white); border: 1px solid var(--line); box-shadow: var(--shadow); }
   .assoc__item img { max-height: 48px; width: auto; filter: grayscale(1); opacity: .8; transition: filter .3s, opacity .3s; }
   .assoc__item:hover img { filter: none; opacity: 1; }
 
-  @media (max-width: 1000px) { .assoc__grid { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 1000px) { .assoc__grid > li { flex-basis: calc((100% - 3rem) / 4); } }
   @media (max-width: 900px) {
     .intro, .daphne__grid, .greg, .virtual__grid { grid-template-columns: 1fr; }
     .astats, .approaches { grid-template-columns: 1fr 1fr; }
@@ -278,7 +279,7 @@ const schema = [{
   }
   @media (max-width: 600px) {
     .astats, .approaches { grid-template-columns: 1fr; }
-    .assoc__grid { grid-template-columns: repeat(2, 1fr); }
+    .assoc__grid > li { flex-basis: calc((100% - 1rem) / 2); }
     .virtual__float { right: .5rem; }
     .dp__tag { right: 0; }
   }

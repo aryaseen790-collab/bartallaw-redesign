@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Page not found | Bartal Law Life & Legacy" description="The page you were looking for could not be found.">
+  <section class="nf">
+    <div class="container nf__inner">
+      <p class="eyebrow">404</p>
+      <h1>This page isn’t here (yet)</h1>
+      <p class="lead">We’re refreshing our website, so some pages are still on their way. Here’s where you can go instead:</p>
+      <div class="nf__actions">
+        <a href="/" class="btn btn--dark">Back to the homepage</a>
+        <a href={site.bookingUrl} class="btn btn--primary" target="_blank" rel="noopener">Book a Session</a>
+      </div>
+      <p class="nf__contact">Or call <a href={site.phoneHref}>{site.phone}</a> · <a href={`mailto:${site.email}`}>{site.email}</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf { padding: clamp(5rem, 12vw, 8rem) 0; background: var(--turquoise-tint); }
+  .nf__inner { max-width: 680px; text-align: center; }
+  .nf .eyebrow { justify-content: center; }
+  .nf__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin: 2rem 0 1.5rem; }
+  .nf__contact { color: var(--text-muted); }
+</style>

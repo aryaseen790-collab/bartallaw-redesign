@@ -1,9 +1,15 @@
 name: Fetch site assets
 
-# Run manually from the Actions tab. Copies logos, photos and association badges
-# from the current WordPress site into public/images and commits them.
+# Run manually from the Actions tab (or via the API) on any branch.
+#   images  – copies logos, photos and badges from WordPress into public/images
+#   content – copies page/post text and rendered HTML from WordPress into content-src/
+#   reviews – reads the public Google Business Profile reviews into content-src/
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: images, content, reviews or all
+        default: images
 
 permissions:
   contents: write
@@ -16,11 +22,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node scripts/fetch-assets.mjs
-      - name: Commit images
+      - name: Images
+        if: inputs.mode == 'images' || inputs.mode == 'all'
+        run: node scripts/fetch-assets.mjs
+      - name: Content
+        if: inputs.mode == 'content' || inputs.mode == 'all'
+        run: node scripts/fetch-content.mjs
+      - name: Reviews
+        if: inputs.mode == 'reviews' || inputs.mode == 'all'
+        continue-on-error: true
+        run: |
+          npm i --no-save playwright@1
+          npx playwright install --with-deps chromium
+          node scripts/fetch-reviews.mjs
+      - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898+github-actions[bot]@users.noreply.github.com"
-          git add public/images
-          git diff --cached --quiet || git commit -m "Add site images from the WordPress site"
+          git add public/images content-src 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Fetch ${{ inputs.mode }} from the live site"
           git push

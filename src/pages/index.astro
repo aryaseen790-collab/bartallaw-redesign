@@ -109,14 +109,14 @@ const icons: Record<string, string> = {
     </div>
   </section>
 
-  <!-- 5. Meet Daphne: cut-out portrait breaking out of a 3D frame -->
+  <!-- 5. Meet Daphne: photo card floating in front of a 3D frame -->
   <section class="section meet">
     <div class="container about">
       <div class="portrait" data-reveal="zoom">
         <div class="portrait__stage" data-tilt="8">
           <div class="portrait__frame"></div>
           <div class="portrait__ring" aria-hidden="true"></div>
-          <img class="portrait__img" src="/images/wp/2024/12/Daphne-Bartal-Professional-Image.webp" alt="Daphne Bartal, Esq., estate planning attorney" width="1080" height="1350" loading="lazy" />
+          <img class="portrait__img" src="/images/daphne-bartal.jpg" alt="Daphne Bartal, Esq., estate planning attorney" width="768" height="576" loading="lazy" decoding="async" />
           <div class="portrait__chip portrait__chip--a"><strong><span data-count="15">15</span>+</strong> years of practice</div>
           <div class="portrait__chip portrait__chip--b"><strong>Tax LL.M.</strong> Wills &amp; trusts</div>
         </div>
@@ -259,9 +259,9 @@ const icons: Record<string, string> = {
   .about { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
   .portrait { max-width: 440px; width: 100%; margin-inline: auto; }
   .portrait__stage { position: relative; aspect-ratio: 4 / 5; }
-  .portrait__frame { position: absolute; inset: 24% 4% 0 4%; border-radius: 32px; background: radial-gradient(circle at 30% 20%, #5EE6D9, var(--turquoise) 40%, var(--blue-teal) 100%); box-shadow: 0 50px 80px -40px rgba(8,40,52,.7); }
+  .portrait__frame { position: absolute; inset: 7% -6% -6% 9%; border-radius: 32px; background: radial-gradient(circle at 30% 20%, #5EE6D9, var(--turquoise) 40%, var(--blue-teal) 100%); box-shadow: 0 50px 80px -40px rgba(8,40,52,.6); }
   .portrait__ring { position: absolute; inset: 6% -6% 34% 34%; border-radius: 50%; border: 2px dashed rgba(11,110,138,.3); animation: orb-spin 50s linear infinite; }
-  .portrait__img { position: absolute; left: 4%; bottom: 0; width: 92%; height: auto; transform: translateZ(50px); filter: drop-shadow(0 30px 30px rgba(8,40,52,.35)); border-radius: 0 0 32px 32px; }
+  .portrait__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 35%; border-radius: 28px; transform: translateZ(45px); box-shadow: 0 40px 70px -35px rgba(8,40,52,.65); }
   .portrait__chip { position: absolute; padding: .7rem 1rem; border-radius: 14px; background: var(--white); box-shadow: 0 20px 40px -15px rgba(8,40,52,.45); font-size: .85rem; color: var(--text-muted); line-height: 1.25; }
   .portrait__chip strong { display: block; font-family: var(--font-display); color: var(--blue-teal); font-size: 1.15rem; }
   .portrait__chip--a { left: -6%; top: 40%; transform: translateZ(80px); }

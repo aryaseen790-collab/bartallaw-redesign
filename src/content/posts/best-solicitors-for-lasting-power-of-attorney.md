@@ -19,7 +19,7 @@ readingMinutes: 7
  <p>If you are based in New York and need help putting a Power of Attorney in place, Bartal Law is a trusted estate planning firm serving clients across Queens, Manhattan, Brooklyn, Bronx, and Long Island. Led by Attorney Daphne Bartal, the firm takes a personal and caring approach to every case, helping families understand their options before making any decisions. You can learn more or book a free Peace of Mind Planning Session at <a href="/contact-us/">bartallaw.com</a>.</p>
  <h3>What New York Residents Should Know About LPAs</h3>
  <p>For New York residents who have family members in the UK or who hold assets there, it is worth knowing that the UK LPA is separate from the US equivalent, which is called a Durable Power of Attorney. You may need legal support in both countries if your affairs span across both.</p>
-    <h2>Not sure what probate actually involves? Here is exactly what to expect step by step.</h2>
+    <p>Not sure what probate actually involves? Here is exactly what to expect step by step.</p>
   <a href="/steps-to-complete-probate-process" class="btn btn--dark">Explore the Probate Steps</a>       <h2>What Do Care Home Solicitors Do?</h2>
  <p>Care home solicitors are legal professionals who specialize in issues related to elderly care and residential placements. Their work covers a wide range of situations that families often face when a loved one needs long term care.</p>
  <h3>Key Areas Where Care Home Solicitors Can Help</h3>
@@ -31,7 +31,7 @@ readingMinutes: 7
  <h3>Remote Support for New York Families with UK Relatives</h3>
  <p>For those in New York with elderly relatives in the UK, care home solicitors can also help manage decisions remotely. They can work with families across different time zones and help ensure that the care arrangements in place are legally sound and in the best interest of your loved one.</p>
  <p>It is always a good idea to seek legal advice before signing any care home agreement. The cost of a legal review is usually much smaller than the cost of dealing with problems later on.</p>
-    <h2>Caring for an aging parent? Here is what every family needs to have in place legally.</h2>
+    <p>Caring for an aging parent? Here is what every family needs to have in place legally.</p>
   <a href="/caring-for-aging-parents/" class="btn btn--dark">Read the Caregiving Guide</a>       <h2>How Much Do Solicitors Charge for Probate?</h2>
  <p>Probate is the legal process of administering the estate of someone who has passed away. It involves collecting assets, paying any debts, and distributing what remains to the people named in the will. If there is no will, the estate is distributed according to the rules of intestacy.</p>
  <h3>The Three Main Ways Solicitors Charge for Probate</h3>
@@ -43,7 +43,7 @@ readingMinutes: 7
  <figure><img src="/images/wp/2024/11/How-Much-Does-an-Estate-Have-to-Be-Worth-to-Go-to-Probate-1024x768.webp" alt="Courthouse with probate paperwork stack" width="604" height="453" loading="lazy" decoding="async" /></figure>
  <h3>Probate for New York Residents Handling UK Estates</h3>
  <p>New York residents dealing with UK estates should be aware that probate in England and Wales is a separate process from estate administration in New York. You may need solicitors in both countries working together to handle all parts of the estate. Some UK solicitors are experienced in cross border estate work and can coordinate with US attorneys to make the process much smoother for everyone involved.</p>
-    <h2>Setting up a Power of Attorney in New York is easier than most families think.</h2>
+    <p>Setting up a Power of Attorney in New York is easier than most families think.</p>
   <a href="/how-to-get-a-power-of-attorney/" class="btn btn--dark">Learn How to Get Started</a>       <h2>Tips for Choosing the Right Solicitor</h2>
  <p>Whether you need help with an LPA, care home advice, or probate, there are several practical steps you can take to find the right legal support.</p>
  <h3>Compare Quotes and Check Credentials</h3>
@@ -57,7 +57,7 @@ readingMinutes: 7
  <p>Navigating legal matters related to aging, care, and estate administration can feel overwhelming. However, working with the right professionals makes the process much more manageable. Whether you are looking for the best solicitors for lasting power of attorney, need the support of care home solicitors, or want to understand how much solicitors charge for probate, taking the time to find a trusted expert is always worth it.</p>
  <p>If you are based in New York and dealing with UK legal matters, look for solicitors who have experience in international or cross border cases. Many firms are well equipped to work with clients remotely and can provide the same high standard of care regardless of where you are located.</p>
  <p>Start by researching accredited solicitors in your area or online, request initial consultations, and ask all the questions you need before making a decision. The right solicitor will make you feel informed, supported, and confident every step of the way.</p>
-    <h2>Wondering what legal help actually costs in New York? Get the full breakdown here.</h2>
+    <p>Wondering what legal help actually costs in New York? Get the full breakdown here.</p>
   <a href="/how-much-does-it-costs-to-get-a-lawyer-in-new-york/" class="btn btn--dark">See Legal Costs in New York</a>      <h2>Next Steps</h2>
  <p>We can help. If you’re ready to get started on your planning, begin by booking a Peace of Mind Planning Session. We’ll answer your questions, go over your options, and talk about our flat fees. Mention this blog and we’ll waive the $350 session fee.</p>
   <a href="/book-a-session/" class="btn btn--dark">Schedule A Free Consultation</a>

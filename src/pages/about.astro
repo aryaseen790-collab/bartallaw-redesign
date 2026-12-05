@@ -43,14 +43,14 @@ const schema = [{
   honorificSuffix: 'Esq., Tax LL.M.',
   jobTitle: 'Estate Planning Attorney',
   worksFor: { '@type': 'LegalService', name: site.name },
-  image: new URL('/images/wp/2024/12/Daphne-Bartal-Professional-Image.webp', Astro.site).toString(),
+  image: new URL('/images/daphne-bartal.jpg', Astro.site).toString(),
 }];
 ---
 <Base
   title="About Bartal Law | Your Family Legacy Lawyer in New York"
   description="Meet Daphne Bartal, Esq., Tax LL.M., and the Bartal Law team. We help New York families plan, protect and preserve their legacy with flat-fee estate planning."
   schema={schema}
-  image="/images/wp/2024/12/Daphne-Bartal-Professional-Image.webp"
+  image="/images/daphne-bartal.jpg"
 >
   <PageHero
     eyebrow="About Bartal Law"
@@ -105,7 +105,7 @@ const schema = [{
         <div class="dp__stage" data-tilt="8">
           <div class="dp__frame"></div>
           <div class="dp__ring" aria-hidden="true"></div>
-          <img class="dp__img" src="/images/wp/2024/12/Daphne-Bartal-Professional-Image.webp" alt="Daphne Bartal, Esq., Tax LL.M." width="1080" height="1350" loading="lazy" />
+          <img class="dp__img" src="/images/daphne-bartal.jpg" alt="Daphne Bartal, Esq., Tax LL.M." width="768" height="576" loading="lazy" decoding="async" />
           <div class="dp__tag"><strong>Daphne Bartal</strong>Esq., Tax LL.M.</div>
         </div>
       </div>
@@ -233,9 +233,9 @@ const schema = [{
   .daphne__grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
   .dp { max-width: 460px; width: 100%; margin-inline: auto; }
   .dp__stage { position: relative; aspect-ratio: 4 / 5; }
-  .dp__frame { position: absolute; inset: 20% 3% 0 3%; border-radius: 36px; background: radial-gradient(circle at 70% 15%, #FFF39A, var(--yellow) 25%, var(--turquoise) 60%, var(--blue-teal)); box-shadow: 0 50px 80px -40px rgba(8,40,52,.7); }
+  .dp__frame { position: absolute; inset: 8% 9% -6% -6%; border-radius: 36px; background: radial-gradient(circle at 70% 15%, #FFF39A, var(--yellow) 25%, var(--turquoise) 60%, var(--blue-teal)); box-shadow: 0 50px 80px -40px rgba(8,40,52,.7); }
   .dp__ring { position: absolute; inset: 2% 30% 40% -6%; border-radius: 50%; border: 2px dashed rgba(11,110,138,.35); animation: orb-spin 60s linear infinite reverse; }
-  .dp__img { position: absolute; left: 4%; bottom: 0; width: 92%; transform: translateZ(60px); filter: drop-shadow(0 30px 30px rgba(8,40,52,.35)); border-radius: 0 0 36px 36px; }
+  .dp__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 35%; border-radius: 30px; transform: translateZ(50px); box-shadow: 0 40px 70px -35px rgba(8,40,52,.65); }
   .dp__tag { position: absolute; right: -4%; bottom: 8%; transform: translateZ(90px); padding: .8rem 1.1rem; border-radius: 16px; background: var(--white); box-shadow: 0 20px 40px -15px rgba(8,40,52,.5); font-size: .85rem; color: var(--text-muted); line-height: 1.3; }
   .dp__tag strong { display: block; font-family: var(--font-display); color: var(--blue-teal); font-size: 1.05rem; }
   .facts { margin-top: 1.75rem; padding: 1.25rem 1.4rem; border-radius: 18px; background: linear-gradient(140deg, var(--blue-teal-tint), var(--turquoise-tint)); }

@@ -7,8 +7,8 @@ imageAlt: "Navigating Estate Planning: The Importance of Special Needs Trusts"
 readingMinutes: 2
 ---
 
-<h3>Are you considering your <a href="/estate-planning-services-in-new-york/">Estate Plan</a>? For families with individuals with special needs, establishing a <a href="/the-importance-of-special-needs-trusts/">Special Needs Trust</a> (SNT) is a crucial step to ensure their long-term financial security and well-being.</h3>
-       <h3>Let’s delve into why incorporating a Special Needs Trust into your estate plan is essential and how it can benefit your loved one.</h3>
+<p>Are you considering your <a href="/estate-planning-services-in-new-york/">Estate Plan</a>? For families with individuals with special needs, establishing a <a href="/the-importance-of-special-needs-trusts/">Special Needs Trust</a> (SNT) is a crucial step to ensure their long-term financial security and well-being.</p>
+       <p>Let’s delve into why incorporating a Special Needs Trust into your estate plan is essential and how it can benefit your loved one.</p>
        <p><strong>1. Providing Financial Security</strong>: 🛡️</p>
    <p>✦ A Special Needs Trust (SNT) safeguards the financial future of your loved one with special needs.</p>
    <p>✦ It ensures that they can access funds for medical care, therapy, education, and other necessities without jeopardizing government benefits.</p>

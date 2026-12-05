@@ -31,7 +31,7 @@ readingMinutes: 4
  <h3>Your Letter of Intent</h3>
  <p>A Letter of Intent is equally important — and it’s not a legal document. Think of it as a detailed guide for future caregivers: your child’s routines, preferences, fears, favorite foods, medical providers, communication style. Everything someone would need to actually know your child.</p>
  <p>It’s one of the most important things you can create. No court order, no trustee, no government program can replace the knowledge you carry about your child’s daily life. Write it down. Update it every year.</p>
-    <h2>Not sure which trust is right for your family? We break it all down.</h2>
+    <p>Not sure which trust is right for your family? We break it all down.</p>
   <a href="/trusts-explained-types-pros-and-cons/" class="btn btn--dark">Explore Trust Types</a>       <h2>Reviewing Your Beneficiary Designations</h2>
  <p>You’ll also want to review every beneficiary designation you have — life insurance, retirement accounts, any account with a named beneficiary — and make sure funds are directed to the trust, not to your child directly.</p>
  <figure><img src="/images/wp/2025/01/Setting-Up-an-Inheritance-Trust-Fund-1024x579.webp" alt="Trust fund protection for family inheritance" width="604" height="342" loading="lazy" decoding="async" /></figure>

@@ -7,9 +7,9 @@ imageAlt: "Book Now!"
 readingMinutes: 2
 ---
 
-<h2>Planning your financial future? Enter the fascinating world of trusts, where you entrust assets to someone (trustee) for the benefit of yourself or others (beneficiaries). But choosing the right trust requires understanding the nuances, particularly the battle between revocable and irrevocable trusts.</h2>
+<p>Planning your financial future? Enter the fascinating world of trusts, where you entrust assets to someone (trustee) for the benefit of yourself or others (beneficiaries). But choosing the right trust requires understanding the nuances, particularly the battle between revocable and irrevocable trusts.</p>
                         <h2>Revocable Trusts:</h2>
-           <h2>Think of revocable trusts as your ever-evolving wardrobe. You can add, remove, or change clothes (assets) any time you please. Want to change Trustees? Simply amend the trust. Want to add your new grandchild? Consider it done.</h2>
+           <p>Think of revocable trusts as your ever-evolving wardrobe. You can add, remove, or change clothes (assets) any time you please. Want to change Trustees? Simply amend the trust. Want to add your new grandchild? Consider it done.</p>
            <h2>Pros:</h2>
            <p>✦ <strong>Ultimate control:</strong> You’re the fashionista in charge, tweaking your financial outfit as needed.</p>
 <p>✦ <strong>Avoids probate:</strong> Assets skip the court process, ensuring a smoother transition to beneficiaries.</p>
@@ -18,7 +18,7 @@ readingMinutes: 2
            <p>✦ <strong>No creditor protection:</strong> Assets remain vulnerable to lawsuits and debts.</p>
 <p>✦ <strong>Tax implications:</strong> Your estate still includes the trust assets for tax purposes.</p>
            <h2>Irrevocable Trusts:</h2>
-           <h2>Now for the irrevocable trust, which, unlike a stubborn pair of jeans, cannot be easily returned once donated. Once you form the trust and move assets in, they're out of your taxable estate for good. This could help lower your estate tax bill. But, like a diamond-encrusted pair of heels, they come with a cost: limited control. You can't easily take them back or change beneficiaries.</h2>
+           <p>Now for the irrevocable trust, which, unlike a stubborn pair of jeans, cannot be easily returned once donated. Once you form the trust and move assets in, they're out of your taxable estate for good. This could help lower your estate tax bill. But, like a diamond-encrusted pair of heels, they come with a cost: limited control. You can't easily take them back or change beneficiaries.</p>
            <h2>Pros:</h2>
            <p>✦<strong> Asset protection:</strong> Shields assets from creditors and lawsuits, offering financial security for your loved ones.</p>
 <p>✦ <strong>Tax benefits:</strong> Removes assets from your taxable estate, potentially saving your heirs a hefty tax bill.</p>
@@ -27,7 +27,7 @@ readingMinutes: 2
            <p>✦ <strong>Limited control:</strong> Once you donate, those assets are out of your hands. Say goodbye to wardrobe swaps.</p>
 <p>✦ <strong>Complexities:</strong> Setting up and maintaining an irrevocable trust can be intricate, so seek professional guidance.</p>
                         <h2>So, who wins the trust tussle?</h2>
-           <h2>Neither! There's no one-size-fits-all answer. The ideal trust depends on your unique goals and situation. Talk to a lawyer to decide which garment fits your financial body best.</h2>
+           <p>Neither! There's no one-size-fits-all answer. The ideal trust depends on your unique goals and situation. Talk to a lawyer to decide which garment fits your financial body best.</p>
            <h2>Remember:</h2>
            <p>➥ <strong>Revocable trusts</strong><em><strong> provide flexibility but offer limited asset protection.</strong></em></p>
 <p>➥<strong> Irrevocable trusts</strong> <em><strong>offer significant tax benefits and asset protection but come with limited control.</strong></em></p>

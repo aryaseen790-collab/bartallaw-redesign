@@ -7,7 +7,7 @@ imageAlt: "NY estate tax concept with houses, documents, and scales"
 readingMinutes: 8
 ---
 
-<h2>What Is the Estate Tax — and Why Is It Called a ‘Death Tax’?</h2>
+<p>What Is the Estate Tax — and Why Is It Called a ‘Death Tax’?</p>
  <p>The estate tax is a tax on the transfer of property upon death. When someone dies, the aggregate value of everything they owned — real estate, bank accounts, investments, business interests and personal property — is summed to create the so-called “<a href="https://www.irs.gov/businesses/small-businesses-self-employed/estate-tax" target="_blank" rel="noopener">gross estate</a>.” If that total is greater than a certain limit, tax is owed before the leftover assets can be distributed to beneficiaries.</p>
  <p>Critics call the tax a “death tax,” since it is imposed on death rather than an income or a transaction. That is largely a political label: Critics argue that taxing wealth accumulated over a lifetime — the assets were probably already taxed at some point through by way of income, capital gains or other taxes — represents yet another (or second) taxation on the same pool of wealth.</p>
  <p>In the United States, estate taxes work on both a federal and state level. The federal estate tax is identical in all fifty states, and has a generous exemption that protects the majority of Americans. New York, though, assesses its own separate estate tax alongside the federal system — at a much lower exemption level. That means an estate of a New York resident could owe state estate tax when it owes nothing to the feds — a crucial thought for residents with moderate-to-high net worth.</p>

@@ -125,7 +125,10 @@ const dedupeHeadings = (html) => {
     return m;
   });
 };
-const fix = (s) => dedupeHeadings(FIXES.reduce((acc, [a, b]) => acc.replace(a, b), s));
+// Old posts sometimes set whole paragraphs as headings; anything that long becomes a paragraph again.
+const demoteLongHeadings = (html) => html.replace(/<(h[2-4])>([\s\S]*?)<\/\1>/g, (m, tag, inner) =>
+  (textOf(inner).split(' ').filter(Boolean).length >= 14 ? `<p>${inner}</p>` : m));
+const fix = (s) => demoteLongHeadings(dedupeHeadings(FIXES.reduce((acc, [a, b]) => acc.replace(a, b), s)));
 const toHtml = (raw) => fix(tidy(clean(parse(`<div>${raw}</div>`))));
 const textOf = (html) => parse(html).text.replace(/\s+/g, ' ').trim();
 const summarize = (text, n = 158) => (text.length <= n ? text : text.slice(0, text.lastIndexOf(' ', n - 1)).replace(/[,;:.\s]+$/, '') + '…');

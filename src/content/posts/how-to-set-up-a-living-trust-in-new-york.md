@@ -20,7 +20,7 @@ readingMinutes: 4
  <p>Creating the document is only half the job. A living trust only protects what’s actually inside it. Funding means retitling your assets — real estate deeds, bank accounts, investment portfolios, and other property — out of your personal name and into the name of the trust. For New York real estate, this involves recording a new deed with the appropriate county clerk. For financial accounts, your bank or brokerage handles the retitling paperwork. Assets left outside the trust — even accidentally — may still be subject to probate.</p>
  <h3>The Successor Trustee: Your Chosen Guardian</h3>
  <p>Your successor trustee is the person or institution that steps in to manage or distribute trust assets when you no longer can. This individual carries serious responsibilities: paying debts, filing final tax returns, and distributing assets to beneficiaries exactly as the trust instructs. Choose someone organized, trustworthy, and ideally familiar with financial matters. Many families name a trusted adult child or a professional corporate trustee for larger or more complex estates.</p>
-    <h2>Explore the unique benefits of putting your LLC in a trust and protecting your business assets.</h2>
+    <p>Explore the unique benefits of putting your LLC in a trust and protecting your business assets.</p>
   <a href="/putting-your-llc-in-a-trust/" class="btn btn--dark">LLC Trust Benefits</a>       <h3>Living Trusts for Families with Children</h3>
  <p>For families with young children or dependents, a living trust provides an additional layer of protection that a will simply cannot match. You can specify exactly when and how assets are released to minors — for example, directing that funds be used for education until age 25, then distributed in stages. This prevents a court-appointed guardian from controlling your child’s inheritance, and it eliminates the family disputes that so often follow the shock of sudden loss.</p>
  <h3>Benefits at a Glance</h3>
@@ -29,7 +29,7 @@ readingMinutes: 4
  <h3>Keep Your Trust Document Current</h3>
  <p>A living trust is a living document. Major life events — marriage, divorce, the birth of a child, acquiring significant property, changes in state law — may all require updates. Reviewing your trust with your attorney every three to five years, or after any major change, ensures it continues to reflect your actual wishes and remains legally effective.</p>
  <p>Estate planning is one of the most meaningful gifts you can give your family. A properly drafted and funded living trust removes uncertainty, reduces cost, and ensures that the people you love receive what you’ve built — quickly, privately, and exactly as you intended.</p>
-    <h2>Avoid costly mistakes during the probate process by understanding the steps involved in completing it.</h2>
+    <p>Avoid costly mistakes during the probate process by understanding the steps involved in completing it.</p>
   <a href="/steps-to-complete-probate-process/" class="btn btn--dark">Complete Probate Steps</a>      <h2>Ready to Protect Your Family’s Future?</h2>
  <p>Speak with an experienced New York estate planning attorney to set up a living trust tailored to your needs. Don’t leave your legacy to chance — or to the courts.</p>
   <a href="/book-a-session/" class="btn btn--dark">Schedule A Free Consultation</a>

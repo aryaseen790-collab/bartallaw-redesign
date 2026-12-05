@@ -5,6 +5,7 @@
 //   content-src/media-manifest.json    every image those use → downloaded by fetch-assets
 // Run with `node scripts/migrate-wp.mjs`. Re-running overwrites the generated files.
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
+import { curateFaq } from './service-faq.mjs';
 import { parse } from 'node-html-parser';
 import { redirects } from './redirects.mjs';
 
@@ -232,7 +233,7 @@ for (const slug of SERVICE_SLUGS) {
           else if (q) q.a += n.toString();
         }
       }
-      items = items.filter((i) => i.q && textOf(i.a));
+      items = curateFaq(slug, items.filter((i) => i.q && textOf(i.a)));
       out.push({ kind, heading: s.heading, items });
       continue;
     }

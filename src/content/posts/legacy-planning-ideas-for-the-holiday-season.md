@@ -37,4 +37,4 @@ readingMinutes: 5
  <p>Keep in mind that discussing legacy planning with your family does not serve to pry or impose on them; rather, the purpose is for everyone involved to feel comfortable with their plans and understand your intentions.</p>
  <h2>Conclusion: Preserve Your Legacy with Expert Planning</h2>
  <p>Ready to make your legacy a lasting one? We specializes in comprehensive legacy and estate planning, helping you align your goals with your values and ensure your loved ones are cared for. Through our personalized Legacy Planning Session (<a href="/book-a-session/">Peace of Mind Planning session</a>), we’ll guide you in creating a plan that reflects your wishes, protects your assets, and fosters meaningful family connections. Mention this article to receive your initial tailored consultation session—valued at $450—at a discounted rate! Start the journey to securing your family’s future and preserving what matters most today.</p>
-  <a href="/book-a-session/" class="btn btn--dark"><strong>Book your discounted consultation session now!</strong></a>
+  <p><a href="/book-a-session/"><strong>Book your discounted consultation session now!</strong></a></p>

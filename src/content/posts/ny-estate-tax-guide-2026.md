@@ -44,7 +44,7 @@ readingMinutes: 8
  <p>Estate planning is, as the attorney Bartal describes it, “an everlasting gift you give both yourself and your loved ones.” The ramifications of no planning — probated delays that can stretch out for years, unnecessary estate taxes chewing into the wealth you spent a lifetime accumulating, assets going to the wrong people or loved ones left without explicit direction — are fully avoidable.</p>
  <strong>Disclaimer:</strong> This article is meant for educational purposes only and shall not be considered as legal or financial advice. Tax laws are subject to change and may differ between 2023 and 2024. Please consult with a qualified estate planning attorney or tax professional for advice specific to your situation. <h3>Get a discounted Peace of Mind Session</h3>
 <p><a href="/estate-planning-services-in-new-york/">BOOK A PEACE OF MIND PLANNING SESSION</a> — now available at a discounted rate exclusively through Bartal Law NYC.</p>
-<a href="/estate-planning-services-in-new-york/" class="btn btn--dark">Schedule your consultation today</a>    <p>Protect your business interests and minimize estate taxes with a properly structured trust.</p>
-  <a href="/putting-your-llc-in-a-trust/" class="btn btn--dark">Secure Your Business Assets</a>    <p>Learn how testamentary trusts can help reduce taxes and preserve wealth for heirs.</p>
-  <a href="/new-york-testamentary-trusts-the-essentials/" class="btn btn--dark">Understand Testamentary Trusts</a>    <p>Ensure your medical wishes are honored while protecting your estate and family.</p>
-  <a href="/healthcare-proxy-estate-planning/" class="btn btn--dark">Plan Your Healthcare Proxy</a>
+<p><a href="/estate-planning-services-in-new-york/">Schedule your consultation today</a></p>    <p>Protect your business interests and minimize estate taxes with a properly structured trust.</p>
+  <p><a href="/putting-your-llc-in-a-trust/">Secure Your Business Assets</a></p>    <p>Learn how testamentary trusts can help reduce taxes and preserve wealth for heirs.</p>
+  <p><a href="/new-york-testamentary-trusts-the-essentials/">Understand Testamentary Trusts</a></p>    <p>Ensure your medical wishes are honored while protecting your estate and family.</p>
+  <p><a href="/healthcare-proxy-estate-planning/">Plan Your Healthcare Proxy</a></p>

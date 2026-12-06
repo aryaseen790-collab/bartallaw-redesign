@@ -15,7 +15,8 @@ npm run build      # production build into dist/
 | What | File |
 |---|---|
 | Colours, fonts, spacing | `src/styles/global.css` (the `:root` block at the top) |
-| Phone, email, offices, nav, services, **form delivery settings** | `src/data/site.ts` |
+| **Wording the firm edits itself at /admin** (homepage, About, FAQ, pop-up, business details) | `src/data/cms/*.json` |
+| Nav, services menu, **form delivery settings** (wires in `cms/business.json`) | `src/data/site.ts` |
 | Enquiry forms (3-step booking request + contact message) | `src/components/LeadForm.astro` |
 | Lead-source tracking (UTM, Google Ads click, referrer, button clicked, pages viewed) | `src/scripts/attribution.ts` |
 | Google reviews (verbatim, with dates and owner replies) | `src/data/reviews.ts` |
@@ -24,7 +25,7 @@ npm run build      # production build into dist/
 | Page templates for posts and services | `src/components/PostPage.astro`, `src/components/ServicePage.astro` |
 | Scroll / 3D / parallax / zoom animation engine | `src/scripts/motion.ts` (driven by `data-*` attributes) |
 | Old-URL 301 redirects | `public/_redirects` (generated from `scripts/redirects.mjs`) |
-| FAQ questions and answers | `src/data/faq.ts` (`featured: true` = also shown on the homepage) |
+| FAQ questions and answers | `src/data/cms/faq.json` (`featured: true` = also shown on the homepage) |
 | Homepage | `src/pages/index.astro` |
 | Header / footer | `src/components/Header.astro`, `src/components/Footer.astro` |
 | Images | `public/images/` |
@@ -49,6 +50,9 @@ or run `npm run fetch-assets` on any computer, then commit `public/images/`.
 This must be done **before** the domain is switched away from WordPress.
 
 ## Re-importing content from WordPress
+
+> ⚠️ The WordPress site is retired, and articles are now edited at `/admin`. Re-running the import would
+> overwrite those edits; don't, unless you mean to start over.
 
 Run in this order (the live site is fetched by the **Fetch site assets** GitHub Action, mode `content`, `images` or `reviews`):
 
@@ -80,13 +84,13 @@ Add attributes to any element: `data-reveal="up|down|left|right|zoom|tilt|flip|b
 who ask for reduced motion. Don't combine `data-reveal` with `data-tilt`/`data-parallax` on the same element
 (both set `transform`) — wrap one in a `<div>`.
 
-## Deploying (Cloudflare Pages, free)
+## Deploying (Cloudflare Workers, free)
 
-1. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → pick this repo.
-2. Framework preset: **Astro**. Build command `npm run build`, output directory `dist`, production branch `main`.
-3. Review the `*.pages.dev` preview link.
-4. When approved: add the custom domain `bartallaw.com` in Cloudflare and update DNS at GoDaddy.
-   **Keep the existing MX/email records** so support@bartallaw.com keeps working.
+The site is the Cloudflare Worker `bartallaw-redesign` (static assets from `dist/`, see `wrangler.jsonc`),
+connected to this repository: every push to `main` builds and deploys it. Custom domains: `bartallaw.com`
+and `www.bartallaw.com` (a Redirect Rule sends www to the root). DNS is on Cloudflare; the Google Workspace
+MX/email records must stay as they are. If a build fails, open the Worker → Deployments → the failed build's
+log, and use **Retry build**.
 
 ## Page URLs
 
@@ -118,3 +122,24 @@ All generated at build time from the content, so they never go stale:
 - `/robots.txt`: allows all crawlers (including AI search) and points to the sitemap index.
 - `/llms.txt`: a short guide to the firm, services, key pages and every article for AI assistants ([llmstxt.org](https://llmstxt.org)); `/llms-full.txt` has the full text of the services, FAQ and articles.
 - HTML is minified after every build (`scripts/minify-html.mjs`).
+
+## Site editor (/admin)
+
+The firm edits wording, headlines, pictures, articles, FAQ and the pop-up at **https://bartallaw.com/admin/**
+with [Sveltia CMS](https://github.com/sveltia/sveltia-cms) (free, open source, no database). Every save is a
+commit to `main`; Cloudflare then rebuilds and publishes the site in a few minutes.
+
+- Editor settings, labels and hints: `public/admin/config.yml`. Sveltia is loaded from unpkg at a pinned
+  version in `public/admin/index.html`; to update it, change the version number there.
+- Sign-in: [Sveltia CMS Additions](https://github.com/sveltia/sveltia-cms-additions), a free Cloudflare Worker
+  that gives editors a username and password (or an email link) without a GitHub account. Its address goes in
+  `backend.base_url` in `config.yml`, with `auth_type: additions`. Until it's set up, sign in with a GitHub
+  personal access token ("Sign In Using Access Token").
+- Uploaded pictures are converted to WebP (max 2400px) and saved in `public/images/uploads/`.
+- Articles are stored as plain HTML, because the editor's rich-text mode keeps only plain HTML (no classes,
+  no `<details>`). `src/lib/editor-html.ts` turns three simple conventions back into the site's design when
+  the site is built:
+  - a paragraph that is just one link → a button
+  - a paragraph that is just one picture → a full-width figure
+  - under a "Frequently Asked Questions" H2, each H3 and the paragraph after it → a click-to-open question
+  Avoid adding classes or `<details>` to articles by hand; the editor would fall back to its HTML-code view.

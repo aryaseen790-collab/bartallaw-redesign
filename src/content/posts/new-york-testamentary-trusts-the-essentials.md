@@ -18,7 +18,7 @@ readingMinutes: 10
  <p>Subsequently, you just have to update your will. Of course, once you die, the will is no longer changeable. At that point, the trust becomes activated and is irrevocable. Whatever the conditions of the trust are, you will not have any ability to change them once you are dead, nor will your heirs.</p>
  <p>This is the point in time where many make the mistake of thinking that they can treat the trust as if they still have ownership of it. This is what we mean when we say letters testamentary meaning, which we will cover later, but the trust is, of course, the car, and the letters are just the ignition keys.</p>
  <h2>Testamentary Trust vs Living Trust</h2>
- <figure><img src="/images/wp/2025/12/Creating-a-Testamentary-Trust-from-a-Will-1024x559.webp" alt="Pathway from Last Will to Testamentary Trust" width="1024" height="559" loading="lazy" decoding="async" /></figure>
+ <p><img src="/images/wp/2025/12/Creating-a-Testamentary-Trust-from-a-Will-1024x559.webp" alt="Pathway from Last Will to Testamentary Trust" width="1024" height="559" loading="lazy" decoding="async" /></p>
  <p>At some point while you start planning, you will have to make an important decision: testamentary trust vs living trust. They are both great options, but they are directed at different audiences and time periods.</p>
  <p>Living Trusts (or Inter Vivos Trusts) can be established and funded while you are still alive. To do it properly you must transfer the titles of your home, bank accounts, and investment accounts into the trust (this requires some paperwork). As long as you are alive you are in control of the trust as the trustee.</p>
   <h3>How is a testamentary trust different from a living trust?</h3>
@@ -50,22 +50,16 @@ readingMinutes: 10
  <p>The New York legal system is not a place to go alone. It’s vital to have professional help, whether you are creating a will, or dealing with the probate process of a loved one. If a testamentary trust suits your objectives, consult a professional in estate planning. It’s a matter of your peace of mind and your family’s future.</p>
  <h3>Get a discounted Peace of Mind Session</h3>
 <p><a href="/estate-planning-services-in-new-york/">BOOK A PEACE OF MIND PLANNING SESSION</a> — now available at a discounted rate exclusively through Bartal Law NYC.</p>
-<a href="/estate-planning-services-in-new-york/" class="btn btn--dark">Schedule your consultation today</a> <h2>Frequently Asked Questions</h2>
- <details><summary>What is the purpose of a testamentary trust?</summary><p>To administer and allocate a person’s assets as per the instructions of the deceased’s will. As a result, controlled inheritance might be provided for minor beneficiaries or other beneficiaries.</p>
-</details>
-<details><summary>What is the difference between a testamentary trust and a normal trust?</summary><p>What is usually termed a “normal” or living trust is one established during the grantor’s lifetime. By contrast, a testamentary trust is one that is established only upon the grantor’s death through the instructions in the will.</p>
-</details>
-<details><summary>What are the disadvantages of a testamentary trust?</summary><p>Because it is subject to public probate, there are delays and costs. It also does not offer either lifetime asset management or the benefits of probate avoidance.</p>
-</details>
-<details><summary>What is the difference between a trust and a testamentary trust?</summary><p>The term trust usually refers to a living trust, i.e., a living trust created during a person’s lifetime. A testamentary trust, on the other hand, is a distinct type of trust that only comes into existence on the death of the trustor, and is created through a will.</p>
-</details>
-<details><summary>Why would someone set up a testamentary trust?</summary><p>Primarily for the ease of management of assets for minors children, or any other beneficiaries who might be financially irresponsible.</p>
-</details>
-<details><summary>What is the best type of trust to avoid probate?</summary><p>A fully funded revocable living trust is best for avoiding probate as it functions autonomously from the court system after the death of the trustor.</p>
-</details>
+<p><a href="/estate-planning-services-in-new-york/">Schedule your consultation today</a></p> <h2>Frequently Asked Questions</h2>
+ <h3>What is the purpose of a testamentary trust?</h3><p>To administer and allocate a person’s assets as per the instructions of the deceased’s will. As a result, controlled inheritance might be provided for minor beneficiaries or other beneficiaries.</p>
+<h3>What is the difference between a testamentary trust and a normal trust?</h3><p>What is usually termed a “normal” or living trust is one established during the grantor’s lifetime. By contrast, a testamentary trust is one that is established only upon the grantor’s death through the instructions in the will.</p>
+<h3>What are the disadvantages of a testamentary trust?</h3><p>Because it is subject to public probate, there are delays and costs. It also does not offer either lifetime asset management or the benefits of probate avoidance.</p>
+<h3>What is the difference between a trust and a testamentary trust?</h3><p>The term trust usually refers to a living trust, i.e., a living trust created during a person’s lifetime. A testamentary trust, on the other hand, is a distinct type of trust that only comes into existence on the death of the trustor, and is created through a will.</p>
+<h3>Why would someone set up a testamentary trust?</h3><p>Primarily for the ease of management of assets for minors children, or any other beneficiaries who might be financially irresponsible.</p>
+<h3>What is the best type of trust to avoid probate?</h3><p>A fully funded revocable living trust is best for avoiding probate as it functions autonomously from the court system after the death of the trustor.</p>
    <p>Understand what a testamentary trust is and how it works within your estate plan.</p>
-  <a href="/wills-and-trusts-services-in-new-york/" class="btn btn--dark">Learn More About Wills &amp; Trusts</a>    <p>Learn how to protect your family’s assets and avoid probate with comprehensive will and trust planning.</p>
-  <a href="/estate-planning-services-in-new-york/" class="btn btn--dark">Explore Estate Planning Services In New York</a>    <p>Compare trust options to make an informed choice for your family’s protection.</p>
-  <a href="/contact-us/" class="btn btn--dark">Learn About Will vs. Trust Guidance</a>    <p>Learn about the probate process and the executor’s role in New York.</p>
-  <a href="/probate-services/" class="btn btn--dark">Explore Probate &amp; Administration</a>    <p>Navigate the specific legal nuances of estate planning in New York State.</p>
-  <a href="/estate-planning-services-in-new-york/" class="btn btn--dark">Learn More About NY-Specific Planning</a>
+  <p><a href="/wills-and-trusts-services-in-new-york/">Learn More About Wills &amp; Trusts</a></p>    <p>Learn how to protect your family’s assets and avoid probate with comprehensive will and trust planning.</p>
+  <p><a href="/estate-planning-services-in-new-york/">Explore Estate Planning Services In New York</a></p>    <p>Compare trust options to make an informed choice for your family’s protection.</p>
+  <p><a href="/contact-us/">Learn About Will vs. Trust Guidance</a></p>    <p>Learn about the probate process and the executor’s role in New York.</p>
+  <p><a href="/probate-services/">Explore Probate &amp; Administration</a></p>    <p>Navigate the specific legal nuances of estate planning in New York State.</p>
+  <p><a href="/estate-planning-services-in-new-york/">Learn More About NY-Specific Planning</a></p>

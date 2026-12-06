@@ -49,5 +49,4 @@ readingMinutes: 4
  <p>The probate process can be overwhelming, but professional guidance can help. Whether you’re planning your estate or managing a loved one’s affairs, expert legal assistance ensures a smooth process. Avoid unnecessary delays by <a href="/effective-estate-planning-guide-mistakes-myths/">avoiding common estate planning mistakes</a>.</p>
  <p><strong>Special Offer: Mention this article to receive a discount on your <a href="/book-a-session/">Peace of Mind Planning Session</a>!</strong></p>
   <ul> <li>Regular Price: $450 – Your Initial Session is $300!</li> </ul>
- <a href="/book-a-session/" class="btn btn--dark">Book Peace of Mind Session Now!<p>Start planning today to protect your assets and your family’s future.</p>
-</a>
+ <p>Start planning today to protect your assets and your family’s future.</p><p><a href="/book-a-session/">Book Peace of Mind Session Now!</a></p>

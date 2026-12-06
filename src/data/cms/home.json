@@ -1,0 +1,240 @@
+{
+  "seoTitle": "NYC Estate Planning Attorney | Bartal Law Life & Legacy",
+  "seoDescription": "Flat-fee wills, trusts and estate planning for individuals and families across New York, with offices in Queens and Manhattan. Book your Peace-of-Mind Planning Session.",
+  "hero": {
+    "tagline": "Bartal Law · NYC Estate Planning Attorney",
+    "slides": [
+      {
+        "tab": "An everlasting gift",
+        "headline": "An everlasting gift for the people you love.",
+        "sub": "Wills, trusts and complete estate plans for New York families, at flat fees.",
+        "image": "/images/hero/slide-1.webp",
+        "alt": "A family meeting with their estate planning attorney",
+        "focus": "78% 30%",
+        "photoRightOnly": false
+      },
+      {
+        "tab": "Life & legacy",
+        "headline": "Pass on more than assets.",
+        "sub": "Your values, your stories and your generosity, carried forward for generations.",
+        "image": "/images/hero/slide-2.webp",
+        "alt": "Hands of a family together holding a small tree growing from coins",
+        "focus": "60% 50%",
+        "photoRightOnly": false
+      },
+      {
+        "tab": "Plan ahead",
+        "headline": "Your future self will thank you.",
+        "sub": "One 60-minute session on Zoom. Leave knowing exactly what your family needs.",
+        "image": "/images/hero/slide-3.webp",
+        "alt": "A green road sign reading Plan Ahead against a blue sky",
+        "focus": "50% 60%",
+        "photoRightOnly": true
+      }
+    ]
+  },
+  "stats": [
+    {
+      "type": "number",
+      "number": 20,
+      "after": "+",
+      "label": "Years of Service"
+    },
+    {
+      "type": "rating",
+      "label": "Trusted by Our Clients"
+    },
+    {
+      "type": "icon",
+      "icon": "person",
+      "label": "Personalized Planning"
+    },
+    {
+      "type": "icon",
+      "icon": "tag",
+      "label": "Flat Fees"
+    },
+    {
+      "type": "text",
+      "text": "Tax LL.M.",
+      "label": "NY, NJ, CA, NC & FL Services"
+    }
+  ],
+  "audiences": {
+    "eyebrow": "Who we help",
+    "heading": "Estate planning for every kind of family",
+    "lead": "Whatever stage of life you’re in, there’s a plan that fits. Find yourself below.",
+    "cards": [
+      {
+        "title": "New parents and growing families",
+        "text": "Name guardians and protect your children’s inheritance.",
+        "link": "/wills-and-trusts-services-in-new-york/",
+        "icon": "family"
+      },
+      {
+        "title": "Blended families",
+        "text": "Make sure everyone you love is provided for, the way you intend.",
+        "link": "/estate-planning-services-in-new-york/",
+        "icon": "heart"
+      },
+      {
+        "title": "Business owners",
+        "text": "Plan succession so your business outlasts you.",
+        "link": "/business-succession-planning/",
+        "icon": "briefcase"
+      },
+      {
+        "title": "Special-needs families",
+        "text": "Provide support without risking government benefits.",
+        "link": "/estate-planning-services-in-new-york/",
+        "icon": "hand"
+      },
+      {
+        "title": "Caring for aging parents",
+        "text": "Medicaid planning, powers of attorney and healthcare proxies.",
+        "link": "/medicaid-planning-services/",
+        "icon": "home"
+      },
+      {
+        "title": "Facing an emergency",
+        "text": "Urgent directives and guardianship when time matters.",
+        "link": "/guardianship-services/",
+        "icon": "alert"
+      }
+    ]
+  },
+  "services": {
+    "eyebrow": "What we do",
+    "heading": "Prepared for emergencies, planning and legacy",
+    "lead": "Personalized estate planning for New York individuals and families, organized around what matters most to you.",
+    "button": "See all services",
+    "tiers": [
+      {
+        "name": "Emergencies",
+        "blurb": "The documents that protect you and your family if something happens tomorrow.",
+        "items": [
+          "Powers of Attorney",
+          "Advance Healthcare Directives",
+          "HIPAA Authorization",
+          "Temporary Guardianship Designations",
+          "Household Emergency Binder"
+        ]
+      },
+      {
+        "name": "Planning",
+        "blurb": "A complete plan for your assets, your children and your future care.",
+        "items": [
+          "Wills",
+          "Trusts",
+          "Guardianship Designations",
+          "Children Protection Planning",
+          "Pet Trust",
+          "Special Needs Planning",
+          "Medicaid Planning",
+          "Asset Transfers",
+          "Business Succession Planning",
+          "Digital Asset Management",
+          "Probate / Administration"
+        ]
+      },
+      {
+        "name": "Legacy",
+        "blurb": "Pass on more than money: your values, your stories and your generosity.",
+        "items": [
+          "Sharing Values and Dreams",
+          "Charitable Gift Giving",
+          "Irrevocable Trusts",
+          "Building Generational Wealth and Legacy",
+          "Video, Audio, or Written Messages",
+          "And more…"
+        ]
+      }
+    ]
+  },
+  "meet": {
+    "eyebrow": "Meet your attorney",
+    "heading": "Daphne Bartal, Esq., Tax LL.M.",
+    "photo": "/images/daphne-bartal.jpg",
+    "photoAlt": "Daphne Bartal, Esq., estate planning attorney",
+    "badgeNumber": 20,
+    "badgeText": "years of service",
+    "badge2Bold": "Tax LL.M.",
+    "badge2Text": "Wills & trusts",
+    "body": "<p>Hi, I’m Daphne: wills and trusts attorney, busy mom, and singer and music lover. For over 20 years I’ve focused on estate, trust, elder, family and legacy planning, serving families across Queens, Manhattan, Brooklyn, the Bronx and Long Island.</p><p>As a mom to children of different ages and needs, and part of the sandwich generation, I know how personal family planning is. Our boutique firm takes on a select number of clients each month, so every family gets individual attention at family-friendly rates.</p>",
+    "chips": [
+      "20+ years of service",
+      "Tax LL.M.",
+      "Wills & Trusts Attorney",
+      "Admitted in NY, CA & D.C."
+    ],
+    "linkText": "Read Daphne’s full story"
+  },
+  "process": {
+    "eyebrow": "Our process",
+    "heading": "A simple, guided process from first call to signed plan",
+    "lead": "I’ll guide you through every step. Together we’ll plan for your life and your legacy.",
+    "steps": [
+      {
+        "title": "Peace-of-Mind Planning Session",
+        "text": "We meet via Zoom or phone to hear your needs, explain your options and discuss our flat fees, so you can make informed decisions."
+      },
+      {
+        "title": "Design Meeting",
+        "text": "We dive into your family and asset details in a virtual working session and design a tailored, comprehensive estate plan."
+      },
+      {
+        "title": "Review Meeting",
+        "text": "Before anything is finalized, we review the plan together for any last revisions."
+      },
+      {
+        "title": "Signing Ceremony",
+        "text": "You sign with a notary and witnesses, then receive your official documents in a binder to keep somewhere safe."
+      },
+      {
+        "title": "Ongoing Maintenance & Advice",
+        "text": "A complimentary review every 1–3 years, plus guidance and support through every stage of life."
+      }
+    ]
+  },
+  "booking": {
+    "eyebrow": "Start your estate plan today",
+    "heading": "Your Peace-of-Mind Planning Session",
+    "intro": "During our 60-minute Zoom, here’s my commitment to you:",
+    "button": "Book Your Session",
+    "promises": [
+      {
+        "bold": "I will answer all of your questions",
+        "rest": "and listen as you share your goals, concerns and objectives."
+      },
+      {
+        "bold": "I’ll map out your options,",
+        "rest": "including a will versus a trust, so you can decide what’s best for your family."
+      },
+      {
+        "bold": "I’ll review our process and flat-fee pricing",
+        "rest": "so you know exactly what your investment will be and how long it will take."
+      },
+      {
+        "bold": "If we’re a good fit,",
+        "rest": "we’ll discuss next steps. And if not, that’s fine too!"
+      },
+      {
+        "bold": "Either way, you’ll leave clearer than ever",
+        "rest": "about what you really need (and really don’t need) to protect your family."
+      }
+    ]
+  },
+  "articles": {
+    "eyebrow": "News & insights",
+    "heading": "Plain-English guides to planning in New York",
+    "button": "All articles"
+  },
+  "faq": {
+    "eyebrow": "Answers",
+    "heading": "Frequently asked questions",
+    "lead": "The questions people ask most before booking a session.",
+    "linkText": "See all questions",
+    "askTitle": "Still have a question?",
+    "askText": "Ask Daphne directly. We usually reply within one business day."
+  }
+}

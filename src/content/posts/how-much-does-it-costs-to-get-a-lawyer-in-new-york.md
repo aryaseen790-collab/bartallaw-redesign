@@ -65,4 +65,4 @@ readingMinutes: 5
  <p>Take advantage of our discounted Legal Consultation to get started. Normally priced at $450, this session is now available for just $300 when you mention this article. During this consultation, we’ll evaluate your case, address your questions, and outline the best strategies to achieve your goals.</p>
  <p>Don’t let uncertainty hold you back—secure the legal support you deserve today.</p>
  <p>Book your discounted consultation now and take the first step toward resolution and <a href="/book-a-session/">peace of mind</a>!</p>
-  <a href="/book-a-session/" class="btn btn--dark"><strong>Book your discounted consultation session now!</strong></a>
+  <p><a href="/book-a-session/"><strong>Book your discounted consultation session now!</strong></a></p>

@@ -57,4 +57,4 @@ readingMinutes: 5
  <p>Plus, enjoy a <strong>discounted 20-minute online consultation</strong> to discuss your estate planning needs. Don’t wait until it’s too late – protect your loved ones today!</p>
  <h3>Get a discounted Peace of Mind Session</h3>
 <p>Book a Peace of Mind Planning Session for a limited-time discounted rate of $350 when you mention this blog post.</p>
-<a href="/estate-planning-services-in-new-york/" class="btn btn--dark">Schedule your consultation today</a>
+<p><a href="/estate-planning-services-in-new-york/">Schedule your consultation today</a></p>

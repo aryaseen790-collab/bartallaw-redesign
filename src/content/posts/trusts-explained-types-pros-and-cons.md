@@ -10,7 +10,7 @@ readingMinutes: 6
 <p>Planning your monetary future? Enter the interesting globe of counts on, where you hand over assets to a person (trustee) for the advantage of on your own or others (recipients). Yet picking the right depend on needs recognizing the subtleties, especially the battle between revocable and irrevocable trust funds.</p>
    <h2>What is a Trust?</h2>
 <p>A trust is a legal arrangement where a person (the grantor) transfers assets to a trustee, who manages them for the benefit of designated beneficiaries. Trusts are often used for estate planning, asset protection, and tax benefits. They offer flexibility and control over how assets are distributed.</p>
-<a href="/estate-planning-services-in-new-york/" class="btn btn--dark">Look at our Estate Planning services</a>   <h2>Types of Trusts</h2>
+<p><a href="/estate-planning-services-in-new-york/">Look at our Estate Planning services</a></p>   <h2>Types of Trusts</h2>
    1<h3>Revocable Trusts</h3>
 <p>Think of revocable trusts as your ever-evolving wardrobe. You can add, remove, or change clothes (assets) any time you please. Want to change Trustees? Simply amend the trust. Want to add your new grandchild? Consider it done.</p>
    <h4>Pros:</h4>
@@ -61,4 +61,4 @@ readingMinutes: 6
  <p>We’re here to help you create a customized trust-based estate plan that meets your needs.</p>
  <h3>Get a discounted Peace of Mind Session</h3>
 <p>Book a Peace of Mind Planning Session for a limited-time discounted rate of $350 when you mention this blog post.</p>
-<a href="/estate-planning-services-in-new-york/" class="btn btn--dark">Schedule your consultation today</a>
+<p><a href="/estate-planning-services-in-new-york/">Schedule your consultation today</a></p>

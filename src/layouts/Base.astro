@@ -8,6 +8,7 @@ import Footer from '../components/Footer.astro';
 import BookingModal from '../components/BookingModal.astro';
 import PromoPopup from '../components/PromoPopup.astro';
 import { site } from '../data/site';
+import promo from '../data/cms/promo.json';
 
 interface Props {
   title: string;
@@ -22,7 +23,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname;
 // The booking pop-up is everywhere except the booking and thank-you pages; the promo also skips Contact and 404.
 const withBooking = !/^\/(book-a-session|thank-you)\b/.test(path);
-const withPromo = withBooking && !noindex && !/^\/(contact-us|404)\b/.test(path);
+const withPromo = promo.enabled && withBooking && !noindex && !/^\/(contact-us|404)\b/.test(path);
 
 const firm = {
   '@context': 'https://schema.org',
@@ -33,7 +34,7 @@ const firm = {
   telephone: site.phone,
   email: site.email,
   priceRange: 'Flat fees',
-  areaServed: ['New York', 'New Jersey', 'California', 'North Carolina', 'Florida'],
+  areaServed: site.areaServed,
   sameAs: [site.social.instagram, site.social.facebook],
   address: site.offices.map((o) => ({
     '@type': 'PostalAddress',

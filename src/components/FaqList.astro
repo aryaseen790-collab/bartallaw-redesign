@@ -8,7 +8,7 @@ const { items, openFirst = false } = Astro.props;
     <details class="faq-item" open={openFirst && i === 0}>
       <summary>{f.q}</summary>
       <div class="faq-answer">
-        {f.a.map((p) => (Array.isArray(p) ? <ul>{p.map((li) => <li>{li}</li>)}</ul> : <p>{p}</p>))}
+        <Fragment set:html={f.a} />
       </div>
     </details>
   ))}

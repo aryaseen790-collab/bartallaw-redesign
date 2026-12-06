@@ -6,21 +6,19 @@
 // Testing: add ?promo=1 to any address to show it now, ?promo=0 to keep it away.
 import { site } from '../data/site';
 import { googleProfile } from '../data/reviews';
-const points = [
-  'Straight answers, no legal jargon',
-  'Flat-fee pricing, no hourly surprises',
-  'Zoom, phone or in person in Queens & Manhattan',
-];
+import promo from '../data/cms/promo.json';
+// Wording is edited at /admin (Promo pop-up).
+const points = promo.points;
 ---
-<dialog class="pp" data-promo aria-labelledby="pp-title" aria-describedby="pp-text">
+<dialog class="pp" data-promo data-delay={Math.max(0, Number(promo.delaySeconds) || 6) * 1000} aria-labelledby="pp-title" aria-describedby="pp-text">
   <div class="pp__card" tabindex="-1" autofocus>
     <div class="pp__media" aria-hidden="true">
       <svg class="pp__media-mark" viewBox="0 0 64 64"><path d="M16 20.5C16 13.5 20 10 28 10C38.5 10 45 13.5 45 20.5C45 25 42 28 37.5 30.5C45.5 31.5 50 36 50 42.5C50 49.5 44 53.5 33 54L21 54.5C18 54.6 16 52.6 16 49.5Z" /></svg>
       <figure class="pp__arch">
-        <img src="/images/daphne-bartal.jpg" alt="" width="768" height="576" loading="lazy" decoding="async" />
+        <img src={promo.photo} alt="" width="768" height="576" loading="lazy" decoding="async" />
         <span class="pp__badge"><span class="pp__stars">★★★★★</span> {googleProfile.rating.toFixed(1)} · {googleProfile.count} reviews</span>
       </figure>
-      <p class="pp__who"><strong>Daphne Bartal</strong>Esq., Tax LL.M.<br />20+ years in trusts, wills &amp; estate planning</p>
+      <p class="pp__who"><strong>{promo.name}</strong>{promo.credential}<br />{promo.experience}</p>
     </div>
 
     <div class="pp__content">
@@ -29,24 +27,24 @@ const points = [
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
       </button>
 
-      <img class="pp__avatar" src="/images/daphne-bartal.jpg" alt="" width="52" height="52" loading="lazy" decoding="async" />
-      <p class="pp__pill"><span class="pp__dot" aria-hidden="true"></span>Free 15-minute call · No obligation</p>
-      <h2 id="pp-title" class="pp__title">Your family deserves a plan, <em>not a puzzle.</em></h2>
-      <p id="pp-text" class="pp__text">Talk with Daphne Bartal for 15 minutes and get clear on wills, trusts and protecting the people you love. It costs nothing.</p>
+      <img class="pp__avatar" src={promo.photo} alt="" width="52" height="52" loading="lazy" decoding="async" />
+      <p class="pp__pill"><span class="pp__dot" aria-hidden="true"></span>{promo.pill}</p>
+      <h2 id="pp-title" class="pp__title">{promo.heading}{promo.headingHighlight && <> <em>{promo.headingHighlight}</em></>}</h2>
+      <p id="pp-text" class="pp__text">{promo.text}</p>
       <ul class="pp__points">
         {points.map((p) => (
           <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="10" /><path d="M5.5 10.3l3 3 6-6.6" /></svg>{p}</li>
         ))}
       </ul>
       <div class="pp__actions">
-        <a class="btn btn--primary pp__cta" href="/book-a-session/?type=intro" data-cta="promo-popup" data-promo-cta>Book my free call</a>
+        <a class="btn btn--primary pp__cta" href="/book-a-session/?type=intro" data-cta="promo-popup" data-promo-cta>{promo.button}</a>
         <a class="pp__call" href={site.phoneHref} data-promo-call>or call {site.phone}</a>
       </div>
       <a class="pp__proof" href={googleProfile.url} target="_blank" rel="noopener">
         <span class="pp__stars" aria-hidden="true">★★★★★</span>
         <span><strong>{googleProfile.rating.toFixed(1)}</strong> from {googleProfile.count} Google reviews</span>
       </a>
-      <button type="button" class="pp__later" data-promo-close>No thanks, maybe later</button>
+      <button type="button" class="pp__later" data-promo-close>{promo.dismiss}</button>
     </div>
   </div>
 </dialog>
@@ -152,13 +150,13 @@ const points = [
 <script>
   import { reportConversion } from '../scripts/attribution';
 
-  const DELAY = 6000;                 // after the page has fully loaded
   const DAY = 864e5;
   const SNOOZE_DISMISS = 7 * DAY;     // closed → stay away a week
   const SNOOZE_CONVERTED = 90 * DAY;  // clicked, called or sent an enquiry → stay away 90 days
   const KEY = 'bl_promo_until';
 
   const dialog = document.querySelector<HTMLDialogElement>('[data-promo]');
+  const DELAY = Number(dialog?.dataset.delay) || 6000; // after the page has fully loaded (set at /admin)
   const q = new URLSearchParams(location.search);
   const forced = q.get('promo') === '1';
   const blocked = q.get('promo') === '0';

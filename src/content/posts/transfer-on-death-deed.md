@@ -44,4 +44,4 @@ readingMinutes: 4
  <h3>Take the First Step with Expert Guidance</h3>
  <p>Are you ready to simplify your estate planning and ensure your property passes seamlessly to your loved ones? Our experienced team specializes in Transfer on Death Deeds and other estate planning solutions tailored to your needs. Schedule an <a href="/book-a-session/">Peace of Mind Planning Session</a>, where we’ll answer all your questions, guide you through the TOD deed process, and design a plan that fits your unique circumstances.</p>
  <p>This session, typically priced at $450, is now available for a discounted rate of $300 when you mention this article. Don’t wait to secure your legacy and provide peace of mind to your loved ones—contact us today to schedule your session!</p>
-  <a href="/book-a-session/" class="btn btn--dark"><strong>Book your discounted consultation session now!</strong></a>
+  <p><a href="/book-a-session/"><strong>Book your discounted consultation session now!</strong></a></p>

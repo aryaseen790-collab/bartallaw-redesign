@@ -1,0 +1,122 @@
+{
+  "seoTitle": "About Bartal Law | Your Family Legacy Lawyer in New York",
+  "seoDescription": "Meet Daphne Bartal, Esq., Tax LL.M., and the Bartal Law team. We help New York families plan, protect and preserve their legacy with flat-fee estate planning.",
+  "hero": {
+    "eyebrow": "About Bartal Law",
+    "heading": "Your family legacy lawyer, guiding you with compassion and clarity",
+    "lead": "Our primary objective is to educate and empower you to plan, so your wishes and legacy are carried on, and your loved ones are safeguarded through life’s unexpected, yet natural, events.",
+    "button": "Book a Consult"
+  },
+  "intro": {
+    "eyebrow": "Who we are",
+    "heading": "Estate planning, simplified",
+    "image": "/images/wp/2023/07/hands.webp",
+    "imageAlt": "Hands of a family joined together",
+    "body": "<p>Estate planning can be complex, but our firm is here to simplify the process and guide you with compassion and clarity in securing your family’s future. We prioritize relationships and open communication, and we listen to your wishes and needs.</p><p>We take a collaborative approach to your estate plan through every stage of planning and design, so the choices, and the goals, are yours.</p><p>We are here for all types of families, from all walks of life: single, married, with kids or caring for furry babies, wealthy or just starting out, heading to college or toward retirement. Don’t leave your legacy to chance, to strangers, or to a court making these sensitive family decisions. <strong>Everyone needs an estate plan.</strong></p>"
+  },
+  "stats": [
+    {
+      "type": "number",
+      "before": "",
+      "number": 15,
+      "after": "+",
+      "label": "years focused on trusts, wills & estate planning"
+    },
+    {
+      "type": "number",
+      "before": "~",
+      "number": 40,
+      "after": "",
+      "label": "years of practice from our Of Counsel, Greg Herman-Giddens"
+    },
+    {
+      "type": "rating",
+      "before": "",
+      "number": 0,
+      "after": "",
+      "label": "average rating across {count} Google reviews"
+    },
+    {
+      "type": "number",
+      "before": "",
+      "number": 2,
+      "after": "",
+      "label": "New York offices: Queens / Long Island and Manhattan"
+    }
+  ],
+  "daphne": {
+    "eyebrow": "Meet your family legacy lawyer",
+    "heading": "Daphne Bartal, Esq., Tax LL.M.",
+    "photo": "/images/daphne-bartal.jpg",
+    "intro": "Hi, I’m Daphne Bartal, and welcome to our family legacy firm!",
+    "body": "<p>I’m an attorney with a dedicated legal career of over 15 years, primarily in trusts, wills, taxation and estate planning. I’m also a busy mom. As an attorney and a caregiver to family members with various needs, I understand first-hand the importance of proper planning for emergencies and natural life events.</p><p>I strive to educate and empower you, with compassion and legal expertise, about the estate planning tools and strategies available, so you can protect yourself and your loved ones, and so that when life happens, it’s your choices and wishes that are honored.</p><p>I’m here to answer your questions, simplify the legal landscape of wills and trusts, and propose solutions that fit you and your family’s needs. A tailored estate plan is an amazing tool for preserving and passing on your identity and values while you celebrate life, with the comfort of knowing you’ve left a legacy, and ease for those who come after.</p>",
+    "factsTitle": "Fun facts about me",
+    "facts": [
+      {
+        "emoji": "📚",
+        "label": "I love to read"
+      },
+      {
+        "emoji": "🗂️",
+        "label": "Organize"
+      },
+      {
+        "emoji": "🤝",
+        "label": "Connect with people"
+      },
+      {
+        "emoji": "🌿",
+        "label": "Explore nature"
+      },
+      {
+        "emoji": "🎶",
+        "label": "Sing opera"
+      }
+    ]
+  },
+  "greg": {
+    "eyebrow": "Of Counsel",
+    "heading": "Greg Herman-Giddens, Esq., Tax LL.M.",
+    "photo": "/images/wp/thumbs/Greg-Herman-Giddens-qwa70yb26954lxicnz64ysx3mj906nmxstgmoc3dsk.webp",
+    "role": "Of Counsel",
+    "body": "<p>Greg Herman-Giddens, of TrustCounsel, has been practicing law for nearly 40 years. As Of Counsel on our team, Greg brings extensive experience, knowledge and creative solutions to complex planning matters. He is a Board Certified Specialist in Estate Planning and Probate Law (NC) and a Certified Financial Planner, serving clients in North Carolina, Florida and New York.</p><p>Known for his empathetic approach and attention to detail, Greg is dedicated to guiding individuals and families through tailored legal, estate and business planning, ensuring their legacies are protected and their wishes honored.</p><p>Greg received a B.A. from the University of North Carolina, a J.D. from Tulane University Law School, and an LL.M. in Estate Planning from the University of Miami School of Law. He is a member of the New York, North Carolina, Florida and Tennessee Bars, is licensed as a Solicitor in England and Wales, and is a full member of the international Society of Trust and Estate Practitioners. He has presented continuing legal education programs locally and nationally, has written numerous articles on estate planning, and often serves as an expert witness in trust and estate litigation.</p>",
+    "credentials": [
+      "Board Certified Specialist, Estate Planning & Probate (NC)",
+      "Certified Financial Planner",
+      "NY · NC · FL · TN Bars",
+      "Solicitor, England & Wales",
+      "STEP member"
+    ]
+  },
+  "approach": {
+    "eyebrow": "How we work",
+    "heading": "Our family legacy firm approach",
+    "cards": [
+      {
+        "title": "Relational & Personalized",
+        "text": "We strive to make every interaction personable and authentic. Before we draft any document, we want to get to know you: your family, your hopes and dreams, your concerns and your goals. We emphasize open, honest communication, transparency, trust and confidentiality, and we explain upfront the costs, what’s included in your plan, and which steps will be needed in the future."
+      },
+      {
+        "title": "Educational & Convenient",
+        "text": "We’re here to educate you, answer your questions and simplify complex estate planning concepts and tools. With our education and counseling you’ll be empowered to make your own decisions for yourself and your family, with guidance at every step for your health, wealth and legacy."
+      },
+      {
+        "title": "Your Vision & Our Guidance",
+        "text": "We welcome individuals and families from all walks of life and backgrounds, and we always treat you with respect and care. We listen with an open mind and heart, and tailor a plan that addresses your unique needs, so you, your family and your community are well prepared."
+      }
+    ]
+  },
+  "virtual": {
+    "eyebrow": "Virtual & in-person",
+    "heading": "A virtual-first law firm that still meets face to face",
+    "image": "/images/wp/2023/08/plan-ahead-1.webp",
+    "imageAlt": "A road sign reading Plan Ahead",
+    "badge": "Secure client portal, 24/7",
+    "body": "<p>In our busy world, and as a mom to young children, I understand the importance of flexibility and convenience. Many people put off estate planning for years because of other commitments (I did too, I must admit!), so I designed a simplified, supportive, virtual planning process.</p><p>You don’t need to leave your home or office. Most of our communication happens by phone and video calls, texts and email, saving you time, travel and stress. You’ll also get a secure online client portal to communicate, exchange documents and sign some of them (a few still need to be signed in person).</p><p>And if you prefer meeting in person, you’re welcome at our offices in Queens and Manhattan, or we can even meet at your home.</p>",
+    "button": "Schedule a 15-minute call or Zoom"
+  },
+  "associations": {
+    "eyebrow": "Memberships & associations",
+    "heading": "Part of New York’s legal community"
+  }
+}

@@ -1,0 +1,478 @@
+# Bartal Law site editor (Sveltia CMS), opened at https://bartallaw.com/admin/
+# Every save is a commit to the `main` branch; Cloudflare then rebuilds the site (about 1–3 minutes).
+
+backend:
+  name: github
+  repo: aryaseen790-collab/bartallaw-redesign
+  branch: main
+  # Sign-in service (Sveltia CMS Additions on Cloudflare): lets Daphne sign in with a username and
+  # password or an email link, without a GitHub account. Uncomment both lines once it is deployed
+  # and put its Worker address in base_url. Until then, sign-in works with a GitHub access token.
+  # auth_type: additions
+  # base_url: https://YOUR-WORKER.workers.dev
+  commit_messages:
+    create: 'Site editor: add {{collection}} “{{slug}}”'
+    update: 'Site editor: update {{collection}} “{{slug}}”'
+    delete: 'Site editor: delete {{collection}} “{{slug}}”'
+    uploadMedia: 'Site editor: upload “{{path}}”'
+    deleteMedia: 'Site editor: delete “{{path}}”'
+
+app_title: Bartal Law · Site Editor
+site_url: https://bartallaw.com
+logo:
+  src: /icon-192.png
+
+# Uploaded pictures go here, converted to WebP and scaled down so pages stay fast.
+media_folder: public/images/uploads
+public_folder: /images/uploads
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+      max_file_size: 15000000
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 2400
+          height: 2400
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  # ───────────────────────────── Pages ─────────────────────────────
+  - name: pages
+    label: Pages & sections
+    label_singular: Page
+    icon: web
+    description: Wording, headlines and pictures on the main pages.
+    files:
+      # ── Homepage ──
+      - name: home
+        label: Homepage
+        icon: home
+        file: src/data/cms/home.json
+        preview_path: /
+        fields:
+          - { name: seoTitle, label: Google title, widget: string, hint: 'The blue headline in Google results and the browser tab. About 50–60 characters.' }
+          - { name: seoDescription, label: Google description, widget: text, hint: 'The grey text under the title in Google results. About 150–160 characters.' }
+          - name: hero
+            label: Hero slider (top of the page)
+            widget: object
+            fields:
+              - { name: tagline, label: Small line above the headline, widget: string, hint: 'Use “ · ” (space, dot, space) to show the small separator dot.' }
+              - name: slides
+                label: Slides
+                label_singular: slide
+                widget: list
+                summary: '{{fields.headline}}'
+                fields:
+                  - { name: tab, label: Tab label (under the slider), widget: string }
+                  - { name: headline, label: Headline, widget: string }
+                  - { name: sub, label: Text under the headline, widget: text }
+                  - { name: image, label: Background photo, widget: image, hint: 'A wide photo, at least 1920 pixels across.' }
+                  - { name: alt, label: Photo description (for accessibility and Google), widget: string }
+                  - { name: focus, label: Photo focus point, widget: string, required: false, default: '50% 50%', hint: 'Which part of the photo stays in view: left–right % then top–bottom %. “50% 50%” is the centre, “80% 30%” is right and near the top.' }
+                  - { name: photoRightOnly, label: Show the photo on the right half only, widget: boolean, default: false, hint: 'Turn on for photos with words or a subject that would sit behind the headline.' }
+          - name: stats
+            label: Stats strip (white cards under the slider)
+            label_singular: card
+            widget: list
+            summary: '{{fields.label}}'
+            hint: 'Five cards fit best on one row.'
+            types:
+              - name: number
+                label: Number (counts up)
+                widget: object
+                summary: '{{fields.number}}{{fields.after}} {{fields.label}}'
+                fields:
+                  - { name: number, label: Number, widget: number, value_type: int }
+                  - { name: after, label: After the number, widget: string, required: false, hint: 'For example “+”.' }
+                  - { name: label, label: Label, widget: string }
+              - name: rating
+                label: Google rating with stars
+                widget: object
+                summary: '5.0 ★★★★★ {{fields.label}}'
+                fields:
+                  - { name: label, label: Label, widget: string, hint: 'The rating itself updates automatically from the reviews.' }
+              - name: icon
+                label: Icon
+                widget: object
+                summary: '{{fields.label}}'
+                fields:
+                  - name: icon
+                    label: Icon
+                    widget: select
+                    options:
+                      - { label: Person, value: person }
+                      - { label: Price tag, value: tag }
+                  - { name: label, label: Label, widget: string }
+              - name: text
+                label: Short text (big letters)
+                widget: object
+                summary: '{{fields.text}} {{fields.label}}'
+                fields:
+                  - { name: text, label: Big text, widget: string }
+                  - { name: label, label: Label, widget: string }
+          - name: audiences
+            label: '“Who we help” section'
+            widget: object
+            fields:
+              - { name: eyebrow, label: Small heading, widget: string }
+              - { name: heading, label: Headline, widget: string }
+              - { name: lead, label: Intro text, widget: text }
+              - name: cards
+                label: Cards
+                label_singular: card
+                widget: list
+                summary: '{{fields.title}}'
+                fields:
+                  - { name: title, label: Title, widget: string }
+                  - { name: text, label: Text, widget: text }
+                  - { name: link, label: Links to, widget: string, hint: 'A page address on the site, for example /guardianship-services/' }
+                  - name: icon
+                    label: Icon
+                    widget: select
+                    options:
+                      - { label: Family, value: family }
+                      - { label: Heart, value: heart }
+                      - { label: Briefcase, value: briefcase }
+                      - { label: Helping hand, value: hand }
+                      - { label: House, value: home }
+                      - { label: Warning, value: alert }
+          - name: services
+            label: '“What we do” section'
+            widget: object
+            fields:
+              - { name: eyebrow, label: Small heading, widget: string }
+              - { name: heading, label: Headline, widget: string }
+              - { name: lead, label: Intro text, widget: text }
+              - { name: button, label: Button text, widget: string }
+              - name: tiers
+                label: Columns
+                label_singular: column
+                widget: list
+                summary: '{{fields.name}}'
+                fields:
+                  - { name: name, label: Title, widget: string }
+                  - { name: blurb, label: Text, widget: text }
+                  - { name: items, label: Bullet points, widget: list, field: { name: item, label: Point, widget: string } }
+          - name: meet
+            label: '“Meet your attorney” section'
+            widget: object
+            fields:
+              - { name: eyebrow, label: Small heading, widget: string }
+              - { name: heading, label: Headline, widget: string }
+              - { name: photo, label: Photo, widget: image }
+              - { name: photoAlt, label: Photo description, widget: string }
+              - { name: badgeNumber, label: Badge 1 number, widget: number, value_type: int }
+              - { name: badgeText, label: Badge 1 text, widget: string }
+              - { name: badge2Bold, label: Badge 2 bold text, widget: string }
+              - { name: badge2Text, label: Badge 2 text, widget: string }
+              - { name: body, label: Text, widget: richtext, format: html, buttons: [bold, italic, link], editor_components: [] }
+              - { name: chips, label: Highlight pills, widget: list, field: { name: chip, label: Pill, widget: string } }
+              - { name: linkText, label: Link text, widget: string }
+          - name: process
+            label: '“Our process” section'
+            widget: object
+            fields:
+              - { name: eyebrow, label: Small heading, widget: string }
+              - { name: heading, label: Headline, widget: string }
+              - { name: lead, label: Intro text, widget: text }
+              - name: steps
+                label: Steps
+                label_singular: step
+                widget: list
+                summary: '{{fields.title}}'
+                fields:
+                  - { name: title, label: Title, widget: string }
+                  - { name: text, label: Text, widget: text }
+          - name: booking
+            label: '“Peace-of-Mind Planning Session” band'
+            widget: object
+            fields:
+              - { name: eyebrow, label: Small heading, widget: string }
+              - { name: heading, label: Headline, widget: string }
+              - { name: intro, label: Intro text, widget: string }
+              - { name: button, label: Button text, widget: string }
+              - name: promises
+                label: Promises
+                label_singular: promise
+                widget: list
+                summary: '{{fields.bold}} {{fields.rest}}'
+                fields:
+                  - { name: bold, label: Bold start, widget: string }
+                  - { name: rest, label: Rest of the sentence, widget: string }
+          - name: articles
+            label: '“News & insights” section'
+            widget: object
+            fields:
+              - { name: eyebrow, label: Small heading, widget: string }
+              - { name: heading, label: Headline, widget: string }
+              - { name: button, label: Button text, widget: string }
+          - name: faq
+            label: '“Frequently asked questions” section'
+            widget: object
+            hint: 'The questions shown here are the ones marked “Show on the homepage” under FAQ.'
+            fields:
+              - { name: eyebrow, label: Small heading, widget: string }
+              - { name: heading, label: Headline, widget: string }
+              - { name: lead, label: Intro text, widget: string }
+              - { name: linkText, label: Link text, widget: string }
+              - { name: askTitle, label: '“Ask Daphne” box title', widget: string }
+              - { name: askText, label: '“Ask Daphne” box text', widget: string }
+
+      # ── About ──
+      - name: about
+        label: About page
+        icon: person
+        file: src/data/cms/about.json
+        preview_path: /about/
+        fields:
+          - { name: seoTitle, label: Google title, widget: string }
+          - { name: seoDescription, label: Google description, widget: text }
+          - name: hero
+            label: Top banner
+            widget: object
+            fields:
+              - { name: eyebrow, label: Small heading, widget: string }
+              - { name: heading, label: Headline, widget: string }
+              - { name: lead, label: Intro text, widget: text }
+              - { name: button, label: Button text, widget: string }
+          - name: intro
+            label: '“Who we are” section'
+            widget: object
+            fields:
+              - { name: eyebrow, label: Small heading, widget: string }
+              - { name: heading, label: Headline, widget: string }
+              - { name: image, label: Picture, widget: image }
+              - { name: imageAlt, label: Picture description, widget: string }
+              - { name: body, label: Text, widget: richtext, format: html, buttons: [bold, italic, link], editor_components: [] }
+          - name: stats
+            label: Numbers band
+            label_singular: number
+            widget: list
+            summary: '{{fields.before}}{{fields.number}}{{fields.after}} {{fields.label}}'
+            fields:
+              - name: type
+                label: Kind
+                widget: select
+                default: number
+                options:
+                  - { label: A number I type, value: number }
+                  - { label: Google rating (updates automatically), value: rating }
+              - { name: before, label: Before the number, widget: string, required: false, hint: 'For example “~”.' }
+              - { name: number, label: Number, widget: number, value_type: int, required: false, hint: 'Not used for the Google rating.' }
+              - { name: after, label: After the number, widget: string, required: false, hint: 'For example “+”.' }
+              - { name: label, label: Label, widget: string, hint: '{count} is replaced with the number of Google reviews.' }
+          - name: daphne
+            label: Daphne’s section
+            widget: object
+            fields:
+              - { name: eyebrow, label: Small heading, widget: string }
+              - { name: heading, label: Headline, widget: string }
+              - { name: photo, label: Photo, widget: image }
+              - { name: intro, label: First line (larger), widget: string }
+              - { name: body, label: Text, widget: richtext, format: html, buttons: [bold, italic, link], editor_components: [] }
+              - { name: factsTitle, label: Fun facts title, widget: string }
+              - name: facts
+                label: Fun facts
+                label_singular: fact
+                widget: list
+                summary: '{{fields.emoji}} {{fields.label}}'
+                fields:
+                  - { name: emoji, label: Emoji, widget: string }
+                  - { name: label, label: Text, widget: string }
+          - name: greg
+            label: Of Counsel section
+            widget: object
+            fields:
+              - { name: eyebrow, label: Small heading, widget: string }
+              - { name: heading, label: Name and titles, widget: string, hint: 'The name before the first comma is shown on the photo card.' }
+              - { name: role, label: Role (on the photo card), widget: string }
+              - { name: photo, label: Photo, widget: image }
+              - { name: body, label: Text, widget: richtext, format: html, buttons: [bold, italic, link], editor_components: [] }
+              - { name: credentials, label: Credential pills, widget: list, field: { name: credential, label: Pill, widget: string } }
+          - name: approach
+            label: '“How we work” section'
+            widget: object
+            fields:
+              - { name: eyebrow, label: Small heading, widget: string }
+              - { name: heading, label: Headline, widget: string }
+              - name: cards
+                label: Cards
+                label_singular: card
+                widget: list
+                summary: '{{fields.title}}'
+                fields:
+                  - { name: title, label: Title, widget: string }
+                  - { name: text, label: Text, widget: text }
+          - name: virtual
+            label: '“Virtual & in-person” section'
+            widget: object
+            fields:
+              - { name: eyebrow, label: Small heading, widget: string }
+              - { name: heading, label: Headline, widget: string }
+              - { name: image, label: Picture, widget: image }
+              - { name: imageAlt, label: Picture description, widget: string }
+              - { name: badge, label: Floating badge text, widget: string }
+              - { name: body, label: Text, widget: richtext, format: html, buttons: [bold, italic, link], editor_components: [] }
+              - { name: button, label: Button text, widget: string }
+          - name: associations
+            label: Memberships section
+            widget: object
+            fields:
+              - { name: eyebrow, label: Small heading, widget: string }
+              - { name: heading, label: Headline, widget: string }
+
+      # ── FAQ ──
+      - name: faq
+        label: FAQ
+        icon: quiz
+        file: src/data/cms/faq.json
+        preview_path: /faq/
+        fields:
+          - name: items
+            label: Questions
+            label_singular: question
+            widget: list
+            summary: '{{fields.question}}'
+            fields:
+              - { name: question, label: Question, widget: string }
+              - { name: featured, label: Show on the homepage, widget: boolean, default: false }
+              - { name: answer, label: Answer, widget: richtext, format: html, buttons: [bold, italic, link, bulleted-list, numbered-list], editor_components: [] }
+
+      # ── Promo pop-up ──
+      - name: promo
+        label: Promo pop-up
+        icon: campaign
+        file: src/data/cms/promo.json
+        fields:
+          - { name: enabled, label: Show the pop-up, widget: boolean, default: true }
+          - { name: delaySeconds, label: Seconds before it appears, widget: number, value_type: int, min: 0, max: 120, default: 6 }
+          - { name: pill, label: Green-dot line at the top, widget: string }
+          - { name: heading, label: Headline, widget: string }
+          - { name: headingHighlight, label: Headline ending (in colour), widget: string, required: false }
+          - { name: text, label: Text, widget: text }
+          - { name: points, label: Tick points, widget: list, field: { name: point, label: Point, widget: string } }
+          - { name: button, label: Button text, widget: string }
+          - { name: dismiss, label: '“No thanks” link text', widget: string }
+          - { name: photo, label: Photo, widget: image }
+          - { name: name, label: Name under the photo, widget: string }
+          - { name: credential, label: Title under the name, widget: string }
+          - { name: experience, label: Line under the title, widget: string }
+
+      # ── Business details ──
+      - name: business
+        label: Business details
+        icon: business
+        file: src/data/cms/business.json
+        fields:
+          - { name: name, label: Firm name, widget: string, hint: 'These details appear in the header, footer, contact page and Google’s business information.' }
+          - { name: legalName, label: Legal name, widget: string }
+          - { name: tagline, label: Tagline, widget: string }
+          - { name: phone, label: Phone number, widget: string, hint: 'Written as people should see it, for example +1 718 475 2115.' }
+          - { name: email, label: Email address, widget: string }
+          - { name: instagram, label: Instagram link, widget: string }
+          - { name: facebook, label: Facebook link, widget: string }
+          - name: offices
+            label: Offices
+            label_singular: office
+            widget: list
+            summary: '{{fields.name}}'
+            fields:
+              - { name: name, label: Office name, widget: string }
+              - { name: street, label: Street and suite, widget: string }
+              - { name: city, label: City, widget: string }
+              - { name: region, label: State, widget: string }
+              - { name: postal, label: ZIP code, widget: string }
+              - { name: note, label: Note, widget: string, required: false, hint: 'For example “By appointment”.' }
+          - { name: credentials, label: Credentials list, widget: list, field: { name: credential, label: Credential, widget: string } }
+          - { name: areaServed, label: States served (for Google), widget: list, field: { name: state, label: State, widget: string } }
+
+  # ───────────────────────────── Articles ─────────────────────────────
+  - name: posts
+    label: Articles
+    label_singular: article
+    icon: article
+    description: Blog posts in News & Links. The file name becomes the web address.
+    folder: src/content/posts
+    extension: md
+    format: frontmatter
+    slug: '{{title}}'
+    preview_path: /{{slug}}/
+    summary: '{{title}} · {{date | date("MMM D, YYYY")}}'
+    sortable_fields: { fields: [date, title], default: { field: date, direction: descending } }
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: description, label: Summary (Google and article cards), widget: text, hint: 'One or two sentences, about 150–160 characters.' }
+      - { name: date, label: Date, widget: datetime, format: YYYY-MM-DD, time_format: false, default: '{{now}}' }
+      - { name: image, label: Main picture, widget: image }
+      - { name: imageAlt, label: Picture description, widget: string }
+      - { name: readingMinutes, label: Minutes to read, widget: number, value_type: int, min: 1, default: 4, hint: 'About 1 minute per 200 words.' }
+      - { name: body, label: Article, widget: richtext, format: html }
+
+  # ───────────────────────────── Service pages ─────────────────────────────
+  - name: services
+    label: Service pages
+    label_singular: service page
+    icon: gavel
+    description: The nine service pages. Each page is a list of sections; the section kind decides its layout.
+    folder: src/content/services
+    extension: json
+    format: json
+    identifier_field: title
+    create: false
+    delete: false
+    preview_path: /{{fields.slug}}/
+    fields:
+      - { name: slug, label: Web address, widget: string, readonly: true }
+      - { name: title, label: Page title, widget: string }
+      - { name: description, label: Google description, widget: text }
+      - name: sections
+        label: Sections
+        label_singular: section
+        widget: list
+        summary: '{{fields.heading}}'
+        fields:
+          - name: kind
+            label: Layout
+            widget: select
+            default: content
+            options:
+              - { label: Text and pictures, value: content }
+              - { label: Questions and answers, value: faq }
+              - { label: Reviews, value: reviews }
+              - { label: Locations, value: location }
+              - { label: Related articles, value: insights }
+          - { name: heading, label: Headline, widget: string }
+          - { name: lead, label: Text, widget: richtext, format: html, required: false }
+          - name: items
+            label: Sub-sections / questions
+            label_singular: item
+            widget: list
+            required: false
+            summary: '{{fields.title}}{{fields.q}}'
+            fields:
+              - { name: title, label: Sub-heading, widget: string, required: false }
+              - { name: html, label: Text, widget: richtext, format: html, required: false }
+              - { name: q, label: Question (Q&A sections), widget: string, required: false }
+              - { name: a, label: Answer (Q&A sections), widget: richtext, format: html, required: false }
+          - name: images
+            label: Pictures
+            label_singular: picture
+            widget: list
+            required: false
+            fields:
+              - { name: src, label: Picture, widget: image }
+              - { name: alt, label: Picture description, widget: string }
+          - name: links
+            label: Buttons
+            label_singular: button
+            widget: list
+            required: false
+            fields:
+              - { name: label, label: Button text, widget: string }
+              - { name: href, label: Links to, widget: string }

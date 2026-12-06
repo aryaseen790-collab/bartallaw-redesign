@@ -67,9 +67,9 @@ readingMinutes: 9
  <p>This guide has a lot of information regarding an LLC in a trust, and while we have done our best to provide as much as possible, every circumstance is different. Before you decide to pursue the option of putting your LLC in a trust, you should speak to an estate planning attorney and a tax advisor who specialize in your specific situation, as they will help you understand the best strategies to avoid traps and maximize your situation.</p>
  <h3>Get a discounted Peace of Mind Session</h3>
 <p><a href="/estate-planning-services-in-new-york/">BOOK A PEACE OF MIND PLANNING SESSION</a> — now available at a discounted rate exclusively through Bartal Law NYC.</p>
-<a href="/estate-planning-services-in-new-york/" class="btn btn--dark">Schedule your consultation today</a>    <p>Understand How LLCs in Trusts Enhance Estate Planning</p>
-  <a href="/new-york-testamentary-trusts-the-essentials/" class="btn btn--dark">LEARN MORE ABOUT LLCs IN TRUSTS</a>    <p>Discover how a Power of Attorney can protect your interests and assist in estate planning.</p>
-  <a href="/estate-planning-for-business-why-it-is-crucial-for-your-success/" class="btn btn--dark">LEARN MORE ABOUT POWER OF ATTORNEY</a>    <p>Understand why estate planning is crucial for business owners and how it secures your legacy.</p>
-  <a href="/estate-planning-for-business-why-it-is-crucial-for-your-success/" class="btn btn--dark">LEARN MORE ABOUT ESTATE PLANNING FOR BUSINESSES</a>    <p>Find out how trusts can help you avoid the costly and time-consuming probate process.</p>
-  <a href="/steps-to-complete-probate-process/" class="btn btn--dark">LEARN MORE ABOUT AVOIDING PROBATE</a>    <p>Learn how to secure your digital assets and create a plan for your online legacy.</p>
-  <a href="/why-you-need-a-digital-estate-plan/" class="btn btn--dark">LEARN MORE ABOUT DIGITAL ESTATE PLANNING</a>
+<p><a href="/estate-planning-services-in-new-york/">Schedule your consultation today</a></p>    <p>Understand How LLCs in Trusts Enhance Estate Planning</p>
+  <p><a href="/new-york-testamentary-trusts-the-essentials/">LEARN MORE ABOUT LLCs IN TRUSTS</a></p>    <p>Discover how a Power of Attorney can protect your interests and assist in estate planning.</p>
+  <p><a href="/estate-planning-for-business-why-it-is-crucial-for-your-success/">LEARN MORE ABOUT POWER OF ATTORNEY</a></p>    <p>Understand why estate planning is crucial for business owners and how it secures your legacy.</p>
+  <p><a href="/estate-planning-for-business-why-it-is-crucial-for-your-success/">LEARN MORE ABOUT ESTATE PLANNING FOR BUSINESSES</a></p>    <p>Find out how trusts can help you avoid the costly and time-consuming probate process.</p>
+  <p><a href="/steps-to-complete-probate-process/">LEARN MORE ABOUT AVOIDING PROBATE</a></p>    <p>Learn how to secure your digital assets and create a plan for your online legacy.</p>
+  <p><a href="/why-you-need-a-digital-estate-plan/">LEARN MORE ABOUT DIGITAL ESTATE PLANNING</a></p>

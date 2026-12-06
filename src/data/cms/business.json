@@ -1,0 +1,40 @@
+{
+  "name": "Bartal Law Life & Legacy",
+  "legalName": "Bartal Law P.C.",
+  "tagline": "Life & Legacy",
+  "phone": "+1 718 475 2115",
+  "email": "support@bartallaw.com",
+  "instagram": "https://www.instagram.com/bartal_law/",
+  "facebook": "https://www.facebook.com/profile.php?id=100095697904985",
+  "offices": [
+    {
+      "name": "Queens / Long Island Office",
+      "street": "61-43 186th St., Suite 465",
+      "city": "Fresh Meadows",
+      "region": "NY",
+      "postal": "11365",
+      "note": ""
+    },
+    {
+      "name": "Manhattan / NYC Office",
+      "street": "43 West 43rd St., Suite 437",
+      "city": "New York",
+      "region": "NY",
+      "postal": "10036",
+      "note": "By appointment"
+    }
+  ],
+  "credentials": [
+    "20+ years of service",
+    "Tax LL.M.",
+    "Flat fees, no surprises",
+    "Admitted in NY, CA & D.C."
+  ],
+  "areaServed": [
+    "New York",
+    "New Jersey",
+    "California",
+    "North Carolina",
+    "Florida"
+  ]
+}

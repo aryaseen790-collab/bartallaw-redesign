@@ -71,4 +71,4 @@ Learn More</a>   <p>Trusts come in various forms, from revocable and irrevocable
  <p>Are you ready to safeguard your assets and ensure your financial legacy remains intact? Our team specializes in estate planning and creating tailored inheritance trust fund solutions that offer protection and peace of mind. Through our <a href="/book-a-session/">Peace of Mind Planning Session</a>, we’ll guide you through the process, answer all your questions, and craft a strategy that fits your unique needs. This session, normally priced at $450, is available at a discounted rate of $300 when you mention this article. Take the first step toward securing your future—contact us today!</p>
  <h3>Get a discounted Peace of Mind Session</h3>
 <p>Book a Peace of Mind Planning Session for a limited-time discounted rate of $350 when you mention this blog post.</p>
-<a href="/estate-planning-services-in-new-york/" class="btn btn--dark">Schedule your consultation today</a>
+<p><a href="/estate-planning-services-in-new-york/">Schedule your consultation today</a></p>

@@ -61,4 +61,4 @@ readingMinutes: 6
  <p><strong>Schedule an initial consultation with us today</strong>, and take the first step towards securing a brighter tomorrow for yourself and your family. Your legacy matters, and we’re here to help protect it.</p>
  <h3>Get a discounted Peace of Mind Session</h3>
 <p>Book a Peace of Mind Planning Session with a Spring Discount applied, when you mention this blog post.</p>
-<a href="/estate-planning-services-in-new-york/" class="btn btn--dark">Schedule your consultation today</a>
+<p><a href="/estate-planning-services-in-new-york/">Schedule your consultation today</a></p>

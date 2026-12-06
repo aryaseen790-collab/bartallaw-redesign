@@ -58,4 +58,4 @@ readingMinutes: 6
  <p>At Bartal Law, we specialize in guiding clients through the complexities of estate planning, helping you understand the distinctions between different POA options, and ensuring that your wishes are legally protected. Contact us today to schedule a consultation and take the first step toward securing your future.</p>
  <h3>Get a discounted Peace of Mind Session</h3>
 <p>Book a Peace of Mind Planning Session for a limited-time discounted rate of $350 when you mention this blog post.</p>
-<a href="/estate-planning-services-in-new-york/" class="btn btn--dark">Schedule your consultation today</a>
+<p><a href="/estate-planning-services-in-new-york/">Schedule your consultation today</a></p>

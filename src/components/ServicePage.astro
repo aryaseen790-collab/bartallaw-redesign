@@ -9,12 +9,20 @@ import Offices from './Offices.astro';
 import CtaBand from './CtaBand.astro';
 import PostCard from './PostCard.astro';
 import { site, services } from '../data/site';
+import { editorHtmlToSite } from '../lib/editor-html';
 import { googleProfile } from '../data/reviews';
 import { getPosts, related } from '../lib/posts';
 
 interface Props { entry: CollectionEntry<'services'> }
 const { entry } = Astro.props;
-const { slug, description, sections } = entry.data;
+const { slug, description } = entry.data;
+// Text saved by the site editor uses plain HTML; turn its conventions (a link on its own line = button) into site markup.
+const fix = (h?: string) => (h ? editorHtmlToSite(h) : h);
+const sections = entry.data.sections.map((sec) => ({
+  ...sec,
+  lead: fix(sec.lead),
+  items: sec.items?.map((it) => ({ ...it, html: fix(it.html), a: fix(it.a) })),
+}));
 const meta = services.find((s) => s.href === `/${slug}/`)!;
 
 // --- Pull the hero and the closing call-to-action out of the section list ---
@@ -122,8 +130,8 @@ const others = services.filter((s) => s.href !== meta.href);
           </section></>
         );
 
-        const BTN_RE = /<a\b[^>]*class="[^"]*\bbtn\b[^"]*"[^>]*>[\s\S]*?<\/a>/g;
-        const areaBtns = isAreas(s) ? s.items!.flatMap((it) => it.html.match(BTN_RE) ?? []) : [];
+        const BTN_RE = /(?:<p class="post-btn">)?<a\b[^>]*class="[^"]*\bbtn\b[^"]*"[^>]*>[\s\S]*?<\/a>(?:<\/p>)?/g;
+        const areaBtns = isAreas(s) ? s.items!.flatMap((it) => (it.html.match(BTN_RE) ?? []).map((b) => b.replace(/<\/?p\b[^>]*>/g, ""))) : [];
         if (isAreas(s)) return (
           <>{strip}<section class="sx" id={id} aria-labelledby={`${id}-h`}>
             <div class="container">
@@ -313,6 +321,9 @@ const others = services.filter((s) => s.href !== meta.href);
   .media__text { align-self: center; }
   .media__points { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.75rem; }
   .media__points :global(.btn) { margin-top: 1rem; }
+  /* Buttons written in the site editor arrive wrapped in a paragraph: keep the original spacing. */
+  .prose :global(p.post-btn) { margin-top: 0; }
+  .prose :global(p.post-btn > .btn) { margin-top: 1.1em; }
   .media__points .point { margin: 0; }
   .media__img { margin: 0; min-height: 340px; border-radius: 24px; overflow: hidden; box-shadow: 18px 18px 0 -2px var(--turquoise-tint), 0 30px 60px -40px rgba(8,40,52,.6); }
   .media__img img { width: 100%; height: 100%; object-fit: cover; }

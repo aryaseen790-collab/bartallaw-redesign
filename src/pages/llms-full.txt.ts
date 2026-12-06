@@ -22,7 +22,7 @@ export const GET: APIRoute = async ({ site }) => {
     return `# ${s.data.title}\n\nURL: ${url(`/${s.data.slug}/`)}\n\n${s.data.description}\n\n${parts.join('\n\n')}`;
   });
 
-  const faqText = faqs.map((f) => `## ${f.q}\n\n${f.a.map((p) => Array.isArray(p) ? p.map((x) => `- ${toText(x, base)}`).join('\n') : toText(p, base)).join('\n\n')}`);
+  const faqText = faqs.map((f) => `## ${f.q}\n\n${toText(f.a, base)}`);
 
   const postText = posts.map((p) => `# ${p.data.title}\n\nURL: ${url(`/${p.id}/`)}\nPublished: ${p.data.date.toISOString().slice(0, 10)}\n\n${toText(p.body ?? '', base)}`);
 

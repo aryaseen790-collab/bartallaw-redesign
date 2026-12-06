@@ -7,9 +7,8 @@ imageAlt: "A Guide to Updating Your Will and Trust"
 readingMinutes: 2
 ---
 
-<figure><blockquote><p><strong>Life happens. Plans change. Children arrive, relationships evolve, and that perfectly crafted <a href="https://www.instagram.com/p/C4npnaPOLfG/" target="_blank" rel="noopener">WILL</a> you wrote years ago might feel as dusty as an attic heirloom.</strong></p>
+<blockquote><p><strong>Life happens. Plans change. Children arrive, relationships evolve, and that perfectly crafted <a href="https://www.instagram.com/p/C4npnaPOLfG/" target="_blank" rel="noopener">WILL</a> you wrote years ago might feel as dusty as an attic heirloom.</strong></p>
 </blockquote>
-</figure>
  <p><strong>So when should you consider giving your will a facelift? Here are times to note for a Revisit with your Estate Plan: </strong></p>
  <p>● <strong>Major life changes</strong>: Marriage, divorce, new children, or losing a beneficiary are all strong signals it’s time to revisit your will, and or Trust. These milestones can significantly impact your wishes for the distribution of your assets and guardianship arrangements for your children.</p>
  <p>●<strong>Shifting assets</strong>: <strong><em>Have you acquired a new property or valuable investment?</em> </strong>It’s time to update your list of beneficiaries and ensure everything aligns with your current wishes that you want to include in your will. Failure to include new assets in your will or properly fund these new assets into your Trust can lead to disputes and unintended consequences for your loved ones.</p>

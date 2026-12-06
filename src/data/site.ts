@@ -1,13 +1,16 @@
 // Single source of truth for firm details, links and repeated content.
-// Edit here and every page that uses it updates.
+// Wording that the firm edits itself (at /admin) lives in src/data/cms/*.json; this file wires it in.
+import business from './cms/business.json';
+import home from './cms/home.json';
 
 export const site = {
-  name: 'Bartal Law Life & Legacy',
-  legalName: 'Bartal Law P.C.',
-  tagline: 'Life & Legacy',
-  phone: '+1 718 475 2115',
-  phoneHref: 'tel:+17184752115',
-  email: 'support@bartallaw.com',
+  name: business.name,
+  legalName: business.legalName,
+  tagline: business.tagline,
+  phone: business.phone,
+  phoneHref: 'tel:' + business.phone.replace(/[^\d+]/g, ''),
+  email: business.email,
+  areaServed: business.areaServed,
   // Calendly is offered only AFTER someone has sent the site's own request form (on /thank-you/),
   // with their details and lead source passed along, so every booking is still traceable.
   bookingUrl: 'https://calendly.com/bartallaw/peace-of-mind-planning-session',
@@ -26,29 +29,13 @@ export const site = {
     formspreeEndpoint: '',
   },
   social: {
-    instagram: 'https://www.instagram.com/bartal_law/',
-    facebook: 'https://www.facebook.com/profile.php?id=100095697904985',
+    instagram: business.instagram,
+    facebook: business.facebook,
   },
-  offices: [
-    {
-      name: 'Queens / Long Island Office',
-      street: '61-43 186th St., Suite 465',
-      city: 'Fresh Meadows',
-      region: 'NY',
-      postal: '11365',
-      note: '',
-      maps: 'https://www.google.com/maps/search/?api=1&query=61-43+186th+St+Suite+465+Fresh+Meadows+NY+11365',
-    },
-    {
-      name: 'Manhattan / NYC Office',
-      street: '43 West 43rd St., Suite 437',
-      city: 'New York',
-      region: 'NY',
-      postal: '10036',
-      note: 'By appointment',
-      maps: 'https://www.google.com/maps/search/?api=1&query=43+West+43rd+St+Suite+437+New+York+NY+10036',
-    },
-  ],
+  offices: business.offices.map((o) => ({
+    ...o,
+    maps: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${o.street} ${o.city} ${o.region} ${o.postal}`),
+  })),
 };
 
 // Service pages. Their text lives in src/content/services/<slug>.json (migrated from WordPress).
@@ -73,55 +60,12 @@ export const nav = [
   { label: 'Contact Us', href: '/contact-us/' },
 ];
 
-export const credentials = [
-  '20+ years of service',
-  'Tax LL.M.',
-  'Flat fees, no surprises',
-  'Admitted in NY, CA & D.C.',
-];
+export const credentials = business.credentials;
 
-export const audiences = [
-  { title: 'New parents and growing families', text: 'Name guardians and protect your children’s inheritance.', href: '/wills-and-trusts-services-in-new-york/', icon: 'family' },
-  { title: 'Blended families', text: 'Make sure everyone you love is provided for, the way you intend.', href: '/estate-planning-services-in-new-york/', icon: 'heart' },
-  { title: 'Business owners', text: 'Plan succession so your business outlasts you.', href: '/business-succession-planning/', icon: 'briefcase' },
-  { title: 'Special-needs families', text: 'Provide support without risking government benefits.', href: '/estate-planning-services-in-new-york/', icon: 'hand' },
-  { title: 'Caring for aging parents', text: 'Medicaid planning, powers of attorney and healthcare proxies.', href: '/medicaid-planning-services/', icon: 'home' },
-  { title: 'Facing an emergency', text: 'Urgent directives and guardianship when time matters.', href: '/guardianship-services/', icon: 'alert' },
-];
-
-export const tiers = [
-  {
-    name: 'Emergencies',
-    blurb: 'The documents that protect you and your family if something happens tomorrow.',
-    items: ['Powers of Attorney', 'Advance Healthcare Directives', 'HIPAA Authorization', 'Temporary Guardianship Designations', 'Household Emergency Binder'],
-  },
-  {
-    name: 'Planning',
-    blurb: 'A complete plan for your assets, your children and your future care.',
-    items: ['Wills', 'Trusts', 'Guardianship Designations', 'Children Protection Planning', 'Pet Trust', 'Special Needs Planning', 'Medicaid Planning', 'Asset Transfers', 'Business Succession Planning', 'Digital Asset Management', 'Probate / Administration'],
-  },
-  {
-    name: 'Legacy',
-    blurb: 'Pass on more than money: your values, your stories and your generosity.',
-    items: ['Sharing Values and Dreams', 'Charitable Gift Giving', 'Irrevocable Trusts', 'Building Generational Wealth and Legacy', 'Video, Audio, or Written Messages', 'And more…'],
-  },
-];
-
-export const process = [
-  { title: 'Peace-of-Mind Planning Session', text: 'We meet via Zoom or phone to hear your needs, explain your options and discuss our flat fees, so you can make informed decisions.' },
-  { title: 'Design Meeting', text: 'We dive into your family and asset details in a virtual working session and design a tailored, comprehensive estate plan.' },
-  { title: 'Review Meeting', text: 'Before anything is finalized, we review the plan together for any last revisions.' },
-  { title: 'Signing Ceremony', text: 'You sign with a notary and witnesses, then receive your official documents in a binder to keep somewhere safe.' },
-  { title: 'Ongoing Maintenance & Advice', text: 'A complimentary review every 1–3 years, plus guidance and support through every stage of life.' },
-];
-
-export const sessionPromises = [
-  { lead: 'I will answer all of your questions', rest: 'and listen as you share your goals, concerns and objectives.' },
-  { lead: 'I’ll map out your options,', rest: 'including a will versus a trust, so you can decide what’s best for your family.' },
-  { lead: 'I’ll review our process and flat-fee pricing', rest: 'so you know exactly what your investment will be and how long it will take.' },
-  { lead: 'If we’re a good fit,', rest: 'we’ll discuss next steps. And if not, that’s fine too!' },
-  { lead: 'Either way, you’ll leave clearer than ever', rest: 'about what you really need (and really don’t need) to protect your family.' },
-];
+export const audiences = home.audiences.cards.map((c) => ({ ...c, href: c.link }));
+export const tiers = home.services.tiers;
+export const process = home.process.steps;
+export const sessionPromises = home.booking.promises.map((p) => ({ lead: p.bold, rest: p.rest }));
 
 export const associations = [
   { name: 'Suffolk County Bar Association', file: 'suffolk-county-bar.webp' },

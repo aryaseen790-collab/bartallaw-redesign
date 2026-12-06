@@ -20,4 +20,4 @@ readingMinutes: 2
   <p>Consulting with <a href="/">Bartal Law Life &amp; Legacy Planning Firm</a> can provide valuable guidance and assistance in navigating these complex legal matters, ensuring that individuals receive the support they need while preserving their independence and dignity.</p>
  <p><strong>Ready to discuss your estate planning needs? <a href="/book-a-session/">Contact Bartal Law Life &amp; Legacy Planning Firm</a> today for personalized guidance and support. Your financial future and well-being matter to us.</strong></p>
  <p><strong>Take advantage of our offer for a 15-minute free consultation to start planning your financial future with confidence. Your well-being matters to us!</strong></p>
-  <figure><a href="/book-a-session/"><img src="/images/wp/2024/03/Book-Now--1024x256.jpg" alt="" width="1024" height="256" loading="lazy" decoding="async" /></a></figure>
+  <p><a href="/book-a-session/"><img src="/images/wp/2024/03/Book-Now--1024x256.jpg" alt="" width="1024" height="256" loading="lazy" decoding="async" /></a></p>

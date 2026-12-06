@@ -24,7 +24,7 @@ readingMinutes: 5
    5<h3>Distribute Assets and Close the Estate</h3>
 <p>Once an inventory is filed with the court, a hearing will be scheduled in order to ascertain who should receive what portion of the estate. This hearing, known as an Heirship Hearing, is determined according to state law or in cases without wills, default rules set by courts. Any heirs who dispute its results can appeal them directly before higher courts for review.</p>
      <h2>How to initiate the probate process?</h2>
-  <figure><img src="/images/wp/2025/06/Protected-estate.webp" alt="Protected estate with locked front gate" width="1472" height="832" loading="lazy" decoding="async" /></figure>
+  <p><img src="/images/wp/2025/06/Protected-estate.webp" alt="Protected estate with locked front gate" width="1472" height="832" loading="lazy" decoding="async" /></p>
   <p>Here courts ascertain that a testament from a deceased individual indeed reflect their actual desires. They may ask for some form of attendance verification with affidavits coming from witnesses before looking into documents submitted on behalf of estate like tax returns alongside wills filed.</p>
  <p>Probate. Once a will has been verified and an executor is appointed, probate can commence. The executor undertakes to appraise all the assets of the estate which include all real property as well as personal items belonging to the deceased. He/She will also inform creditors that consider themselves owed money from the estate that has not yet been paid to them within a reasonable period of time; at that point, the estate is allowed to pay these claims based on local statutes.</p>
  <p>The executor then processes any claims submitted and thereafter proceeds to allocate the estates resources accordingly. Typically allocation will involve distribution to those enumerated on record as beneficiaries in either a testament or trust agreement; depending on how sizeable their estates are, they may choose to liquidate some non-heir assets for gain.</p>
@@ -43,4 +43,4 @@ readingMinutes: 5
  <p><a href="/contact-us/">Contact Us</a> Now or call <strong><a href="tel:+17184752115">+1-718-475-2115</a></strong> to schedule your session.</p>
  <h3>Get a discounted Peace of Mind Session</h3>
 <p><a href="/estate-planning-services-in-new-york/">BOOK A PEACE OF MIND PLANNING SESSION</a> — now available at a discounted rate exclusively through Bartal Law NYC.</p>
-<a href="/estate-planning-services-in-new-york/" class="btn btn--dark">Schedule your consultation today</a>
+<p><a href="/estate-planning-services-in-new-york/">Schedule your consultation today</a></p>

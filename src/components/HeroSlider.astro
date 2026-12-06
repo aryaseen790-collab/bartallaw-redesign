@@ -2,37 +2,20 @@
 // Full-bleed hero slider: crossfading photos with a slow zoom, word-by-word headline reveal,
 // progress tabs, pause control, swipe and keyboard support. Respects reduced-motion settings.
 import { site } from '../data/site';
+import home from '../data/cms/home.json';
 
-const slides = [
-  {
-    tab: 'An everlasting gift',
-    headline: 'An everlasting gift for the people you love.',
-    sub: 'Wills, trusts and complete estate plans for New York families, at flat fees.',
-    img: '/images/hero/slide-1.webp',
-    alt: 'A family meeting with their estate planning attorney',
-    pos: '78% 30%',
-    drift: '-2%, 1%',
-  },
-  {
-    tab: 'Life & legacy',
-    headline: 'Pass on more than assets.',
-    sub: 'Your values, your stories and your generosity, carried forward for generations.',
-    img: '/images/hero/slide-2.webp',
-    alt: 'Hands of a family together holding a small tree growing from coins',
-    pos: '60% 50%',
-    drift: '2%, -1%',
-  },
-  {
-    tab: 'Plan ahead',
-    headline: 'Your future self will thank you.',
-    sub: 'One 60-minute session on Zoom. Leave knowing exactly what your family needs.',
-    img: '/images/hero/slide-3.webp',
-    alt: 'A green road sign reading Plan Ahead against a blue sky',
-    pos: '50% 60%',
-    drift: '-1.5%, -1.5%',
-    side: true,
-  },
-];
+// Slides are edited at /admin (Homepage > Hero slider).
+const slides = home.hero.slides.map((s, i) => ({
+  tab: s.tab,
+  headline: s.headline,
+  sub: s.sub,
+  img: s.image,
+  alt: s.alt,
+  pos: s.focus || '50% 50%',
+  drift: ['-2%, 1%', '2%, -1%', '-1.5%, -1.5%'][i % 3],
+  side: !!s.photoRightOnly,
+}));
+const [tagMain, ...tagRest] = home.hero.tagline.split(' · ');
 const DURATION = 7000;
 ---
 <section
@@ -63,7 +46,7 @@ const DURATION = 7000;
   <div class="container hs__inner">
     <h1 class="hs__title">
       <span class="hs__title-mark"></span>
-      Bartal Law <span class="hs__title-sep">·</span> NYC Estate Planning Attorney
+      {tagMain}{tagRest.length > 0 && <> <span class="hs__title-sep">·</span> {tagRest.join(' · ')}</>}
     </h1>
 
     <div class="hs__copy" aria-live="off" data-live>

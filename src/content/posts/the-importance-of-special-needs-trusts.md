@@ -31,7 +31,6 @@ readingMinutes: 2
    <p>✦ They can help you navigate complex legal requirements and ensure that your SNT complies with relevant laws and regulations.</p>
        <p><strong>Conclusion</strong>: Incorporating a <em><strong>Special Needs Trust into your estate plan is a proactive and compassionate decision that can provide invaluable support and protection for your loved one with special needs. </strong></em></p>
    <p>By securing their financial future and preserving eligibility for government benefits, an SNT offers peace of mind for you and essential stability for them. Take the necessary steps today to ensure a brighter tomorrow for your family.</p>
-   <figure> <blockquote> <p>Ready to secure your loved one’s financial future? <br />Consult with a specialized attorney today to start planning for their long-term well-being. <br />Don’t wait – take action now for peace of mind tomorrow.</p>
+   <blockquote> <p>Ready to secure your loved one’s financial future? <br />Consult with a specialized attorney today to start planning for their long-term well-being. <br />Don’t wait – take action now for peace of mind tomorrow.</p>
  <p><strong><a href="/book-a-session/">bOOK HERE</a></strong></p>
  </blockquote>
- </figure>

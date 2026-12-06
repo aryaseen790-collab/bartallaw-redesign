@@ -8,14 +8,14 @@ readingMinutes: 5
 ---
 
 <p>Even after the legalization of same-sex marriage in the U.S., LGBTQ+ couples continue to face unique legal and financial planning challenges, particularly when it comes to lgbtq estate planning. Whether you’re married, in a long-term partnership, or somewhere in between, having a clear, legally binding estate plan in place is essential to protect your partner, your assets, and your future.</p>
-      <figure><img src="/images/wp/2025/05/Estate-planner-holding-legal-documents-or-an-office-desk-1024x579.webp" alt="" width="1024" height="579" loading="lazy" decoding="async" /></figure>
+      <p><img src="/images/wp/2025/05/Estate-planner-holding-legal-documents-or-an-office-desk-1024x579.webp" alt="" width="1024" height="579" loading="lazy" decoding="async" /></p>
    <p>In this article, we’ll walk through why estate planning for lgbtq+ families is so important, the legal tools you need, and how to avoid common pitfalls that could leave your loved ones vulnerable.</p>
      <h2>Why Estate Planning Is Crucial for Same-Sex Couples</h2>
  <p>While federal and state laws have improved over the years, assumptions can still leave your partner unprotected, especially if you’re unmarried or have complicated family dynamics. Without a proper estate plan, the following could happen:</p>
   <ul> <li>Your assets may be distributed according to state intestacy laws, not your wishes.</li>  <li>Your partner may not automatically have legal rights to your property.</li>  <li>Hospital visitation, medical decisions, and financial authority could be denied.</li>  <li>Inheritance disputes with biological family members are more likely.</li> </ul>
  <p>A lgbtq estate planning strategy ensures that your wishes are honored and your partner is protected, no matter your marital status. For estate planning for lgbtq+ families, it’s crucial to be proactive in safeguarding both your assets and your partner’s rights.</p>
    <h2>Key Estate Planning Tools for LGBTQ+ Couples</h2>
- <figure><img src="/images/wp/2025/06/LGBTQ-couple-signing-legal-documents.webp" alt="LGBTQ couple signing legal documents" width="870" height="580" loading="lazy" decoding="async" /></figure>
+ <p><img src="/images/wp/2025/06/LGBTQ-couple-signing-legal-documents.webp" alt="LGBTQ couple signing legal documents" width="870" height="580" loading="lazy" decoding="async" /></p>
  <p>Here are the most important estate planning documents and strategies for same-sex couples:</p>
   1<h3>Last Will and Testament</h3>
 <p>A will allows you to name your beneficiaries (including your spouse or partner), designate guardians for minor children, and nominate an executor to carry out your wishes. Without a will, your assets could go to estranged family members instead of your partner, leaving them vulnerable.</p>
@@ -51,4 +51,4 @@ readingMinutes: 5
  <p>We specialize in helping <strong>LGBTQ+ individuals</strong> and couples create estate plans that provide clarity, security, and confidence for the future. Book your Peace of Mind Planning Session today and take the first step toward protecting what matters most.</p>
  <h3>Get a discounted Peace of Mind Session</h3>
 <p>Book a Peace of Mind Planning Session for a limited-time discounted rate when you mention this blog post.</p>
-<a href="/estate-planning-services-in-new-york/" class="btn btn--dark">Schedule your consultation today</a>
+<p><a href="/estate-planning-services-in-new-york/">Schedule your consultation today</a></p>

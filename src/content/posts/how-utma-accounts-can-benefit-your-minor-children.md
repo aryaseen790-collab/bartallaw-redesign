@@ -48,4 +48,4 @@ readingMinutes: 3
  <h2>Secure Your Child’s Financial Future with Confidence</h2>
  <p>Are you ready to ensure your child’s financial security and make informed decisions about UTMA accounts? Through our <a href="/book-a-session/">Peace of Mind Planning Session</a>, we’ll help you navigate the complexities of UTMA accounts, address your unique concerns, and develop a personalized strategy to meet your goals.</p>
  <p>This session, typically $450, is now available at a discounted rate of $300 when you mention this article. Take the first step toward protecting your assets and planning for your child’s future—contact us today!</p>
-  <a href="/book-a-session/" class="btn btn--dark"><strong>Book your discounted consultation session now!</strong></a>
+  <p><a href="/book-a-session/"><strong>Book your discounted consultation session now!</strong></a></p>

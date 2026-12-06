@@ -8,14 +8,14 @@ readingMinutes: 7
 ---
 
 <p>When most people think of estate planning, they picture wills, trusts, and dividing up physical assets like homes, jewelry, or family heirlooms. But in today’s world, there’s one important piece of your legacy that often gets overlooked: your digital life.</p>
-      <figure><img src="/images/wp/2025/05/Estate-planner-holding-legal-documents-or-an-office-desk-1024x579.webp" alt="" width="1024" height="579" loading="lazy" decoding="async" /></figure>
+      <p><img src="/images/wp/2025/05/Estate-planner-holding-legal-documents-or-an-office-desk-1024x579.webp" alt="" width="1024" height="579" loading="lazy" decoding="async" /></p>
    <p>From email accounts and online banking to social media profiles and photo libraries, your digital footprint is a real and valuable part of your identity, and it deserves just as much protection as your physical assets.</p>
     <h2>What Is a Digital Estate Plan?</h2>
  <p>A digital estate plan outlines what happens to your online presence and assets after you pass away. It can include:</p>
   <ul> <li>Email accounts</li>  <li>Social media profiles (Facebook, Instagram, LinkedIn, etc.)</li>  <li>Online banking and investment platforms</li>  <li>Cloud photo storage</li>  <li>Subscriptions and digital memberships</li>  <li>Online businesses or digital products</li>  <li>Password managers and login credentials</li> </ul>
  <p>Without a plan in place, your loved ones may be left without access to important accounts, or vulnerable to identity theft, legal complications, or years of confusion and red tape.</p>
    <h2>Safeguarding Your Digital Legacy After Death</h2>
- <figure><img src="/images/wp/2025/05/A-secure-lock-or-digital-vault-representing-the-safeguarding-of-online-accounts-1024x579.webp" alt="Digital estate plan" width="1024" height="579" loading="lazy" decoding="async" /></figure>
+ <p><img src="/images/wp/2025/05/A-secure-lock-or-digital-vault-representing-the-safeguarding-of-online-accounts-1024x579.webp" alt="Digital estate plan" width="1024" height="579" loading="lazy" decoding="async" /></p>
  <p>A person’s online identity, ranging from social media profiles to investment in cryptocurrency, is as important as their physical and financial assets. These digital assets also need the same protection as other financial resources.</p>
  <p>As part of the estate plan, these assets need meticulous attention. With the digital legacy plan in place, there will be no worry about being locked out from important memories or financial resources.</p>
        <h3>Password Security Management</h3>
@@ -31,7 +31,7 @@ readingMinutes: 7
  <p>Boundaries of these peculiar types of property are yet to be defined, and regulations do not exist regarding access, transfer rights, or closure terms of posthumous accounts. Baffling cases occur when platforms override terms of inheritance and succession by imposing their own guidelines governing personal digital spaces.</p>
  <p>With cryptocurrencies and NFTs, assessing value can be a challenge due to volatile price fluctuations. In addition, these assets are often susceptible to hacking attacks and other cyber threats. To safeguard managed digital legacies, ensuring strong cybersecurity measures is not only important, it is critical. Legal standards such as account data encryption with multi-factor authentication should be standard practice.</p>
     <h2>The Role of Digital Executors and Essential Tools for Managing Your Digital Estate</h2>
- <figure><img src="/images/wp/2025/05/Estate-planner-holding-legal-documents-or-an-office-desk-1024x579.webp" alt="" width="1024" height="579" loading="lazy" decoding="async" /></figure>
+ <p><img src="/images/wp/2025/05/Estate-planner-holding-legal-documents-or-an-office-desk-1024x579.webp" alt="" width="1024" height="579" loading="lazy" decoding="async" /></p>
  <p>In today’s world, individuals often leave behind email accounts, documents and images that might contain sensitive funds or information after their demise. It is imperative that their estate handles these assets as per the instructions left by the individual.</p>
  <p>Google’s Inactive Account Manager and Facebook’s Legacy Contact features can greatly help executors manage a deceased individual’s affairs over social media and online platforms. Executors need to carefully go through the terms of service established by these platforms to make sure that they can adequately follow the instructions without any legal hindrance.</p>
        <h3>Role of Digital Executors</h3>
@@ -59,4 +59,4 @@ readingMinutes: 7
  <p>Secure your online footprint now—<strong>because your digital life deserves a plan, too.</strong></p>
  <h3>Get a discounted Peace of Mind Session</h3>
 <p>Book a Peace of Mind Planning Session with a Spring Discount applied, when you mention this blog post.</p>
-<a href="/estate-planning-services-in-new-york/" class="btn btn--dark">Schedule your consultation today</a>
+<p><a href="/estate-planning-services-in-new-york/">Schedule your consultation today</a></p>

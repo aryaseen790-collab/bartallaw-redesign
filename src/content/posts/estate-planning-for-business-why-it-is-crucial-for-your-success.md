@@ -23,7 +23,7 @@ readingMinutes: 3
  <p>Estate planning is not just about preparing for death; it’s also about preparing for potential incapacity. Durable powers of attorney and healthcare directives can designate trusted individuals to manage your business affairs if you become unable to do so.</p>
  <h4>Example:</h4>
  <p>Imagine you are the sole decision-maker in your business and suffer a severe illness that prevents you from working. Without proper planning, your business operations could halt. Estate planning documents can ensure that your business continues to run smoothly by empowering a trusted person to act on your behalf.</p>
-  <figure><img src="/images/wp/2024/06/5-Ways-to-Safeguard-Your-Home-from-Soaring-Healthcare-Expenses-with-Medicaid-Planning-1-1024x576.jpg" alt="Estate Planning for Business" width="1024" height="576" loading="lazy" decoding="async" /></figure>
+  <p><img src="/images/wp/2024/06/5-Ways-to-Safeguard-Your-Home-from-Soaring-Healthcare-Expenses-with-Medicaid-Planning-1-1024x576.jpg" alt="Estate Planning for Business" width="1024" height="576" loading="lazy" decoding="async" /></p>
   <h3>4. Peace of Mind</h3>
  <p>Knowing that you have a robust estate plan in place offers peace of mind. It alleviates the burden on your family and business partners, allowing them to focus on maintaining and growing the business rather than dealing with legal and financial uncertainties.</p>
  <h4>Benefits:</h4>

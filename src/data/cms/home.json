@@ -5,17 +5,19 @@
     "tagline": "Bartal Law · NYC Estate Planning Attorney",
     "slides": [
       {
-        "tab": "An everlasting gift",
-        "headline": "An everlasting gift for the people you love.",
-        "sub": "Wills, trusts and complete estate plans for New York families, at flat fees.",
+        "tab": "Estate Planning",
+        "eyebrow": "Estate Planning",
+        "headline": "An Everlasting Gift to You and Your Loved Ones",
+        "sub": "Protect your loved ones, preserve your assets, prepare for life’s uncertainties, and build your legacy with personalized Wills, Trusts, Legal Directives and Estate Planning Solutions.",
         "image": "/images/hero/slide-1.webp",
         "alt": "A family meeting with their estate planning attorney",
         "focus": "78% 30%",
         "photoRightOnly": false
       },
       {
-        "tab": "Life & legacy",
-        "headline": "Pass on more than assets.",
+        "tab": "Life & Legacy",
+        "eyebrow": "",
+        "headline": "Pass On More Than Assets.",
         "sub": "Your values, your stories and your generosity, carried forward for generations.",
         "image": "/images/hero/slide-2.webp",
         "alt": "Hands of a family together holding a small tree growing from coins",
@@ -23,8 +25,9 @@
         "photoRightOnly": false
       },
       {
-        "tab": "Plan ahead",
-        "headline": "Your future self will thank you.",
+        "tab": "Your Way",
+        "eyebrow": "",
+        "headline": "Your Life, Your Family, Your Legacy, Your Way.",
         "sub": "One 60-minute session on Zoom. Leave knowing exactly what your family needs.",
         "image": "/images/hero/slide-3.webp",
         "alt": "A green road sign reading Plan Ahead against a blue sky",
@@ -57,7 +60,7 @@
     {
       "type": "text",
       "text": "Tax LL.M.",
-      "label": "NY, NJ, CA, NC & FL Services"
+      "label": "Primary Service States: NY, NJ, CA, NC, FL"
     }
   ],
   "audiences": {

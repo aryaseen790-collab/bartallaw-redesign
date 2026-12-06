@@ -7,6 +7,7 @@ import home from '../data/cms/home.json';
 // Slides are edited at /admin (Homepage > Hero slider).
 const slides = home.hero.slides.map((s, i) => ({
   tab: s.tab,
+  eyebrow: (s as any).eyebrow?.trim() || '',
   headline: s.headline,
   sub: s.sub,
   img: s.image,
@@ -24,7 +25,7 @@ const DURATION = 7000;
   aria-label="Bartal Law highlights"
   data-slider
   data-duration={DURATION}
-  style={`--hs-duration:${DURATION}ms`}
+  style={`--hs-duration:${DURATION}ms;--hs-count:${slides.length}`}
 >
   <div class="hs__media" aria-hidden="true">
     {slides.map((s, i) => (
@@ -59,6 +60,7 @@ const DURATION = 7000;
           aria-hidden={i === 0 ? undefined : 'true'}
           data-slide
         >
+          {s.eyebrow && <p class="hs__eyebrow">{s.eyebrow}</p>}
           <p class="hs__headline">
             {s.headline.split(' ').map((w, wi) => (
               <><span class="hs__word" style={`--w:${wi}`}><span>{w}</span></span>{' '}</>
@@ -195,7 +197,7 @@ const DURATION = 7000;
   /* Bottom bar: tabs + controls */
   .hs__bar { position: absolute; left: 0; right: 0; bottom: 0; }
   .hs__bar-inner { display: flex; align-items: flex-end; gap: 1.5rem; padding-bottom: 5rem; }
-  .hs__tabs { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .hs__tabs { flex: 1; display: grid; grid-template-columns: repeat(var(--hs-count, 3), minmax(0, 1fr)); gap: 1.25rem; }
   .hs__tab {
     display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: .15rem .6rem; text-align: left;
     background: none; border: 0; padding: .5rem 0 0; color: rgba(255,255,255,.62); cursor: pointer; font: inherit;

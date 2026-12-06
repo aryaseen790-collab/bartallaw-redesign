@@ -70,6 +70,7 @@ collections:
                 summary: '{{fields.headline}}'
                 fields:
                   - { name: tab, label: Tab label (under the slider), widget: string }
+                  - { name: eyebrow, label: Small label above the headline (optional), widget: string, required: false, hint: 'Shown in a small rounded box above the headline, e.g. “Estate Planning”. Leave empty for none.' }
                   - { name: headline, label: Headline, widget: string }
                   - { name: sub, label: Text under the headline, widget: text }
                   - { name: image, label: Background photo, widget: image, hint: 'A wide photo, at least 1920 pixels across.' }

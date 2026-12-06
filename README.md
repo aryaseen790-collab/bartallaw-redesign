@@ -109,3 +109,12 @@ Page addresses match the WordPress site (`/about/`, `/probate-services/`, etc.) 
 
 - **Booking pop-up** (`src/components/BookingModal.astro`): any link to `/book-a-session/` opens the booking form in a pop-up instead of leaving the page. `?type=intro|planning|question` and `?topic=<service>` on the link pre-fill it; the service page you are on is pre-ticked. Phone "back" and Esc close it. `/?book` or `#book` opens it from an email or ad. The `/book-a-session/` page remains for direct visits, search and no-JavaScript.
 - **Promo pop-up** (`src/components/PromoPopup.astro`): offers the free 15-minute call 6 seconds after the page has fully loaded. Once per visit; 7 days' rest after "No thanks", 90 days after a click, call or enquiry; never on Book, Contact, Thank-you or 404, never over the booking form or while someone is typing. Phones get a bottom card that doesn't block the page (Google penalises full-screen mobile pop-ups). Test with `?promo=1` (show now) or `?promo=0` (hide). Events: `promo_view`, `promo_click`, `promo_dismiss`, `booking_modal_open`.
+
+## Sitemaps, robots.txt and llms.txt
+
+All generated at build time from the content, so they never go stale:
+
+- `/sitemap_index.xml` → `/post-sitemap.xml` (articles, with date and featured image) and `/page-sitemap.xml` (main pages and services). Same addresses as the old WordPress (Yoast) site, so Google Search Console keeps working. Thank-you and 404 are left out. Code: `src/lib/sitemap.ts`.
+- `/robots.txt`: allows all crawlers (including AI search) and points to the sitemap index.
+- `/llms.txt`: a short guide to the firm, services, key pages and every article for AI assistants ([llmstxt.org](https://llmstxt.org)); `/llms-full.txt` has the full text of the services, FAQ and articles.
+- HTML is minified after every build (`scripts/minify-html.mjs`).

@@ -12,7 +12,7 @@ readingMinutes: 2
  <p>You wouldn’t hand over your car keys to someone without proper preparation, and the same should apply to your assets. Without a trust, your children may inherit everything outright when they turn 18. A trust allows you to dictate when your children receive their inheritance and how it can be used.</p>
  <h3>Protect Assets from Creditors and Ex-Spouses</h3>
  <p>By placing an inheritance in a trust, you can shield those assets from your adult children’s creditors or ex-spouses. Proper planning can help prevent your hard-earned money from ending up in the wrong hands.</p>
- &lt;strong&gt;Also read about &quot;&lt;a href=&quot;https://bartallaw.com/top-5-reasons-to-use-a-trust/&quot;&gt;Top 5 Reasons to Use a Trust&lt;/a&gt;&quot;&lt;/strong&gt; <h2>Safeguard Inheritance from Spendthrift Heirs</h2>
+ <p><strong>Also read about "<a href="/top-5-reasons-to-use-a-trust/">Top 5 Reasons to Use a Trust</a>"</strong></p> <h2>Safeguard Inheritance from Spendthrift Heirs</h2>
  <p>Not everyone manages money well, especially when it’s a large lump sum. A trust can protect your assets from being spent recklessly by heirs who may struggle with financial responsibility.</p>
  <h2>Provide for Children from a Prior Marriage</h2>
  <p>If you have children from a previous marriage, a trust can ensure they are provided for, along with your current spouse and children. This can help avoid potential family conflicts and ensures everyone is cared for according to your wishes.</p>

@@ -23,3 +23,9 @@
 /tag/* /news-links/ 301
 /author/* /about/ 301
 /page/* /news-links/ 301
+/sitemap-index.xml /sitemap_index.xml 301
+/sitemap.xml /sitemap_index.xml 301
+/wp-sitemap.xml /sitemap_index.xml 301
+/category-sitemap.xml /sitemap_index.xml 301
+/author-sitemap.xml /sitemap_index.xml 301
+/sitemap-0.xml /sitemap_index.xml 301

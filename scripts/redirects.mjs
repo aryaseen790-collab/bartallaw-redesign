@@ -30,4 +30,11 @@ export const patterns = [
   ['/tag/*', '/news-links/'],
   ['/author/*', '/about/'],
   ['/page/*', '/news-links/'],
+  // Old or other sitemap names → the sitemap index (post-sitemap.xml and page-sitemap.xml are real files).
+  ['/sitemap-index.xml', '/sitemap_index.xml'],
+  ['/sitemap.xml', '/sitemap_index.xml'],
+  ['/wp-sitemap.xml', '/sitemap_index.xml'],
+  ['/category-sitemap.xml', '/sitemap_index.xml'],
+  ['/author-sitemap.xml', '/sitemap_index.xml'],
+  ['/sitemap-0.xml', '/sitemap_index.xml'],
 ];

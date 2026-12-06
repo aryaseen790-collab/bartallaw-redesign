@@ -74,7 +74,7 @@ export const nav = [
 ];
 
 export const credentials = [
-  '15+ years of practice',
+  '20+ years of service',
   'Tax LL.M.',
   'Flat fees, no surprises',
   'Admitted in NY, CA & D.C.',

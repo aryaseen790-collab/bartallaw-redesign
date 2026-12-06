@@ -18,11 +18,12 @@ const latest = (await getPosts()).slice(0, 3);
 const stats = home.stats.map((s: any) =>
   s.type === 'rating' ? { value: googleProfile.rating, decimals: 1, stars: true, label: s.label }
   : s.type === 'number' ? { value: Number(s.number) || 0, suffix: s.after, label: s.label }
-  : s.type === 'icon' ? { icon: s.icon || 'person', label: s.label }
+  : s.type === 'icon' ? { icon: s.icon || 'care', label: s.label }
   : { text: s.text, label: s.label });
 const statIcons: Record<string, string> = {
   person: '<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c.9-4 3.8-6.2 7.5-6.2s6.6 2.2 7.5 6.2"/><path d="M17.6 4.2l.6 1.3 1.4.2-1 1 .2 1.4-1.2-.7-1.3.7.3-1.4-1-1 1.4-.2z"/>',
-  tag: '<path d="M3 12.6V4.5A1.5 1.5 0 0 1 4.5 3h8.1l8.4 8.4a1.5 1.5 0 0 1 0 2.1l-7 7a1.5 1.5 0 0 1-2.1 0z"/><circle cx="8" cy="8" r="1.6"/><path d="M10.5 15.5l5-5"/>',
+  care: '<path d="M12 10.6s-3.3-2-3.3-4.4a1.85 1.85 0 0 1 3.3-1.15 1.85 1.85 0 0 1 3.3 1.15c0 2.4-3.3 4.4-3.3 4.4z"/><path d="M2.6 10.4v4.9c0 .9.35 1.75 1 2.4l3 3h4.1v-3.5c0-.95-.38-1.85-1.05-2.5l-2.5-2.5a1.25 1.25 0 0 0-1.8 1.75l1.7 1.75"/><path d="M2.6 10.4a1.15 1.15 0 0 1 2.3 0v3.4"/><path d="M21.4 10.4v4.9c0 .9-.35 1.75-1 2.4l-3 3h-4.1v-3.5c0-.95.38-1.85 1.05-2.5l2.5-2.5a1.25 1.25 0 0 1 1.8 1.75l-1.7 1.75"/><path d="M21.4 10.4a1.15 1.15 0 0 0-2.3 0v3.4"/>',
+  tag: '<path d="M3 12.6V4.5A1.5 1.5 0 0 1 4.5 3h8.1l8.4 8.4a1.5 1.5 0 0 1 0 2.1l-7 7a1.5 1.5 0 0 1-2.1 0z"/><circle cx="7.8" cy="7.8" r="1.5"/><path d="M9.6 13.4l2.2 2.2 4.2-4.2"/>',
 };
 
 const icons: Record<string, string> = {
@@ -51,9 +52,9 @@ const icons: Record<string, string> = {
               {s.value !== undefined && (
                 <span class="stat__num lift"><span data-count={s.value} data-decimals={s.decimals || 0}>{s.decimals ? s.value.toFixed(s.decimals) : s.value}</span>{s.suffix && <span class="stat__suffix">{s.suffix}</span>}{s.stars && <span class="stat__stars" aria-label="five stars">★★★★★</span>}</span>
               )}
-              {s.icon && <span class="stat__icon lift" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" set:html={statIcons[s.icon]} /></span>}
+              {s.icon && <span class="stat__icon lift" aria-hidden="true"><svg viewBox="0 0 24 24" width="50" height="50" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" set:html={statIcons[s.icon] || statIcons.care} /></span>}
               {s.text && <span class="stat__num stat__num--text lift">{s.text}</span>}
-              <span class="stat__label lift-sm">{s.label}</span>
+              <span class="stat__label lift-sm">{String(s.label).split(/\n/).map((line, li) => <>{li > 0 && <br />}{line}</>)}</span>
             </div>
           </li>
         ))}
@@ -230,17 +231,17 @@ const icons: Record<string, string> = {
 <style>
   /* Stats + logos */
   .trust { position: relative; z-index: 3; background: var(--grey); padding: 0 0 1.75rem; border-bottom: 1px solid var(--line); }
-  .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; list-style: none; margin: -3.25rem 0 1.75rem; padding: 0; }
+  .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; list-style: none; margin: 0 0 1.75rem; padding: 1.25rem 0 0; }
   .stats > li { display: flex; }
   .stats .stat { width: 100%; }
-  .stat { display: grid; align-content: center; justify-items: center; gap: .45rem; padding: 1.35rem 1rem; text-align: center; border-radius: 18px; background: var(--white); border: 1px solid var(--line); box-shadow: 0 30px 50px -28px rgba(8,40,52,.45); }
+  .stat { display: grid; align-content: center; justify-items: center; gap: .45rem; padding: 1.2rem .9rem; text-align: center; border-radius: 14px; background: var(--white); border: 1px solid var(--line); box-shadow: 0 14px 30px -20px rgba(8,40,52,.4); }
   .stat__num { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.8rem, 3.4vw, 2.5rem); line-height: 1; color: var(--blue-teal); }
   .stat__suffix { color: var(--turquoise); margin-left: 2px; }
-  .stat__label { font-size: .95rem; color: var(--blue-teal); font-weight: 600; line-height: 1.3; text-wrap: balance; }
+  .stat__label { font-size: .92rem; color: var(--blue-teal-deep); font-weight: 600; line-height: 1.35; text-wrap: balance; }
   .stat__num { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; min-height: 2.75rem; }
   .stat__num--text { font-size: clamp(1.45rem, 2.4vw, 1.85rem); }
   .stat__stars { margin-left: .4rem; font-size: .95rem; letter-spacing: .06em; color: #F4B400; }
-  .stat__icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--turquoise-tint); color: var(--blue-teal); }
+  .stat__icon { display: grid; place-items: center; min-height: 2.75rem; color: #1A9A9C; }
   .trust__logos { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
   .trust__track { display: flex; gap: 3rem; width: max-content; align-items: center; animation: marquee 40s linear infinite; }
   .trust__logos:hover .trust__track { animation-play-state: paused; }
@@ -344,7 +345,7 @@ const icons: Record<string, string> = {
   }
   @media (max-width: 600px) {
     .audiences, .tiers, .latest { grid-template-columns: 1fr; }
-    .stats { margin-top: -2.5rem; gap: .6rem; grid-template-columns: 1fr 1fr; }
+    .stats { padding-top: 1rem; gap: .6rem; grid-template-columns: 1fr 1fr; }
     .stats > li, .stats > li:nth-child(4) { grid-column: auto; }
     .stats > li:last-child { grid-column: 1 / -1; }
     .stat__label { font-size: .88rem; }

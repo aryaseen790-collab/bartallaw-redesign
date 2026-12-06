@@ -49,18 +49,18 @@
     },
     {
       "type": "icon",
-      "label": "Personalized Planning",
-      "icon": "person"
+      "icon": "care",
+      "label": "Personalized Planning"
     },
     {
       "type": "icon",
-      "label": "Flat Fees",
-      "icon": "tag"
+      "icon": "tag",
+      "label": "Flat Fees"
     },
     {
       "type": "text",
-      "label": "Primary Service States: NY, NJ, CA, NC, FL",
-      "text": "Tax LL.M."
+      "text": "Tax LL.M.",
+      "label": "Primary Service States\nNY, NJ, CA, NC, FL"
     }
   ],
   "audiences": {

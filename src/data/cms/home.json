@@ -15,7 +15,7 @@
         "photoRightOnly": false
       },
       {
-        "tab": "Life & Legacy",
+        "tab": "Your Future Self Will Thank You",
         "eyebrow": "",
         "headline": "Pass On More Than Assets.",
         "sub": "Your values, your stories and your generosity, carried forward for generations.",
@@ -49,18 +49,18 @@
     },
     {
       "type": "icon",
-      "icon": "person",
-      "label": "Personalized Planning"
+      "label": "Personalized Planning",
+      "icon": "person"
     },
     {
       "type": "icon",
-      "icon": "tag",
-      "label": "Flat Fees"
+      "label": "Flat Fees",
+      "icon": "tag"
     },
     {
       "type": "text",
-      "text": "Tax LL.M.",
-      "label": "Primary Service States: NY, NJ, CA, NC, FL"
+      "label": "Primary Service States: NY, NJ, CA, NC, FL",
+      "text": "Tax LL.M."
     }
   ],
   "audiences": {

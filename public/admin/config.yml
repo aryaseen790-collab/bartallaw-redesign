@@ -106,6 +106,7 @@ collections:
                     label: Icon
                     widget: select
                     options:
+                      - { label: Hands holding a heart, value: care }
                       - { label: Person, value: person }
                       - { label: Price tag, value: tag }
                   - { name: label, label: Label, widget: string }
@@ -115,7 +116,7 @@ collections:
                 summary: '{{fields.text}} {{fields.label}}'
                 fields:
                   - { name: text, label: Big text, widget: string }
-                  - { name: label, label: Label, widget: string }
+                  - { name: label, label: Label, widget: text, hint: 'Press Enter to start a new line.' }
           - name: audiences
             label: '“Who we help” section'
             widget: object

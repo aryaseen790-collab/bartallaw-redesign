@@ -72,8 +72,9 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 
   .site-header { position: sticky; top: 0; z-index: 50; background: var(--blue-teal); transition: box-shadow .2s; }
   .site-header.is-scrolled { box-shadow: 0 6px 20px rgba(4, 40, 52, .25); }
-  .site-header__inner { display: flex; align-items: center; gap: 1.5rem; min-height: 76px; }
-  .brand img { height: 50px; width: auto; }
+  .site-header__inner { display: flex; align-items: center; gap: 1.5rem; min-height: 88px; }
+  .brand img { height: 66px; width: auto; filter: brightness(1.14) contrast(1.08) drop-shadow(0 0 .6px rgba(255,255,255,.55)); }
+  @media (max-width: 640px) { .site-header__inner { min-height: 76px; } .brand img { height: 54px; } }
 
   .nav { margin-left: auto; }
   .nav__list { display: flex; gap: .25rem; list-style: none; margin: 0; padding: 0; }

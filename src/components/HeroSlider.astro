@@ -17,6 +17,8 @@ const slides = home.hero.slides.map((s, i) => ({
   side: !!s.photoRightOnly,
 }));
 const [tagMain, ...tagRest] = home.hero.tagline.split(' · ');
+// "Welcome to Bartal Law" → a lighter "Welcome to" before the bold firm name.
+const welcome = tagMain.match(/^(welcome to)\s+(.+)$/i);
 const DURATION = 7000;
 ---
 <section
@@ -47,7 +49,8 @@ const DURATION = 7000;
   <div class="container hs__inner">
     <h1 class="hs__title">
       <span class="hs__title-mark"></span>
-      {tagMain}{tagRest.length > 0 && <> <span class="hs__title-sep">·</span> {tagRest.join(' · ')}</>}
+      <span class="hs__brand">{welcome ? <><span class="hs__welcome">{welcome[1]}</span> {welcome[2]}</> : tagMain}</span>
+      {tagRest.length > 0 && <span class="hs__title-rest"><span class="hs__title-sep" aria-hidden="true">·</span> {tagRest.join(' · ')}</span>}
     </h1>
 
     <div class="hs__copy" aria-live="off" data-live>
@@ -153,9 +156,16 @@ const DURATION = 7000;
   /* Copy */
   .hs__inner { position: relative; padding-block: clamp(3.5rem, 8vh, 5rem) 11.5rem; }
   .hs__title {
-    display: inline-flex; align-items: center; gap: .65rem; margin: 0 0 1.5rem;
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .85rem; margin: 0 0 1.5rem;
     font-size: .82rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--turquoise);
   }
+  .hs__title-mark { align-self: center; }
+  .hs__brand {
+    font-family: var(--font-display); font-size: clamp(1.45rem, 2.3vw, 1.95rem); font-weight: 800; line-height: 1.1;
+    letter-spacing: -.005em; text-transform: none; color: var(--white); text-shadow: 0 2px 14px rgba(3,30,40,.35);
+  }
+  .hs__welcome { font-weight: 500; color: rgba(255,255,255,.9); }
+  .hs__title-rest { white-space: nowrap; }
   .hs__title-mark { width: 34px; height: 3px; border-radius: 2px; background: var(--yellow); }
   .hs__title-sep { color: rgba(255,255,255,.5); }
 
@@ -232,6 +242,8 @@ const DURATION = 7000;
     }
     .hs__inner { padding-block: 2.75rem 10rem; }
     .hs__title { display: block; font-size: .72rem; letter-spacing: .12em; }
+    .hs__brand { display: block; margin-bottom: .45rem; font-size: 1.5rem; }
+    .hs__title-rest .hs__title-sep { display: none; }
     .hs__bg--side { left: -3%; -webkit-mask-image: none; mask-image: none; }
     .hs__title-mark { display: none; }
     .hs__actions .btn { flex: 1 1 100%; }

@@ -5,11 +5,10 @@ backend:
   name: github
   repo: aryaseen790-collab/bartallaw-redesign
   branch: main
-  # Sign-in service (Sveltia CMS Additions on Cloudflare): lets Daphne sign in with a username and
-  # password or an email link, without a GitHub account. Uncomment both lines once it is deployed
-  # and put its Worker address in base_url. Until then, sign-in works with a GitHub access token.
-  # auth_type: additions
-  # base_url: https://YOUR-WORKER.workers.dev
+  # Sign-in service (Sveltia CMS Additions, Cloudflare Worker `sveltia-cms-additions`): lets Daphne
+  # sign in with a username and password or an email link, without a GitHub account.
+  auth_type: additions
+  base_url: https://sveltia-cms-additions.abdrehmanyasin519.workers.dev
   commit_messages:
     create: 'Site editor: add {{collection}} “{{slug}}”'
     update: 'Site editor: update {{collection}} “{{slug}}”'

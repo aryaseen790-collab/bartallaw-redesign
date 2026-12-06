@@ -133,8 +133,9 @@ commit to `main`; Cloudflare then rebuilds and publishes the site in a few minut
   version in `public/admin/index.html`; to update it, change the version number there.
 - Sign-in: [Sveltia CMS Additions](https://github.com/sveltia/sveltia-cms-additions), a free Cloudflare Worker
   that gives editors a username and password (or an email link) without a GitHub account. Its address goes in
-  `backend.base_url` in `config.yml`, with `auth_type: additions`. Until it's set up, sign in with a GitHub
-  personal access token ("Sign In Using Access Token").
+  `backend.base_url` in `config.yml`, with `auth_type: additions`. It runs as the Worker
+  `sveltia-cms-additions` (deployed from its own GitHub copy, kept current by Dependabot). Users are managed
+  in the editor under Administration → Users.
 - Uploaded pictures are converted to WebP (max 2400px) and saved in `public/images/uploads/`.
 - Articles are stored as plain HTML, because the editor's rich-text mode keeps only plain HTML (no classes,
   no `<details>`). `src/lib/editor-html.ts` turns three simple conventions back into the site's design when

@@ -76,6 +76,38 @@ collections:
                   - { name: alt, label: Photo description (for accessibility and Google), widget: string }
                   - { name: focus, label: Photo focus point, widget: string, required: false, default: '50% 50%', hint: 'Which part of the photo stays in view: left–right % then top–bottom %. “50% 50%” is the centre, “80% 30%” is right and near the top.' }
                   - { name: photoRightOnly, label: Show the photo on the right half only, widget: boolean, default: false, hint: 'Turn on for photos with words or a subject that would sit behind the headline.' }
+          - name: practiceAreas
+            label: '“Practice areas” section (under the stats strip)'
+            widget: object
+            fields:
+              - { name: eyebrow, label: Small heading, widget: string }
+              - { name: heading, label: Headline, widget: string }
+              - { name: lead, label: Intro text, widget: text }
+              - name: items
+                label: Practice areas
+                label_singular: practice area
+                widget: list
+                summary: '{{fields.title}}'
+                hint: 'Four cards per row on a computer, two on a phone. Eight fits best.'
+                fields:
+                  - { name: title, label: Title, widget: string }
+                  - { name: text, label: Short description, widget: text }
+                  - { name: link, label: Links to, widget: string, hint: 'A page address on the site, for example /probate-services/' }
+                  - name: icon
+                    label: Icon
+                    widget: select
+                    options:
+                      - { label: Shield, value: shield }
+                      - { label: Document, value: scroll }
+                      - { label: Medical bag, value: medical }
+                      - { label: Helping hand, value: hand }
+                      - { label: Lock, value: lock }
+                      - { label: Folder, value: folder }
+                      - { label: Gavel, value: gavel }
+                      - { label: Family, value: family }
+                      - { label: Heart, value: heart }
+                      - { label: Briefcase, value: briefcase }
+                      - { label: House, value: home }
           - name: stats
             label: Stats strip (white cards under the slider)
             label_singular: card

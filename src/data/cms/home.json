@@ -36,6 +36,61 @@
       }
     ]
   },
+  "practiceAreas": {
+    "eyebrow": "Practice areas",
+    "heading": "How we help New York families",
+    "lead": "Flat-fee legal services for individuals and families in Queens, Manhattan and across New York.",
+    "items": [
+      {
+        "title": "Estate Planning",
+        "text": "A complete plan for your assets, your children and your future care.",
+        "link": "/estate-planning-services-in-new-york/",
+        "icon": "shield"
+      },
+      {
+        "title": "Wills & Trusts",
+        "text": "Wills and living trusts that keep your family out of court.",
+        "link": "/wills-and-trusts-services-in-new-york/",
+        "icon": "scroll"
+      },
+      {
+        "title": "Medicaid Planning",
+        "text": "Qualify for long-term care while protecting your home and savings.",
+        "link": "/medicaid-planning-services/",
+        "icon": "medical"
+      },
+      {
+        "title": "Special Needs Planning",
+        "text": "Provide for a loved one without risking their government benefits.",
+        "link": "/protecting-your-child-with-special-needs/",
+        "icon": "hand"
+      },
+      {
+        "title": "Asset Protection",
+        "text": "Shield what you’ve built from creditors, lawsuits and care costs.",
+        "link": "/nyc-asset-protection-lawyer-services/",
+        "icon": "lock"
+      },
+      {
+        "title": "Administration",
+        "text": "Settling an estate when there is no will, step by step.",
+        "link": "/probate-services/",
+        "icon": "folder"
+      },
+      {
+        "title": "Probate",
+        "text": "Guidance for executors and families through New York probate.",
+        "link": "/probate-services/",
+        "icon": "gavel"
+      },
+      {
+        "title": "Guardianship",
+        "text": "Guardianship for minors and adults who need someone in their corner.",
+        "link": "/guardianship-services/",
+        "icon": "family"
+      }
+    ]
+  },
   "stats": [
     {
       "type": "number",
@@ -108,7 +163,7 @@
   },
   "services": {
     "eyebrow": "What we do",
-    "heading": "Prepared for emergencies, planning and legacy",
+    "heading": "Planning for Life’s Uncertainties, Preserving Your Legacy",
     "lead": "Personalized estate planning for New York individuals and families, organized around what matters most to you.",
     "button": "See all services",
     "tiers": [

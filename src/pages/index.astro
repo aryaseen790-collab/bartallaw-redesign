@@ -27,6 +27,13 @@ const statIcons: Record<string, string> = {
 };
 
 const icons: Record<string, string> = {
+  // Practice-area icons (Homepage > Practice areas at /admin)
+  shield: '<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.4"/>',
+  scroll: '<path d="M7 3.5h10.5A1.5 1.5 0 0 1 19 5v12.5"/><path d="M5 6.5A1.5 1.5 0 0 1 6.5 5H15v13.5a2 2 0 0 0 4 0"/><path d="M5 6.5v12A2 2 0 0 0 7 20.5h10"/><path d="M8.5 9.5h4M8.5 13h4"/>',
+  medical: '<rect x="3.5" y="7" width="17" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M12 10.5v6M9 13.5h6"/>',
+  lock: '<rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/>',
+  folder: '<path d="M3 7a1.5 1.5 0 0 1 1.5-1.5h4.3l2 2h8.7A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><path d="M8.5 14h7"/>',
+  gavel: '<path d="M13.5 4.5l6 6M11 7l6 6M12.25 5.75l-4.5 4.5 6 6 4.5-4.5"/><path d="M10.5 13.5L4 20"/><path d="M13 21h8"/>',
   family: '<circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M2.5 20c.6-3.6 2.8-5.5 5.5-5.5s4.9 1.9 5.5 5.5M13.5 20c.4-2.6 1.8-4 3.5-4s3.1 1.4 3.5 4"/>',
   heart: '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
   briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>',
@@ -69,7 +76,33 @@ const icons: Record<string, string> = {
     </div>
   </section>
 
-  <!-- 3. Who we help -->
+  <!-- 3. Practice areas: every service at a glance, high on the page -->
+  <section class="section practice" id="practice-areas" aria-labelledby="practice-heading">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow" data-reveal="up">{home.practiceAreas.eyebrow}</p>
+        <h2 id="practice-heading" data-split>{home.practiceAreas.heading}</h2>
+        <p class="lead" data-reveal="up" data-reveal-delay="200">{home.practiceAreas.lead}</p>
+      </div>
+      <ul class="practice__grid" data-stagger="60">
+        {home.practiceAreas.items.map((p) => (
+          <li data-reveal="up">
+            <a href={p.link} class="practice__card">
+              <span class="practice__icon"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[p.icon] || icons.shield} /></span>
+              <span class="practice__title">{p.title}</span>
+              <span class="practice__text">{p.text}</span>
+              <span class="practice__more" aria-hidden="true">Learn more <span>→</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="center-cta" data-reveal="up">
+        <a href="/book-a-session/" data-cta="home-practice-areas" class="btn btn--primary">Book a Session</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Who we help -->
   <section class="section">
     <div class="container">
       <div class="section-head">
@@ -92,7 +125,7 @@ const icons: Record<string, string> = {
     </div>
   </section>
 
-  <!-- 4. What we do: the three tiers -->
+  <!-- 5. What we do: the three tiers -->
   <section class="section section--grey tiers-section" id="services">
     <div class="tiers-bg" aria-hidden="true" data-parallax="0.35"></div>
     <div class="container">
@@ -250,6 +283,33 @@ const icons: Record<string, string> = {
   @keyframes marquee { to { transform: translateX(-50%); } }
 
   /* Audiences */
+  /* Practice areas */
+  .practice { padding-top: clamp(3.5rem, 7vw, 5.5rem); }
+  .practice__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .practice__grid > li { display: flex; }
+  .practice__card {
+    flex: 1; display: flex; flex-direction: column; gap: .45rem; padding: 1.5rem 1.4rem 1.35rem;
+    border: 1px solid var(--line); border-top: 4px solid var(--turquoise); border-radius: 18px;
+    background: var(--white); color: var(--text); text-decoration: none;
+    transition: transform .3s var(--ease-out), box-shadow .3s, border-color .3s;
+  }
+  .practice__card:hover, .practice__card:focus-visible { transform: translateY(-4px); box-shadow: 0 18px 40px -22px rgba(11, 110, 138, .45); border-top-color: var(--blue-teal); }
+  .practice__icon { width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center; margin-bottom: .45rem; background: linear-gradient(135deg, var(--blue-teal-tint), var(--turquoise-tint)); color: var(--blue-teal); transition: background .3s, color .3s; }
+  .practice__card:hover .practice__icon { background: var(--blue-teal); color: var(--turquoise); }
+  .practice__title { font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; line-height: 1.25; color: var(--blue-teal); }
+  .practice__text { color: var(--text-muted); font-size: .95rem; line-height: 1.5; }
+  .practice__more { margin-top: auto; padding-top: .5rem; color: var(--link); font-weight: 700; font-size: .92rem; }
+  .practice__more span { display: inline-block; transition: transform .3s var(--ease-out); }
+  .practice__card:hover .practice__more span { transform: translateX(5px); }
+  @media (max-width: 1000px) { .practice__grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) {
+    .practice__grid { gap: .75rem; }
+    .practice__card { padding: 1rem .9rem; gap: .3rem; border-radius: 14px; }
+    .practice__icon { width: 42px; height: 42px; margin-bottom: .3rem; }
+    .practice__text, .practice__more { display: none; } /* phones: a quick, scannable list of the eight services */
+    .practice__title { font-size: 1rem; }
+  }
+
   .audiences { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; list-style: none; margin: 0; padding: 0; }
   .audience { display: grid; gap: .35rem; height: 100%; padding: 1.6rem; border: 1px solid var(--line); border-radius: 20px; text-decoration: none; color: var(--text); background: var(--white); }
   .audience:hover { border-color: var(--turquoise); box-shadow: 0 30px 50px -30px rgba(8,40,52,.45); }

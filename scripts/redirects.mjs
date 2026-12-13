@@ -10,7 +10,6 @@ export const redirects = {
   '/a-comprehensive-guide-to-effective-estate-planning/': '/effective-estate-planning-guide-mistakes-myths/',
   '/trusts-the-pros-cons/': '/trusts-explained-types-pros-and-cons/',
   '/5-ways-to-safeguard-your-home-from-soaring-healthcare-expenses-with-medicaid-planning/': '/medicaid-planning-services/',
-  '/how-to-set-up-a-trust-in-new-york/': '/how-to-set-up-a-living-trust-in-new-york/',
   '/how-much-does-an-estate-have-to-be-worth-to-go-to-probate/': '/what-is-probate-nyc-costs-timelines-and-requirements/',
   '/newsletter/': '/news-links/',
   '/newsletter-2/': '/news-links/',

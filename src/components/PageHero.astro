@@ -29,7 +29,7 @@ const crumbSchema = {
         </ol>
       </nav>
       {eyebrow && <p class="eyebrow" data-reveal="up">{eyebrow}</p>}
-      <h1 data-split>{title}</h1>
+      <h1 data-split class:list={{ 'h1--long': title.length > 40 }}>{title}</h1>
       {lead && <p class="lead" data-reveal="up" data-reveal-delay="250" set:html={lead} />}
       {Astro.slots.has('actions') && <div class="ph__actions" data-reveal="up" data-reveal-delay="380"><slot name="actions" /></div>}
     </div>

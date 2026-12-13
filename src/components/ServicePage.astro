@@ -35,7 +35,9 @@ const paras = [...(first.lead || '').matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) =>
 const isTagline = (p: string) => /^<strong>[\s\S]*<\/strong>$/.test(p.trim());
 const plain = (h: string) => h.replace(/<[^>]+>/g, '').trim();
 const taglines = paras.filter(isTagline).map(plain);
-const heroLead = paras.filter((p) => !isTagline(p)).join(' ') || description;
+const shortTag = taglines.find((t) => t.length <= 60);
+const longTag = taglines.find((t) => t.length > 60);
+const heroLead = paras.filter((p) => !isTagline(p)).join(' ') || longTag || description;
 const heroCta = first.links?.[0];
 
 const slugify = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -81,7 +83,7 @@ const others = services.filter((s) => s.href !== meta.href);
 ---
 <Base title={`${meta.label} in New York | Bartal Law Life & Legacy`} description={description} schema={schema} image={meta.image}>
   <PageHero
-    eyebrow={taglines[0] || 'Our services'}
+    eyebrow={shortTag || meta.label}
     title={first.heading}
     lead={heroLead}
     crumbs={[{ label: 'Services', href: '/estate-planning-services-in-new-york/' }, { label: meta.label }]}
@@ -213,7 +215,8 @@ const others = services.filter((s) => s.href !== meta.href);
 
         const img = s.images?.[0];
         const n = words(s.lead);
-        const mode = img ? 'media' : n <= 70 ? 'side' : n <= 600 ? 'cols' : 'narrow';
+        const mode = img ? 'media' : n <= 220 ? 'side' : n <= 600 ? 'cols' : 'narrow';
+        const inSide = mode === 'side' && (s.items?.length ?? 0) > 0 && s.items!.length <= 2;
         const points = s.items && s.items.length > 0 && (
           <ul class:list={['points', { 'points--3': s.items.length % 3 === 0 || s.items.length >= 5 }]} data-stagger="90">
             {s.items.map((it, i) => (
@@ -258,7 +261,7 @@ const others = services.filter((s) => s.href !== meta.href);
               {mode === 'side' && (
                 <div class="side">
                   <h2 id={`${id}-h`} class="rule" data-split>{s.heading}</h2>
-                  <div>{s.lead && <div class="prose ed__prose" data-reveal="up" data-reveal-delay="120" set:html={s.lead} />}{!points && cta}</div>
+                  <div>{s.lead && <div class="prose ed__prose" data-reveal="up" data-reveal-delay="120" set:html={s.lead} />}{inSide && points}{(!points || inSide) && cta}</div>
                 </div>
               )}
               {mode === 'cols' && (
@@ -275,8 +278,8 @@ const others = services.filter((s) => s.href !== meta.href);
                   {!points && cta}
                 </div>
               )}
-              {mode !== 'media' && points}
-              {points && mode !== 'media' && cta}
+              {mode !== 'media' && !inSide && points}
+              {points && mode !== 'media' && !inSide && cta}
             </div>
           </section></>
         );
@@ -386,11 +389,13 @@ const others = services.filter((s) => s.href !== meta.href);
   .media__img img { width: 100%; height: 100%; object-fit: cover; }
 
   /* short text: heading and text side by side */
-  .side { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+  .side { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  @media (min-width: 961px) { .side > h2 { position: sticky; top: 120px; } }
+  .side .points > .point:only-child .point__n { display: none; }
 
   /* medium text: two balanced columns */
   .prose-cols { columns: 2 320px; column-gap: clamp(2.5rem, 5vw, 4.5rem); }
-  .prose-cols :global(> *) { break-inside: avoid-column; }
+  .prose-cols :global(> :not(p)) { break-inside: avoid-column; }
   .prose-cols :global(> p:first-child) { margin-top: 0; }
 
   /* long text: one centred reading column */
@@ -399,7 +404,18 @@ const others = services.filter((s) => s.href !== meta.href);
 
   /* Points: flowing columns (no holes under short points) */
   .points { list-style: none; margin: clamp(2.25rem, 4vw, 3rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 2.4vw, 2rem); }
-  .points--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (min-width: 961px) {
+    .points--3 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .points--3 > .point { grid-column: span 2; }
+    /* 3 + 2: the last two share the row; 3 + 1: the last one spans it */
+    .points--3 > .point:nth-child(3n+1):nth-last-child(2), .points--3 > .point:nth-child(3n+1):nth-last-child(2) ~ .point { grid-column: span 3; }
+    .points--3 > .point:nth-child(3n+1):last-child { grid-column: 1 / -1; }
+  }
+  @media (min-width: 641px) {
+    .points:not(.points--3) > .point:nth-child(odd):last-child { grid-column: 1 / -1; }
+  }
+  .side .points { grid-template-columns: 1fr; margin-top: 1.75rem; }
+  .side .points > .point { grid-column: auto !important; }
   .points > .point { margin: 0; }
   .point { break-inside: avoid; margin-bottom: 2.25rem; padding-top: 1.1rem; border-top: 2px solid var(--turquoise); }
   .point h3 { font-size: 1.12rem; margin: 0 0 .5rem; color: var(--blue-teal); }

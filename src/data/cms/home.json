@@ -1,12 +1,12 @@
 {
-  "seoTitle": "NYC Estate Planning Attorney | Bartal Law Life & Legacy",
-  "seoDescription": "Flat-fee wills, trusts and estate planning for individuals and families across New York, with offices in Queens and Manhattan. Book your Peace-of-Mind Planning Session.",
+  "seoTitle": "NYC & Long Island Estate Planning Attorney | Bartal Law Life & Legacy",
+  "seoDescription": "Tailored Family Estate Plans, including wills, Trusts, Medicaid Planning, Special Needs Planning, Powers of Attorney, Healthcare Directives, Proxies, Guardianship, Probate, Administration, and other related estate planning tools for individuals and families across New York, with offices in Queens and Manhattan. Book your Peace-of-Mind Planning Session.",
   "hero": {
-    "tagline": "Welcome to Bartal Law · NYC Estate Planning Attorney",
+    "tagline": "Bartal Law · NYC and Long Island Estate Planning Attorney",
     "slides": [
       {
-        "tab": "Estate Planning",
-        "eyebrow": "Estate Planning",
+        "tab": "Estate Planning NYC",
+        "eyebrow": "Estate Planning, Medicaid Planning, Wills, Trusts, Probate, Adminstration, Guardianship",
         "headline": "An Everlasting Gift to You and Your Loved Ones",
         "sub": "Protect your loved ones, preserve your assets, prepare for life’s uncertainties, and build your legacy with personalized Wills, Trusts, Legal Directives and Estate Planning Solutions.",
         "image": "/images/hero/slide-1.webp",
@@ -17,8 +17,8 @@
       {
         "tab": "Your Future Self Will Thank You",
         "eyebrow": "",
-        "headline": "Pass On More Than Assets.",
-        "sub": "Your values, your stories and your generosity, carried forward for generations.",
+        "headline": "Pass On A Legacy!",
+        "sub": "Your values, your assets, your creations, your stories and your generosity, carried forward for generations.",
         "image": "/images/hero/slide-2.webp",
         "alt": "Hands of a family together holding a small tree growing from coins",
         "focus": "60% 50%",
@@ -33,6 +33,61 @@
         "alt": "A green road sign reading Plan Ahead against a blue sky",
         "focus": "50% 60%",
         "photoRightOnly": true
+      }
+    ]
+  },
+  "practiceAreas": {
+    "eyebrow": "Practice areas",
+    "heading": "How we help New York families",
+    "lead": "Flat-fee legal services for individuals and families in Queens, Manhattan and across New York.",
+    "items": [
+      {
+        "title": "Estate Planning",
+        "text": "A complete plan for your assets, your children and your future care.",
+        "link": "/estate-planning-services-in-new-york/",
+        "icon": "shield"
+      },
+      {
+        "title": "Wills & Trusts",
+        "text": "Wills and living trusts that keep your family out of court.",
+        "link": "/wills-and-trusts-services-in-new-york/",
+        "icon": "scroll"
+      },
+      {
+        "title": "Medicaid Planning",
+        "text": "Qualify for long-term care while protecting your home and savings.",
+        "link": "/medicaid-planning-services/",
+        "icon": "medical"
+      },
+      {
+        "title": "Special Needs Planning",
+        "text": "Provide for a loved one without risking their government benefits.",
+        "link": "/protecting-your-child-with-special-needs/",
+        "icon": "hand"
+      },
+      {
+        "title": "Asset Protection",
+        "text": "Shield what you’ve built from creditors, lawsuits and care costs.",
+        "link": "/nyc-asset-protection-lawyer-services/",
+        "icon": "lock"
+      },
+      {
+        "title": "Administration",
+        "text": "Settling an estate when there is no will, step by step.",
+        "link": "/probate-services/",
+        "icon": "folder"
+      },
+      {
+        "title": "Probate",
+        "text": "Guidance for executors and families through New York probate.",
+        "link": "/probate-services/",
+        "icon": "gavel"
+      },
+      {
+        "title": "Guardianship",
+        "text": "Guardianship for minors and adults who need someone in their corner.",
+        "link": "/guardianship-services/",
+        "icon": "family"
       }
     ]
   },
@@ -108,7 +163,7 @@
   },
   "services": {
     "eyebrow": "What we do",
-    "heading": "Prepared for emergencies, planning and legacy",
+    "heading": "Planning for Life’s Uncertainties, Preserving Your Legacy",
     "lead": "Personalized estate planning for New York individuals and families, organized around what matters most to you.",
     "button": "See all services",
     "tiers": [

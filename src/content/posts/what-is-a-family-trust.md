@@ -18,7 +18,7 @@ readingMinutes: 10
  <p>A family trust is only one tool among several. To see how it stacks up against the alternatives, our guide to the <a href="/trusts-explained-types-pros-and-cons/">different types of trusts</a> breaks each one down.</p>
         <h2>How a Family Trust Works in New York</h2>
   <p><img src="/images/wp/2026/06/How-a-Family-Trust-Works.webp" alt="Diagram of grantor, trustee, and beneficiary roles" width="1536" height="1024" loading="lazy" decoding="async" /></p>
- <p>Every trust runs on three roles. Once you see who they are, the whole thing clicks into place.</p>
+ <p>Every trust runs on three roles. Once you see who they are, the whole thing clicks into place. (For the practical side of creating one, see <a href="/how-to-set-up-a-trust-in-new-york/">how to set up a trust in New York</a>.)</p>
  <h3>The Grantor</h3>
  <p>That is you, assuming you are the one setting it up. The grantor creates the trust and decides what goes inside. You might also hear the words settlor or trustmaker tossed around. Same job, different label. You pick the assets, the beneficiaries, and the rules.</p>
  <h3>The Trustee</h3>

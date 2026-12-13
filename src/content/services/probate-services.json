@@ -1,12 +1,12 @@
 {
   "slug": "probate-services",
   "title": "Probate Services",
-  "description": "Need help with probate services in New York? Bartal Law handles legal paperwork, resolves disputes, and ensures efficient estate administration with care and expertise.",
+  "description": "Probate and estate administration in New York. Bartal Law guides executors and families through Surrogate’s Court with clear, upfront pricing.",
   "sections": [
     {
       "kind": "content",
       "heading": "Trusted Probate Services Attorney in New York",
-      "lead": "<p><strong><em><strong>Ensure Your Loved One’s Estate is Handled with Care and Expertise</strong></em></strong></p><p><strong>Expert Guidance for a Stress-Free Probate Process</strong></p><p>Navigating probate can be overwhelming—but you don’t have to face it alone. At Bartal Law, we combine legal expertise with personalized support to help New Yorkers settle estates efficiently, compassionately, and in full compliance with the law.</p>",
+      "lead": "<p><strong>Ensure Your Loved One’s Estate Is Handled with Care and Expertise</strong></p><p><strong>Expert Guidance for a Stress-Free Probate Process</strong></p><p>Navigating probate can be overwhelming—but you don’t have to face it alone. At Bartal Law, we combine legal expertise with personalized support to help New Yorkers settle estates efficiently, compassionately, and in full compliance with the law.</p>",
       "items": [],
       "images": [],
       "links": [
@@ -71,6 +71,14 @@
       "links": []
     },
     {
+      "kind": "content",
+      "heading": "Estate Administration (When There Is No Will)",
+      "lead": "<p>When someone passes away without a will, their estate goes through <strong>administration</strong> instead of probate. New York’s Surrogate’s Court appoints an administrator, usually a close family member, and issues Letters of Administration that give that person the authority to act for the estate.</p><p>The administrator then gathers the assets, pays debts and taxes, and distributes what remains to the heirs that New York’s intestacy law names, in the order the law sets out. We guide administrators through each step:</p><ul><li>Filing the petition and getting Letters of Administration</li><li>Locating heirs and giving the required notices</li><li>Collecting assets and paying the estate’s debts and taxes</li><li>Distributing the estate and closing it with the court</li></ul>",
+      "items": [],
+      "images": [],
+      "links": []
+    },
+    {
       "kind": "location",
       "heading": "Our Location In New York"
     },
@@ -125,7 +133,7 @@
         },
         {
           "q": "What Happens if There’s No Will?",
-          "a": "<p>Without a valid will, the estate is distributed according to New York’s intestacy laws. We help ensure the process runs smoothly and that legal requirements are met.</p>"
+          "a": "<p>Without a valid will, the estate goes through administration: the Surrogate’s Court appoints an administrator, and the estate is distributed according to New York’s intestacy laws. <a href=\"#estate-administration-when-there-is-no-will\">See how estate administration works</a>.</p>"
         }
       ]
     },

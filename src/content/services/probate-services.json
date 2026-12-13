@@ -43,6 +43,31 @@
     },
     {
       "kind": "content",
+      "heading": "First Steps After a Loved One Passes",
+      "lead": "<p>If you’ve just lost someone, you don’t need to do everything at once. These first steps protect the estate and make probate smoother:</p>",
+      "items": [
+        {
+          "title": "Get several death certificates",
+          "html": "<p>Banks, insurers and the court will each ask for one. Order more copies than you think you need.</p>"
+        },
+        {
+          "title": "Find the original will",
+          "html": "<p>The court needs the original signed will, not a copy. Check home files, a safe deposit box or the attorney who drafted it.</p>"
+        },
+        {
+          "title": "Secure the property",
+          "html": "<p>Lock up the home, keep insurance in force and keep valuables safe until someone has legal authority to act.</p>"
+        },
+        {
+          "title": "Don’t distribute or sell anything yet",
+          "html": "<p>Until the court appoints an executor or administrator, no one has authority to sell assets, pay debts or hand out belongings. Acting too early can create personal liability.</p>"
+        }
+      ],
+      "images": [],
+      "links": []
+    },
+    {
+      "kind": "content",
       "heading": "Comprehensive Probate Services",
       "lead": "",
       "items": [
@@ -134,6 +159,14 @@
         {
           "q": "What Happens if There’s No Will?",
           "a": "<p>Without a valid will, the estate goes through administration: the Surrogate’s Court appoints an administrator, and the estate is distributed according to New York’s intestacy laws. <a href=\"#estate-administration-when-there-is-no-will\">See how estate administration works</a>.</p>"
+        },
+        {
+          "q": "Do all assets go through probate?",
+          "a": "<p>No. Assets held jointly with a right of survivorship, accounts and policies with a named beneficiary (such as life insurance, retirement accounts and payable-on-death accounts), and assets held in a living trust usually pass outside probate. Assets in the deceased person’s name alone generally go through probate.</p>"
+        },
+        {
+          "q": "Where is probate filed in New York?",
+          "a": "<p>Probate is filed in the Surrogate’s Court of the county where the person lived at the time of death.</p>"
         }
       ]
     },

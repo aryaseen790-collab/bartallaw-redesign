@@ -56,6 +56,7 @@ const faq = body.find((s) => s.kind === 'faq');
 // The booking strip sits just before the FAQ (or before the last section).
 const stripBefore = faq ?? body[body.length - 1];
 const words = (h = '') => h.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+const toc = body.filter((s) => s.heading).map((s) => ({ id: slugify(s.heading), label: s.heading }));
 const stepTitle = (t: string) => t.replace(/^Step\s*\d+\s*[:.–-]?\s*/i, '');
 const schema = [
   {
@@ -96,15 +97,22 @@ const others = services.filter((s) => s.href !== meta.href);
     </Fragment>
   </PageHero>
 
+  <nav class="toc" aria-label="On this page" data-toc>
+    <p class="toc__label">On this page</p>
+    <ol>
+      {toc.map((t) => <li><a href={`#${t.id}`} data-toc-link={t.id}><span class="toc__dot" aria-hidden="true"></span><span class="toc__text">{t.label}</span></a></li>)}
+    </ol>
+  </nav>
+
   <div class="svc">
       {body.map((s) => {
         const id = slugify(s.heading);
         const strip = s === stripBefore && (
           <aside class="strip" aria-label="Book a session">
             <div class="container strip__inner">
-              <p class="strip__text"><strong>Not sure where to start?</strong> A 60-minute Peace-of-Mind Planning Session on Zoom covers what your family needs and what it costs.</p>
-              <div class="strip__actions">
-                <a href="/book-a-session/" data-cta="service-strip" class="btn btn--primary">Book a session</a>
+              <p class="strip__text" data-reveal="left"><strong>Not sure where to start?</strong> A 60-minute Peace-of-Mind Planning Session on Zoom covers what your family needs and what it costs.</p>
+              <div class="strip__actions" data-reveal="right">
+                <a href="/book-a-session/" data-cta="service-strip" class="btn btn--primary" data-magnetic>Book a session</a>
                 <a href={site.phoneHref} class="strip__call">Call {site.phone}</a>
               </div>
             </div>
@@ -115,12 +123,12 @@ const others = services.filter((s) => s.href !== meta.href);
           <>{strip}<section class="sx sx--faq" id={id} aria-labelledby={`${id}-h`}>
             <div class="container">
               <div class="sx__top">
-                <h2 id={`${id}-h`} class="rule">{s.heading}</h2>
-                <p class="ed__note">More answers on our <a href="/faq/">FAQ page</a>, or <a href="/contact-us/#message">send us your question</a>.</p>
+                <h2 id={`${id}-h`} class="rule" data-split>{s.heading}</h2>
+                <p class="ed__note" data-reveal="up" data-reveal-delay="150">More answers on our <a href="/faq/">FAQ page</a>, or <a href="/contact-us/#message">send us your question</a>.</p>
               </div>
-              <div class="faq-list faq-list--wide">
+              <div class="faq-list faq-list--wide" data-stagger="70">
                 {s.items!.map((f, i) => (
-                  <details class="faq-item" open={i === 0}>
+                  <details class="faq-item fx-spot" open={i === 0} data-reveal="up">
                     <summary>{f.q}</summary>
                     <div class="faq-answer" set:html={f.a} />
                   </details>
@@ -135,10 +143,10 @@ const others = services.filter((s) => s.href !== meta.href);
         if (isAreas(s)) return (
           <>{strip}<section class="sx" id={id} aria-labelledby={`${id}-h`}>
             <div class="container">
-              <div class="sx__top"><h2 id={`${id}-h`} class="rule">{s.heading}</h2></div>
-              <ul class="areas">
+              <div class="sx__top"><h2 id={`${id}-h`} class="rule" data-split>{s.heading}</h2></div>
+              <ul class="areas" data-stagger="80">
                 {s.items!.map((it) => (
-                  <li class="area">
+                  <li class="area fx-spot" data-reveal="up">
                     <svg class="area__pin" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
                     <div><h3>{it.title!.replace(/^Estate Planning In /i, '')}</h3><div class="area__text" set:html={it.html.replace(BTN_RE, '')} /></div>
                   </li>
@@ -153,14 +161,14 @@ const others = services.filter((s) => s.href !== meta.href);
           <>{strip}<section class="sx sx--steps" id={id} aria-labelledby={`${id}-h`}>
             <div class="container">
               <div class="steps__head">
-                <h2 id={`${id}-h`}>{s.heading}</h2>
-                {s.lead && <div class="prose" set:html={s.lead} />}
+                <h2 id={`${id}-h`} data-split>{s.heading}</h2>
+                {s.lead && <div class="prose" data-reveal="up" data-reveal-delay="120" set:html={s.lead} />}
               </div>
               <div class="path" data-scroll-progress style={`--n:${s.items!.length}`}>
                 <span class="path__rail" aria-hidden="true"><span class="path__fill"></span></span>
-                <ol class="path__list">
+                <ol class="path__list" data-stagger="130">
                   {s.items!.map((it, i) => (
-                    <li class="path__step">
+                    <li class="path__step" data-reveal="up">
                       <span class="path__num" aria-hidden="true">{i + 1}</span>
                       <h3><span class="sr-only">Step {i + 1}: </span>{stepTitle(it.title || '')}</h3>
                       <div class="path__text" set:html={it.html} />
@@ -177,26 +185,27 @@ const others = services.filter((s) => s.href !== meta.href);
             <div class="band__glow" aria-hidden="true" data-parallax="0.12"></div>
             <div class="container">
               <div class="band__head">
-                <h2 id={`${id}-h`} class:list={{ 'band__h--long': s.heading.length > 34 }}>{s.heading}</h2>
-                {(featureList.length ? featureIntro : s.lead) && <div class="band__lead" set:html={featureList.length ? featureIntro : s.lead} />}
+                <h2 id={`${id}-h`} data-split class:list={{ 'band__h--long': s.heading.length > 34 }}>{s.heading}</h2>
+                {(featureList.length ? featureIntro : s.lead) && <div class="band__lead" data-reveal="up" data-reveal-delay="150" set:html={featureList.length ? featureIntro : s.lead} />}
               </div>
               {featureList.length > 0 ? (
-                <ul class="roster">
-                  {featureList.map((t) => <li set:html={t} />)}
-                  <li class="roster__more">…and more, tailored to your family</li>
+                <ul class="roster" data-stagger="60">
+                  {featureList.map((t) => <li data-reveal="up" set:html={t} />)}
+                  <li class="roster__more" data-reveal="up">…and more, tailored to your family</li>
                 </ul>
               ) : (
-              <ul class="index">
-                {s.items!.map((it) => (
-                  <li class="index__row" tabindex="-1">
-                    <h3 class="index__title">{it.title}</h3>
+              <ul class="index" data-stagger="90">
+                {s.items!.map((it, i) => (
+                  <li class="index__row" data-reveal="left">
+                    <h3 class="index__title"><span class="index__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{it.title}</h3>
+                    <svg class="index__arrow" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                     <div class="index__text" set:html={it.html} />
                   </li>
                 ))}
               </ul>
               )}
               {s.links && s.links.length > 0 && (
-                <p class="band__cta">{s.links.map((l) => <a href={l.href} class="btn btn--primary">{l.label}</a>)}</p>
+                <p class="band__cta">{s.links.map((l) => <a href={l.href} class="btn btn--primary" data-magnetic>{l.label}</a>)}</p>
               )}
             </div>
           </section></>
@@ -206,11 +215,14 @@ const others = services.filter((s) => s.href !== meta.href);
         const n = words(s.lead);
         const mode = img ? 'media' : n <= 70 ? 'side' : n <= 600 ? 'cols' : 'narrow';
         const points = s.items && s.items.length > 0 && (
-          <ul class:list={['points', { 'points--3': s.items.length % 3 === 0 || s.items.length >= 5 }]}>
-            {s.items.map((it) => (
-              <li class="point">
-                <h3>{it.title}</h3>
-                <div class="prose" set:html={it.html} />
+          <ul class:list={['points', { 'points--3': s.items.length % 3 === 0 || s.items.length >= 5 }]} data-stagger="90">
+            {s.items.map((it, i) => (
+              <li class="point" data-reveal="up">
+                <div class="point__card fx-spot" data-tilt="5">
+                  <span class="point__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <h3>{it.title}</h3>
+                  <div class="prose" set:html={it.html} />
+                </div>
               </li>
             ))}
           </ul>
@@ -222,43 +234,44 @@ const others = services.filter((s) => s.href !== meta.href);
         );
         return (
           <>{strip}<section class:list={['sx', { 'sx--tint': (s.items?.length ?? 0) > 0 && !img }]} id={id} aria-labelledby={`${id}-h`}>
+            {(s.items?.length ?? 0) > 0 && !img && <span class="sx__orb" aria-hidden="true" data-parallax="0.25"></span>}
             <div class="container">
               {mode === 'media' && (
                 <div class="media">
                   <div class="media__text">
-                    <h2 id={`${id}-h`} class="rule">{s.heading}</h2>
-                    {s.lead && <div class="prose ed__prose" set:html={s.lead} />}
+                    <h2 id={`${id}-h`} class="rule" data-split>{s.heading}</h2>
+                    {s.lead && <div class="prose ed__prose" data-reveal="up" data-reveal-delay="120" set:html={s.lead} />}
                     {s.items && s.items.length > 0 && (
-                      <ul class="media__points">
+                      <ul class="media__points" data-stagger="100">
                         {s.items.map((it) => (
-                          <li class="point"><h3>{it.title}</h3><div class="prose" set:html={it.html} /></li>
+                          <li class="point point--flat" data-reveal="up"><h3>{it.title}</h3><div class="prose" set:html={it.html} /></li>
                         ))}
                       </ul>
                     )}
                     {cta}
                   </div>
-                  <figure class="media__img" data-zoom="1.12">
+                  <figure class="media__img" data-zoom="1.12" data-reveal="clip">
                     <img src={img!.src} alt={img!.alt} loading="lazy" decoding="async" />
                   </figure>
                 </div>
               )}
               {mode === 'side' && (
                 <div class="side">
-                  <h2 id={`${id}-h`} class="rule">{s.heading}</h2>
-                  <div>{s.lead && <div class="prose ed__prose" set:html={s.lead} />}{!points && cta}</div>
+                  <h2 id={`${id}-h`} class="rule" data-split>{s.heading}</h2>
+                  <div>{s.lead && <div class="prose ed__prose" data-reveal="up" data-reveal-delay="120" set:html={s.lead} />}{!points && cta}</div>
                 </div>
               )}
               {mode === 'cols' && (
                 <>
-                  <div class="sx__top"><h2 id={`${id}-h`} class="rule">{s.heading}</h2></div>
-                  {s.lead && <div class="prose ed__prose prose-cols" set:html={s.lead} />}
+                  <div class="sx__top"><h2 id={`${id}-h`} class="rule" data-split>{s.heading}</h2></div>
+                  {s.lead && <div class="prose ed__prose prose-cols" data-reveal="up" data-reveal-delay="120" set:html={s.lead} />}
                   {!points && cta}
                 </>
               )}
               {mode === 'narrow' && (
                 <div class="narrow">
-                  <h2 id={`${id}-h`} class="rule">{s.heading}</h2>
-                  {s.lead && <div class="prose ed__prose" set:html={s.lead} />}
+                  <h2 id={`${id}-h`} class="rule" data-split>{s.heading}</h2>
+                  {s.lead && <div class="prose ed__prose" data-reveal="up" data-reveal-delay="120" set:html={s.lead} />}
                   {!points && cta}
                 </div>
               )}
@@ -292,6 +305,50 @@ const others = services.filter((s) => s.href !== meta.href);
 
   <CtaBand heading={closing?.heading} text={closing?.lead ? plain(closing.lead) : undefined} />
 </Base>
+
+<script>
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(pointer: fine)').matches;
+
+  // Cursor spotlight on cards
+  if (fine && !reduced) {
+    document.querySelectorAll<HTMLElement>('.fx-spot').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--sx', `${e.clientX - r.left}px`);
+        el.style.setProperty('--sy', `${e.clientY - r.top}px`);
+      });
+    });
+  }
+
+  // Process steps light up as the path reaches them
+  const steps = [...document.querySelectorAll<HTMLElement>('.path__step')];
+  if (steps.length) {
+    const sio = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('is-lit'); sio.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -38% 0px' });
+    steps.forEach((s) => sio.observe(s));
+  }
+
+  // "On this page" rail: show after the hero, highlight the section in view
+  const toc = document.querySelector<HTMLElement>('[data-toc]');
+  if (toc) {
+    const links = new Map([...toc.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')].map((a) => [a.dataset.tocLink!, a]));
+    const targets = [...links.keys()].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const first = targets[0];
+    const last = document.querySelector('.svc');
+    const onScroll = () => {
+      const top = first ? first.getBoundingClientRect().top : 0;
+      const end = last ? last.getBoundingClientRect().bottom : 0;
+      toc.classList.toggle('is-on', top < innerHeight * 0.5 && end > innerHeight * 0.5);
+      let current = targets[0]?.id;
+      for (const t of targets) if (t.getBoundingClientRect().top < innerHeight * 0.4) current = t.id;
+      links.forEach((a, id) => a.classList.toggle('is-active', id === current));
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+</script>
 
 <style>
   .hero-badge { display: grid; grid-template-columns: auto auto; align-items: center; gap: 0 .5rem; padding: .8rem 1.1rem; border-radius: 16px; background: var(--white); color: var(--text); box-shadow: 0 20px 40px -14px rgba(0,0,0,.45); }
@@ -341,8 +398,9 @@ const others = services.filter((s) => s.href !== meta.href);
   .narrow h2 { margin-bottom: 1.75rem; }
 
   /* Points: flowing columns (no holes under short points) */
-  .points { list-style: none; margin: clamp(2.25rem, 4vw, 3rem) 0 0; padding: 0; columns: 2 300px; column-gap: clamp(2rem, 4vw, 3.5rem); }
-  .points--3 { columns: 3 260px; }
+  .points { list-style: none; margin: clamp(2.25rem, 4vw, 3rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 2.4vw, 2rem); }
+  .points--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .points > .point { margin: 0; }
   .point { break-inside: avoid; margin-bottom: 2.25rem; padding-top: 1.1rem; border-top: 2px solid var(--turquoise); }
   .point h3 { font-size: 1.12rem; margin: 0 0 .5rem; color: var(--blue-teal); }
   .point .prose { font-size: .98rem; color: var(--text-muted); }
@@ -423,6 +481,99 @@ const others = services.filter((s) => s.href !== meta.href);
   .more-services a { display: inline-block; padding: .55rem 1.1rem; border-radius: 999px; background: var(--white); border: 1px solid var(--line); color: var(--blue-teal); font-weight: 600; text-decoration: none; transition: background .2s, color .2s; }
   .more-services a:hover { background: var(--blue-teal); color: var(--white); }
 
+
+  /* =================== motion & interaction layer =================== */
+  /* heading rule grows in after the words */
+  .motion-on .rule::after { transform: scaleX(0); transform-origin: left; transition: transform .9s var(--ease-out) .35s; }
+  .motion-on .rule.is-in::after { transform: scaleX(1); }
+
+  /* soft drifting orb behind tinted sections */
+  .sx--tint { overflow: hidden; isolation: isolate; }
+  .sx__orb { position: absolute; z-index: -1; width: 520px; height: 520px; right: -160px; top: -120px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(41,213,197,.22), transparent 65%); filter: blur(10px); animation: orb-drift 18s ease-in-out infinite alternate; }
+  @keyframes orb-drift { to { translate: -80px 60px; scale: 1.15; } }
+
+  /* points become interactive cards */
+  .point { border-top: 0; padding-top: 0; }
+  .point__card { position: relative; overflow: hidden; isolation: isolate; height: 100%; padding: 1.6rem 1.5rem 1.5rem; border-radius: 18px; background: rgba(255,255,255,.92); border: 1px solid rgba(11,110,138,.12); box-shadow: 0 1px 2px rgba(8,40,52,.04), 0 12px 30px -22px rgba(8,40,52,.35); transition: transform .6s var(--ease-out), box-shadow .4s, border-color .4s; }
+  .point__card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--turquoise), var(--blue-teal), var(--yellow), var(--turquoise)); background-size: 300% 100%; transform: scaleX(.18); transform-origin: left; transition: transform .7s var(--ease-out); }
+  .point__card:hover { border-color: rgba(41,213,197,.5); box-shadow: 0 1px 2px rgba(8,40,52,.05), 0 30px 50px -28px rgba(8,40,52,.5); }
+  .point__card:hover::before { transform: scaleX(1); animation: bar-flow 3s linear infinite; }
+  @keyframes bar-flow { to { background-position: 300% 0; } }
+  .point__n { display: inline-grid; place-items: center; min-width: 2.4rem; height: 2.4rem; margin-bottom: .9rem; padding: 0 .5rem; border-radius: 12px; background: var(--turquoise-tint); color: var(--blue-teal); font-family: var(--font-display); font-weight: 800; font-size: .9rem; letter-spacing: .04em; transition: background .4s, color .4s, transform .5s var(--ease-spring); }
+  .point__card:hover .point__n { background: var(--blue-teal); color: var(--white); transform: rotate(-6deg) scale(1.08); }
+  .point--flat { padding-left: 1.1rem; border-left: 3px solid var(--turquoise); }
+
+  /* cursor spotlight shared by cards, steps, areas and FAQ */
+  .fx-spot { --sx: 50%; --sy: -200px; }
+  .point__card.fx-spot { background-image: radial-gradient(380px circle at var(--sx) var(--sy), rgba(41,213,197,.14), transparent 60%); }
+  .area.fx-spot, .faq-item.fx-spot { background-image: radial-gradient(320px circle at var(--sx) var(--sy), rgba(41,213,197,.12), transparent 60%); }
+
+  /* services index: numbers, arrow, sweep */
+  .index__n { display: block; margin-bottom: .45rem; font-family: var(--font-body); font-size: .8rem; font-weight: 700; letter-spacing: .18em; color: var(--yellow); }
+  .index__row { padding-right: 3.5rem; }
+  .index__row::after { content: ''; position: absolute; inset: 0 -1.5rem; z-index: -1; border-radius: 14px; background: linear-gradient(90deg, rgba(41,213,197,.12), rgba(41,213,197,0)); opacity: 0; transition: opacity .4s; }
+  .index__row:hover::after { opacity: 1; }
+  .index__arrow { position: absolute; right: 0; top: clamp(1.6rem, 2.8vw, 2.2rem); color: var(--turquoise); opacity: 0; transform: translateX(-16px); transition: opacity .35s, transform .5s var(--ease-out); }
+  .index__row:hover .index__arrow { opacity: 1; transform: none; }
+
+  /* roster pills react */
+  .roster li { transition: color .3s, transform .4s var(--ease-out); }
+  .roster li:hover { color: var(--turquoise); transform: translateX(6px); }
+
+  /* steps: cards that light up */
+  .path__step { position: relative; padding: 0 .25rem 1rem; border-radius: 18px; transition: transform .5s var(--ease-out); }
+  .path__step:hover { transform: translateY(-6px); }
+  .path__num { position: relative; transition: background .5s, border-color .5s, color .5s, transform .6s var(--ease-spring), box-shadow .5s; }
+  .path__num::after { content: ''; position: absolute; inset: -9px; border-radius: 50%; border: 2px solid var(--turquoise); opacity: 0; }
+  .motion-on .path__step:not(:first-child) .path__num { transform: scale(.7); }
+  .path__step.is-lit .path__num, .path__step:hover .path__num { transform: scale(1); }
+  .path__step.is-lit:not(:first-child) .path__num { background: var(--blue-teal); color: var(--white); }
+  .path__step.is-lit .path__num::after { animation: ring 1.4s var(--ease-out) 1; }
+  @keyframes ring { from { opacity: .9; transform: scale(.8); } to { opacity: 0; transform: scale(1.5); } }
+
+  /* areas */
+  .area { padding: 1.1rem 1rem 1rem; border-radius: 14px; transition: background-color .3s, box-shadow .4s, transform .5s var(--ease-out); }
+  .area:hover { background-color: var(--white); box-shadow: 0 20px 40px -28px rgba(8,40,52,.45); transform: translateY(-4px); }
+  .area:hover .area__pin { animation: pin-hop .6s var(--ease-spring); }
+  @keyframes pin-hop { 40% { transform: translateY(-6px); } }
+
+  /* FAQ: smooth open, hover */
+  .sx--faq .faq-item { transition: border-color .3s, box-shadow .4s, transform .4s var(--ease-out); interpolate-size: allow-keywords; }
+  .sx--faq .faq-item:hover { box-shadow: 0 18px 36px -28px rgba(8,40,52,.5); transform: translateY(-2px); }
+  .sx--faq .faq-item::details-content { block-size: 0; overflow: hidden; transition: block-size .45s var(--ease-out), content-visibility .45s allow-discrete; }
+  .sx--faq .faq-item[open]::details-content { block-size: auto; }
+
+  /* booking strip: slow light sweep */
+  .strip { position: relative; overflow: hidden; isolation: isolate; }
+  .strip::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.45) 50%, transparent 70%); background-size: 250% 100%; animation: strip-sweep 6s ease-in-out infinite; }
+  @keyframes strip-sweep { from { background-position: 150% 0; } to { background-position: -100% 0; } }
+
+  /* media photo frame lifts */
+  .media__img { transition: box-shadow .5s, transform .6s var(--ease-out); }
+  .media__img:hover { transform: translateY(-6px); box-shadow: 26px 26px 0 -2px var(--turquoise-tint), 0 40px 70px -40px rgba(8,40,52,.7); }
+
+  /* "On this page" rail (wide screens) */
+  .toc { position: fixed; z-index: 40; left: max(6px, calc((100vw - 1440px) / 2 - 40px)); top: 50%; translate: -12px -50%; opacity: 0; pointer-events: none; transition: opacity .4s, translate .5s var(--ease-out); }
+  .toc.is-on { opacity: 1; translate: 0 -50%; pointer-events: auto; }
+  .toc__label { max-height: 0; overflow: hidden; opacity: 0; transition: opacity .3s, max-height .4s; margin: 0; font-size: .68rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--text-muted); }
+  .toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .15rem; }
+  .toc a { display: flex; align-items: center; gap: .6rem; padding: .3rem 0; text-decoration: none; color: var(--text-muted); font-size: .8rem; }
+  .toc__dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: rgba(11,110,138,.25); transition: background .3s, transform .4s var(--ease-spring), box-shadow .3s; }
+  .toc__text { max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; padding: .2rem 0; transition: max-width .45s var(--ease-out), opacity .3s; }
+  .toc:hover .toc__text, .toc:focus-within .toc__text { max-width: 260px; opacity: 1; white-space: normal; }
+  .toc:hover .toc__label, .toc:focus-within .toc__label { max-height: 2rem; opacity: 1; margin-bottom: .6rem; }
+  .toc:hover, .toc:focus-within { background: rgba(255,255,255,.95); box-shadow: 0 20px 40px -24px rgba(8,40,52,.4); border-radius: 14px; }
+  .toc { padding: .8rem .9rem; transition: opacity .4s, translate .5s var(--ease-out), background .3s, box-shadow .3s; }
+  .toc a:hover .toc__dot, .toc a.is-active .toc__dot { background: var(--turquoise); transform: scale(1.5); box-shadow: 0 0 0 4px rgba(41,213,197,.2); }
+  .toc a.is-active { color: var(--blue-teal); font-weight: 600; }
+  @media (max-width: 1279px) { .toc { display: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sx__orb, .strip::before, .point__card:hover::before { animation: none; }
+    .point__card, .path__step, .area, .media__img, .roster li, .sx--faq .faq-item { transition: none; transform: none !important; }
+    .motion-on .path__step:not(:first-child) .path__num { transform: none; }
+  }
+
   @media (max-width: 960px) {
     .media, .side, .band__head, .steps__head, .index__row { grid-template-columns: 1fr; }
     .media__img { min-height: 0; aspect-ratio: 4 / 3; }
@@ -434,6 +585,7 @@ const others = services.filter((s) => s.href !== meta.href);
     .path__num { grid-row: span 2; }
     .path__step h3 { margin-top: .9rem; }
     .insights { grid-template-columns: 1fr 1fr; }
+    .points--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 640px) {
     .points, .areas, .insights { grid-template-columns: 1fr; }

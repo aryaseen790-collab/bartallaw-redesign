@@ -80,7 +80,7 @@
       "items": [
         {
           "title": "Simple & Convenient",
-          "html": "<p>We understand that estate planning can be a complex endeavor, that is why we try to make it convenient for you with our simplified four-step process. We are here to guide you ever step of the way, explain things in plain language, hear you and customize a plan that fits your unique needs. We will be discussing the costs upfront with you, so there will not be surprises of billable hours. Have a pressing question? You can reach out to me without worrying that it’ll go on your bill. Flat fees actually encourages greater communication and efficiency!</p>"
+          "html": "<p>We understand that estate planning can be a complex endeavor, that is why we try to make it convenient for you with our simplified four-step process. We are here to guide you every step of the way, explain things in plain language, hear you and customize a plan that fits your unique needs. We will be discussing the costs upfront with you, so there will not be surprises of billable hours. Have a pressing question? You can reach out to me without worrying that it’ll go on your bill. Flat fees actually encourage greater communication and efficiency!</p>"
         },
         {
           "title": "Accessible & Protective",
@@ -88,7 +88,61 @@
         },
         {
           "title": "Caring & Meaningful",
-          "html": "<p>We</p><a href=\"/book-a-session/\">transform estate planning</a><p>from a legal obligation into a proactive and empowering journey for our clients. We go beyond paperwork and legalese, offering a service that is not just about securing assets but about crafting a legacy that reflects your values, and story. An empowering experience that protects your loved ones. We are committed to making the process simplified, accessible, and, above all, encouraging. Let us guide you through the steps of estate planning with care and expertise, turning what may seem like a daunting task into a positive and empowering investment in your family’s future. Secure peace of mind today, get started with your planning session.</p><p><a href=\"/book-a-session/\">Get Started</a></p>"
+          "html": "<p>We <a href=\"/book-a-session/\">transform estate planning</a> from a legal obligation into a proactive and empowering journey for our clients. We go beyond paperwork and legalese, offering a service that is not just about securing assets but about crafting a legacy that reflects your values, and story. An empowering experience that protects your loved ones. We are committed to making the process simplified, accessible, and, above all, encouraging. Let us guide you through the steps of estate planning with care and expertise, turning what may seem like a daunting task into a positive and empowering investment in your family’s future. Secure peace of mind today, get started with your planning session.</p><p><a href=\"/book-a-session/\">Get Started</a></p>"
+        }
+      ],
+      "images": [],
+      "links": []
+    },
+    {
+      "kind": "content",
+      "heading": "What Happens Without an Estate Plan in New York?",
+      "lead": "<p>If you don’t make a plan, New York law makes one for you, and it may not be what you would have chosen.</p>",
+      "items": [
+        {
+          "title": "The state decides who inherits",
+          "html": "<p>Your assets pass under New York’s intestacy rules. If you are married with children, your spouse receives the first $50,000 plus half of the rest, and your children share the remainder. An unmarried partner, a stepchild or a close friend receives nothing.</p>"
+        },
+        {
+          "title": "A court chooses your children’s guardian",
+          "html": "<p>Without a will naming a guardian, the Family or Surrogate’s Court decides who raises your minor children, and a court may also supervise the money they inherit until they turn 18.</p>"
+        },
+        {
+          "title": "Your family may need court approval to help you",
+          "html": "<p>If you become unable to make decisions and have no power of attorney or healthcare proxy, your loved ones may have to ask a court to appoint a guardian, which takes time and costs money.</p>"
+        },
+        {
+          "title": "Delays, costs and stress for those you love",
+          "html": "<p>Settling an estate without a plan usually takes longer and costs more, at the moment your family is grieving and least able to manage it.</p>"
+        }
+      ],
+      "images": [],
+      "links": []
+    },
+    {
+      "kind": "content",
+      "heading": "How It Works",
+      "lead": "<p>From your first call to your signed plan, here is what working with us looks like.</p>",
+      "items": [
+        {
+          "title": "Peace-of-Mind Planning Session",
+          "html": "<p>We meet via Zoom or phone to hear your needs, explain your options and discuss our flat fees, so you can make informed decisions.</p>"
+        },
+        {
+          "title": "Design Meeting",
+          "html": "<p>We dive into your family and asset details in a virtual working session and design a tailored, comprehensive estate plan.</p>"
+        },
+        {
+          "title": "Review Meeting",
+          "html": "<p>Before anything is finalized, we review the plan together for any last revisions.</p>"
+        },
+        {
+          "title": "Signing Ceremony",
+          "html": "<p>You sign with a notary and witnesses, then receive your official documents in a binder to keep somewhere safe.</p>"
+        },
+        {
+          "title": "Ongoing Maintenance & Advice",
+          "html": "<p>A complimentary review every 1–3 years, plus guidance and support through every stage of life.</p>"
         }
       ],
       "images": [],

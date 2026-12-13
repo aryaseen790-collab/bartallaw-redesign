@@ -19,7 +19,7 @@
     {
       "kind": "content",
       "heading": "What is Asset Protection and Why Does It Matter?",
-      "lead": "<p>Life is unpredictable, but your peace of mind doesn’t have to be. Asset protection is the key to ensuring that your hard-earned wealth, cherished property, and family’s financial future are shielded from unexpected challenges such as lawsuits, creditors, divorce, or bankruptcy.<br><br>At Bartal Law, we specialize in creating robust, personalized plans to help New Yorkers protect their assets and thrive—today and for generations to come.</p><p>“</p><em>At Bartal Law, we specialize in creating robust, personalized plans to help New Yorkers protect their assets and thrive—today and for generations to come</em><p>“</p>",
+      "lead": "<p>Life is unpredictable, but your peace of mind doesn’t have to be. Asset protection is the key to ensuring that your hard-earned wealth, cherished property, and family’s financial future are shielded from unexpected challenges such as lawsuits, creditors, divorce, or bankruptcy.</p><p>At Bartal Law, we specialize in creating robust, personalized plans to help New Yorkers protect their assets and thrive—today and for generations to come.</p><p><em>“We make a living by what we get, but we make a life by what we give.”</em></p>",
       "items": [],
       "images": [],
       "links": []
@@ -75,13 +75,96 @@
       "links": []
     },
     {
+      "kind": "content",
+      "heading": "Who Benefits From Asset Protection?",
+      "lead": "<p>Asset protection isn’t only for the very wealthy. It matters most for people with something to lose:</p>",
+      "items": [
+        {
+          "title": "Homeowners",
+          "html": "<p>Your home is often your largest asset. Planning can help keep it in the family, through long-term care, claims and the unexpected.</p>"
+        },
+        {
+          "title": "Business owners and professionals",
+          "html": "<p>Doctors, contractors, landlords and entrepreneurs face higher risk of lawsuits, and benefit from keeping personal and business assets separate.</p>"
+        },
+        {
+          "title": "Families planning for long-term care",
+          "html": "<p>Nursing-home care can cost a family its savings. Planning ahead can protect what you’ve built while keeping Medicaid within reach.</p>"
+        },
+        {
+          "title": "Parents and grandparents",
+          "html": "<p>Trusts can protect an inheritance from a child’s divorce, creditors or poor decisions, and provide for a loved one with special needs.</p>"
+        }
+      ],
+      "images": [],
+      "links": []
+    },
+    {
+      "kind": "content",
+      "heading": "How It Works",
+      "lead": "<p>Protecting your assets starts with understanding your goals. Here is how we work with you.</p>",
+      "items": [
+        {
+          "title": "Peace-of-Mind Planning Session",
+          "html": "<p>We meet via Zoom or phone to hear your needs, explain your options and discuss our flat fees, so you can make informed decisions.</p>"
+        },
+        {
+          "title": "Design Meeting",
+          "html": "<p>We dive into your family and asset details in a virtual working session and design a tailored, comprehensive estate plan.</p>"
+        },
+        {
+          "title": "Review Meeting",
+          "html": "<p>Before anything is finalized, we review the plan together for any last revisions.</p>"
+        },
+        {
+          "title": "Signing Ceremony",
+          "html": "<p>You sign with a notary and witnesses, then receive your official documents in a binder to keep somewhere safe.</p>"
+        },
+        {
+          "title": "Ongoing Maintenance & Advice",
+          "html": "<p>A complimentary review every 1–3 years, plus guidance and support through every stage of life.</p>"
+        }
+      ],
+      "images": [],
+      "links": []
+    },
+    {
+      "kind": "faq",
+      "heading": "Frequently Asked Questions",
+      "lead": "",
+      "items": [
+        {
+          "q": "When should I start asset protection planning?",
+          "a": "<p>As early as possible. Asset protection has to be in place before a claim or a need for care arises. Transfers made to avoid an existing creditor can be undone by a court, and Medicaid reviews transfers made in the years before an application.</p>"
+        },
+        {
+          "q": "Does a revocable living trust protect my assets from creditors?",
+          "a": "<p>No. Because you keep full control of a revocable trust, its assets are generally still reachable by your creditors. It avoids probate, but protection from creditors and long-term-care costs usually requires an irrevocable trust.</p>"
+        },
+        {
+          "q": "Will I lose control of my assets?",
+          "a": "<p>With an irrevocable trust you give up some direct control, but you choose who manages the trust and who benefits from it, and the trust can be designed around your goals.</p>"
+        },
+        {
+          "q": "Is asset protection legal?",
+          "a": "<p>Yes. Planning ahead with trusts, the right ownership structures and insurance is legal and widely used. What the law does not allow is hiding assets or moving them to avoid a debt you already owe.</p>"
+        },
+        {
+          "q": "Is asset protection only for the wealthy?",
+          "a": "<p>No. Homeowners, business owners, professionals and families planning for long-term care all benefit from protecting what they’ve built.</p>"
+        }
+      ],
+      "images": [],
+      "links": []
+    },
+    {
       "kind": "reviews",
       "heading": "What Clients Are Saying"
     },
     {
       "kind": "content",
       "heading": "Protect Your Future, Secure Your Legacy",
-      "lead": "<p><em>“We make a living by what we get, but we make a life by what we give.”</em></p><p>Because your peace of mind deserves more than luck.<br><strong><strong>At Bartal Law, our tailored asset protection plans safeguard your wealth and provide the financial security your family needs for generations to come.</strong></strong></p>",
+      "lead": "<p>Because your peace of mind deserves more than luck.<br><strong><strong>At Bartal Law, our tailored asset protection plans safeguard your wealth and provide the financial security your family needs for generations to come.</strong></strong></p>",
       "items": [],
       "images": [],
       "links": [

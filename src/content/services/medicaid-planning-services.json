@@ -40,7 +40,15 @@
     {
       "kind": "content",
       "heading": "Why Medicaid Planning Is Essential",
-      "lead": "<ul> <li><strong>Protect Your Assets</strong> – Minimize the financial burden while qualifying for Medicaid benefits.</li> <li><strong>Ensure Eligibility</strong> – Avoid costly mistakes by understanding and meeting Medicaid regulations.</li> <li><strong>Plan for Long-Term Care</strong> – Secure essential healthcare coverage for yourself or loved ones.</li> <li><strong>Protect Your Spouse</strong> – Plan so the spouse who stays at home keeps a secure place to live and enough to live on.</li> </ul><p><strong>Why Choose Bartal Law?</strong></p>",
+      "lead": "<ul> <li><strong>Protect Your Assets</strong> – Minimize the financial burden while qualifying for Medicaid benefits.</li> <li><strong>Ensure Eligibility</strong> – Avoid costly mistakes by understanding and meeting Medicaid regulations.</li> <li><strong>Plan for Long-Term Care</strong> – Secure essential healthcare coverage for yourself or loved ones.</li> <li><strong>Protect Your Spouse</strong> – Plan so the spouse who stays at home keeps a secure place to live and enough to live on.</li> </ul>",
+      "items": [],
+      "images": [],
+      "links": []
+    },
+    {
+      "kind": "content",
+      "heading": "Why Choose Bartal Law for Medicaid Planning?",
+      "lead": "",
       "items": [
         {
           "title": "Expert Guidance",
@@ -108,6 +116,35 @@
       "heading": "Bartal Law Insights"
     },
     {
+      "kind": "content",
+      "heading": "How It Works",
+      "lead": "<p>Every family’s situation is different. This is how we guide you from first questions to a plan in place.</p>",
+      "items": [
+        {
+          "title": "Peace-of-Mind Planning Session",
+          "html": "<p>We meet by Zoom or phone to understand your family, your health and care needs, and your assets and income, and explain your options.</p>"
+        },
+        {
+          "title": "Your Medicaid Strategy",
+          "html": "<p>We design a plan that fits the rules and your goals, such as the right trust, protections for a spouse at home, and the right timing.</p>"
+        },
+        {
+          "title": "Putting the Plan in Place",
+          "html": "<p>You sign your documents, and we guide you through retitling assets and updating your power of attorney and healthcare proxy.</p>"
+        },
+        {
+          "title": "When Care Is Needed",
+          "html": "<p>We guide you and your family through the Medicaid application, so the paperwork is complete and correct.</p>"
+        },
+        {
+          "title": "Ongoing Support",
+          "html": "<p>We review your plan as your health, your family and the rules change.</p>"
+        }
+      ],
+      "images": [],
+      "links": []
+    },
+    {
       "kind": "faq",
       "heading": "Frequently Asked Questions",
       "items": [
@@ -126,6 +163,18 @@
         {
           "q": "Can you help if we have an urgent Medicaid issue?",
           "a": "<p>Yes, we specialize in crisis management and can assist with immediate healthcare coverage needs and sudden eligibility changes.</p>"
+        },
+        {
+          "q": "What is the Medicaid look-back period?",
+          "a": "<p>When you apply for Medicaid to pay for nursing-home care in New York, Medicaid reviews gifts and transfers you made during the previous five years (60 months). Transfers made in that period can delay your coverage, which is why planning early makes such a difference.</p>"
+        },
+        {
+          "q": "Can I keep my home and still qualify for Medicaid?",
+          "a": "<p>In many cases, yes, especially when a spouse or a dependent family member still lives there. The rules on the home are detailed and depend on your circumstances, so it’s best to plan before care is needed.</p>"
+        },
+        {
+          "q": "Do I have to spend all my savings before Medicaid will pay?",
+          "a": "<p>Not necessarily. With proper planning, tools such as irrevocable trusts and spousal protections can preserve a meaningful part of your savings within Medicaid’s rules.</p>"
         }
       ]
     },

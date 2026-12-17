@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import FaqList from '../components/FaqList.astro';
-import HeroLegacy from '../components/HeroLegacy.astro';
+import HeroSlider from '../components/HeroSlider.astro';
 import Reviews from '../components/Reviews.astro';
 import Offices from '../components/Offices.astro';
 import PostCard from '../components/PostCard.astro';
-import { site, audiences, tiers, process, sessionPromises } from '../data/site';
+import { site, audiences, tiers, process, sessionPromises, associations } from '../data/site';
 import { googleProfile } from '../data/reviews';
 import { faqs } from '../data/faq';
 import home from '../data/cms/home.json';
@@ -40,16 +40,17 @@ const icons: Record<string, string> = {
   hand: '<path d="M7 11V6.5a1.5 1.5 0 0 1 3 0V11m0-1V4.5a1.5 1.5 0 0 1 3 0V11m0-1V6a1.5 1.5 0 0 1 3 0v7.5c0 3.6-2.5 6.5-6 6.5-2.3 0-3.7-1-5-3l-2.4-3.6a1.5 1.5 0 0 1 2.4-1.8L7 13"/>',
   home: '<path d="M3 11l9-7 9 7M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/>',
   alert: '<path d="M12 3l9.5 16.5h-19z"/><path d="M12 10v4M12 17h.01"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
 };
 ---
 <Base
   title={home.seoTitle}
   description={home.seoDescription}
 >
-  <!-- 1. Hero: “Life & Legacy” (association logos now live in the hero's bottom row) -->
-  <HeroLegacy />
+  <!-- 1. Hero slider -->
+  <HeroSlider />
 
-  <!-- 2. Proof: animated stats -->
+  <!-- 2. Proof: animated stats floating over the hero edge + association logos -->
   <section class="trust" aria-label="Credentials">
     <div class="container">
       <ul class="stats" data-stagger="100">
@@ -66,6 +67,13 @@ const icons: Record<string, string> = {
           </li>
         ))}
       </ul>
+      <div class="trust__logos" aria-label="Associations and memberships" data-reveal="blur">
+        <div class="trust__track">
+          {[...associations, ...associations].map((a, i) => (
+            <img src={`/images/associations/${a.file}`} alt={i < associations.length ? a.name : ''} aria-hidden={i >= associations.length ? 'true' : undefined} loading="lazy" height="40" />
+          ))}
+        </div>
+      </div>
     </div>
   </section>
 
@@ -77,7 +85,7 @@ const icons: Record<string, string> = {
         <h2 id="practice-heading" data-split>{home.practiceAreas.heading}</h2>
         <p class="lead" data-reveal="up" data-reveal-delay="200">{home.practiceAreas.lead}</p>
       </div>
-      <ul class="practice__grid" data-stagger="60">
+      <ul class="practice__grid" data-stagger="60" style={`--cols:${home.practiceAreas.items.length % 4 && !(home.practiceAreas.items.length % 3) ? 3 : 4}`}>
         {home.practiceAreas.items.map((p) => (
           <li data-reveal="up">
             <a href={p.link} class="practice__card">
@@ -177,7 +185,7 @@ const icons: Record<string, string> = {
         <h2 data-split>{home.process.heading}</h2>
         <p class="lead" data-reveal="up" data-reveal-delay="200">{home.process.lead}</p>
       </div>
-      <div class="steps-wrap" data-scroll-progress>
+      <div class="steps-wrap" data-scroll-progress style={`--steps:${process.length}`}>
         <span class="steps__rail" aria-hidden="true"><span class="steps__fill"></span></span>
         <ol class="steps" data-stagger="120">
           {process.map((s, i) => (
@@ -257,7 +265,7 @@ const icons: Record<string, string> = {
 <style>
   /* Stats + logos */
   .trust { position: relative; z-index: 3; background: var(--grey); padding: 0 0 1.75rem; border-bottom: 1px solid var(--line); }
-  .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; list-style: none; margin: 0; padding: 1.25rem 0 0; }
+  .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; list-style: none; margin: 0 0 1.75rem; padding: 1.25rem 0 0; }
   .stats > li { display: flex; }
   .stats .stat { width: 100%; }
   .stat { display: grid; align-content: center; justify-items: center; gap: .45rem; padding: 1.2rem .9rem; text-align: center; border-radius: 14px; background: var(--white); border: 1px solid var(--line); box-shadow: 0 14px 30px -20px rgba(8,40,52,.4); }
@@ -268,11 +276,17 @@ const icons: Record<string, string> = {
   .stat__num--text { font-size: clamp(1.1rem, 1.55vw, 1.35rem); letter-spacing: -.005em; }
   .stat__stars { margin-left: .4rem; font-size: .95rem; letter-spacing: .06em; color: #F4B400; }
   .stat__icon { display: grid; place-items: center; min-height: 2.75rem; color: #1A9A9C; }
+  .trust__logos { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .trust__track { display: flex; gap: 3rem; width: max-content; align-items: center; animation: marquee 40s linear infinite; }
+  .trust__logos:hover .trust__track { animation-play-state: paused; }
+  .trust__track img { height: 40px; width: auto; filter: grayscale(1); opacity: .75; transition: filter .2s, opacity .2s, transform .3s; }
+  .trust__track img:hover { filter: none; opacity: 1; transform: scale(1.1); }
+  @keyframes marquee { to { transform: translateX(-50%); } }
 
   /* Audiences */
   /* Practice areas */
   .practice { padding-top: clamp(3.5rem, 7vw, 5.5rem); }
-  .practice__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .practice__grid { display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); gap: 1rem; list-style: none; margin: 0; padding: 0; }
   .practice__grid > li { display: flex; }
   .practice__card {
     flex: 1; display: flex; flex-direction: column; gap: .45rem; padding: 1.5rem 1.4rem 1.35rem;
@@ -288,7 +302,10 @@ const icons: Record<string, string> = {
   .practice__more { margin-top: auto; padding-top: .5rem; color: var(--link); font-weight: 700; font-size: .92rem; }
   .practice__more span { display: inline-block; transition: transform .3s var(--ease-out); }
   .practice__card:hover .practice__more span { transform: translateX(5px); }
-  @media (max-width: 1000px) { .practice__grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 1000px) {
+    .practice__grid { grid-template-columns: repeat(2, 1fr); }
+    .practice__grid > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
   @media (max-width: 520px) {
     .practice__grid { gap: .75rem; }
     .practice__card { padding: 1rem .9rem; gap: .3rem; border-radius: 14px; }
@@ -338,9 +355,9 @@ const icons: Record<string, string> = {
 
   /* Steps */
   .steps-wrap { position: relative; }
-  .steps__rail { position: absolute; top: 26px; left: 10%; right: 10%; height: 3px; border-radius: 3px; background: rgba(11,110,138,.15); }
+  .steps__rail { position: absolute; top: 26px; left: calc(50% / var(--steps, 4)); right: calc(50% / var(--steps, 4)); height: 3px; border-radius: 3px; background: rgba(11,110,138,.15); }
   .steps__fill { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, var(--turquoise), var(--blue-teal)); transform-origin: left; transform: scaleX(var(--progress, 0)); }
-  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.25rem; list-style: none; margin: 0; padding: 0; position: relative; }
+  .steps { display: grid; grid-template-columns: repeat(var(--steps, 4), 1fr); gap: 1.25rem; list-style: none; margin: 0; padding: 0; position: relative; }
   .step { position: relative; text-align: center; }
   .step__num { display: grid; place-items: center; width: 54px; height: 54px; margin: 0 auto 1.25rem; border-radius: 50%; background: var(--blue-teal); color: var(--white); font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; box-shadow: 0 0 0 6px var(--turquoise-tint), 0 14px 24px -10px rgba(8,40,52,.6); }
   .step h3 { font-size: 1.05rem; }

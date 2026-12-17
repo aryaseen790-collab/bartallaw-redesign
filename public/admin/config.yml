@@ -58,31 +58,24 @@ collections:
           - { name: seoTitle, label: Google title, widget: string, hint: 'The blue headline in Google results and the browser tab. About 50–60 characters.' }
           - { name: seoDescription, label: Google description, widget: text, hint: 'The grey text under the title in Google results. About 150–160 characters.' }
           - name: hero
-            label: Hero (top of the page)
+            label: Hero slider (top of the page)
             widget: object
-            hint: 'The two big words and the buttons stay in place while three slides rotate underneath, each with its own photo and text. When a visitor points at the words they slide together and a gold “&” is drawn between them (on phones this happens by itself).'
             fields:
-              - { name: wordOne, label: First big word, widget: string, hint: 'Shown in capitals. Keep it short — one word.' }
-              - { name: wordTwo, label: Second big word, widget: string, hint: 'Shown in capitals, lower and to the right of the first. One word.' }
-              - { name: bookButton, label: Main button text, widget: string, hint: 'Opens the booking form.' }
-              - { name: processButton, label: Second button text, widget: string, hint: 'Scrolls to the “Our process” section.' }
-              - { name: membersLabel, label: Label before the association logos, widget: string }
-              - { name: tagline, label: Page heading for Google and screen readers (not shown), widget: string, hint: 'Read out before the two big words, e.g. “Bartal Law · NYC and Long Island Estate Planning Attorney”. Keep the firm name and “estate planning attorney” in it — it is the page’s main heading for search.' }
+              - { name: tagline, label: Small line above the headline, widget: string, hint: 'Use “ · ” (space, dot, space) to show the small separator dot.' }
               - name: slides
                 label: Slides
                 label_singular: slide
                 widget: list
                 summary: '{{fields.headline}}'
-                hint: 'Each slide shows for 7 seconds. Three works best.'
                 fields:
-                  - { name: tab, label: Tab label (bottom right of the photo), widget: string }
-                  - { name: eyebrow, label: Small gold label above the headline (optional), widget: string, required: false, hint: 'Shown in small gold capitals, e.g. a list of services. Leave empty for none.' }
-                  - { name: headline, label: Headline, widget: string, hint: 'Sits beside the first big word. One short sentence.' }
-                  - { name: sub, label: Text under the headline (optional), widget: text, required: false, hint: 'One or two sentences.' }
-                  - { name: image, label: Background photo, widget: image, hint: 'A wide photo, at least 1600 pixels across. It is shown with a teal tint behind the big words, so pick a photo without words in it; people and warm home scenes work best.' }
+                  - { name: tab, label: Tab label (under the slider), widget: string }
+                  - { name: eyebrow, label: Small label above the headline (optional), widget: string, required: false, hint: 'Shown in a small rounded box above the headline, e.g. “Estate Planning”. Leave empty for none.' }
+                  - { name: headline, label: Headline, widget: string }
+                  - { name: sub, label: Text under the headline, widget: text }
+                  - { name: image, label: Background photo, widget: image, hint: 'A wide photo, at least 1920 pixels across.' }
                   - { name: alt, label: Photo description (for accessibility and Google), widget: string }
-                  - { name: focus, label: Photo focus point, widget: string, required: false, default: '50% 40%', hint: 'Which part of the photo stays in view: left–right % then top–bottom %. “50% 50%” is the centre, “50% 30%” keeps faces near the top in view.' }
-                  - { name: photoRightOnly, label: Show the photo on the right part only, widget: boolean, default: false, hint: 'For a photo with words or a subject that would sit behind the big words.' }
+                  - { name: focus, label: Photo focus point, widget: string, required: false, default: '50% 50%', hint: 'Which part of the photo stays in view: left–right % then top–bottom %. “50% 50%” is the centre, “80% 30%” is right and near the top.' }
+                  - { name: photoRightOnly, label: Show the photo on the right half only, widget: boolean, default: false, hint: 'Turn on for photos with words or a subject that would sit behind the headline.' }
           - name: practiceAreas
             label: '“Practice areas” section (under the stats strip)'
             widget: object
@@ -95,7 +88,7 @@ collections:
                 label_singular: practice area
                 widget: list
                 summary: '{{fields.title}}'
-                hint: 'Four cards per row on a computer, two on a phone. Eight fits best.'
+                hint: 'Four cards per row on a computer (three when there are 9), two on a phone. Eight or nine fit best.'
                 fields:
                   - { name: title, label: Title, widget: string }
                   - { name: text, label: Short description, widget: text }
@@ -115,6 +108,7 @@ collections:
                       - { label: Heart, value: heart }
                       - { label: Briefcase, value: briefcase }
                       - { label: House, value: home }
+                      - { label: Globe, value: globe }
           - name: stats
             label: Stats strip (white cards under the slider)
             label_singular: card

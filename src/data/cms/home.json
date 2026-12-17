@@ -1,22 +1,17 @@
 {
   "seoTitle": "NYC & Long Island Estate Planning Attorney | Bartal Law Life & Legacy",
-  "seoDescription": "Tailored Family Estate Plans, including wills, Trusts, Medicaid Planning, Special Needs Planning, Powers of Attorney, Healthcare Directives, Proxies, Guardianship, Probate, Administration, and other related estate planning tools for individuals and families across New York, with offices in Queens and Manhattan. Book your Peace-of-Mind Planning Session.",
+  "seoDescription": "Tailored Family Estate Plans, including wills, Trusts, Medicaid Planning, Special Needs Planning, Powers of Attorney, Healthcare Directives, Proxies, Guardianship, Probate, Administration, Cross-Border & International Planning, and other related estate planning tools for individuals and families across New York, with offices in Queens and Manhattan. Book your Peace-of-Mind Planning Session.",
   "hero": {
     "tagline": "Bartal Law · NYC and Long Island Estate Planning Attorney",
-    "wordOne": "Life",
-    "wordTwo": "Legacy",
-    "bookButton": "Book a Session",
-    "processButton": "Our 5-Step Process",
-    "membersLabel": "Proud member of",
     "slides": [
       {
         "tab": "Estate Planning NYC",
-        "eyebrow": "Estate Planning, Medicaid Planning, Wills, Trusts, Probate, Adminstration, Guardianship",
+        "eyebrow": "Estate Planning, Medicaid Planning, Wills, Trusts, Probate, Adminstration, Guardianship, Cross-Border & Int’l Planning",
         "headline": "An Everlasting Gift to You and Your Loved Ones",
         "sub": "Protect your loved ones, preserve your assets, prepare for life’s uncertainties, and build your legacy with personalized Wills, Trusts, Legal Directives and Estate Planning Solutions.",
-        "image": "/images/wp/2026/06/Family-Trust-for-a-New-York-Family.webp",
-        "alt": "Three generations of a family sitting together on a sofa at home",
-        "focus": "50% 38%",
+        "image": "/images/hero/slide-1.webp",
+        "alt": "A family meeting with their estate planning attorney",
+        "focus": "78% 30%",
         "photoRightOnly": false
       },
       {
@@ -34,10 +29,10 @@
         "eyebrow": "",
         "headline": "Your Life, Your Family, Your Legacy, Your Way.",
         "sub": "One 60-minute session on Zoom. Leave knowing exactly what your family needs.",
-        "image": "/images/wp/2026/07/Planning-ahead-for-the-grandkids.webp",
-        "alt": "A grandmother looking through a family photo album with her two grandchildren",
-        "focus": "50% 35%",
-        "photoRightOnly": false
+        "image": "/images/hero/slide-3.webp",
+        "alt": "A green road sign reading Plan Ahead against a blue sky",
+        "focus": "50% 60%",
+        "photoRightOnly": true
       }
     ]
   },
@@ -93,6 +88,12 @@
         "text": "Guardianship for minors and adults who need someone in their corner.",
         "link": "/guardianship-services/",
         "icon": "family"
+      },
+      {
+        "title": "Cross-Border & Int’l Planning",
+        "text": "For families with homes, accounts, heirs or citizenship in more than one country.",
+        "link": "/book-a-session/?topic=cross-border",
+        "icon": "globe"
       }
     ]
   },
@@ -196,6 +197,7 @@
           "Medicaid Planning",
           "Asset Transfers",
           "Business Succession Planning",
+          "Cross-Border & Int’l Planning",
           "Digital Asset Management",
           "Probate / Administration"
         ]
@@ -234,7 +236,7 @@
   },
   "process": {
     "eyebrow": "Our process",
-    "heading": "A simple, guided process from first call to signed plan",
+    "heading": "Your Legacy Plan in 4 Easy Steps",
     "lead": "I’ll guide you through every step. Together we’ll plan for your life and your legacy.",
     "steps": [
       {
@@ -251,11 +253,7 @@
       },
       {
         "title": "Signing Ceremony",
-        "text": "You sign with a notary and witnesses, then receive your official documents in a binder to keep somewhere safe."
-      },
-      {
-        "title": "Ongoing Maintenance & Advice",
-        "text": "A complimentary review every 1–3 years, plus guidance and support through every stage of life."
+        "text": "You sign with a notary and witnesses, then receive your official documents in a binder to keep somewhere safe. A complimentary review every 1–3 years keeps your plan up to date."
       }
     ]
   },

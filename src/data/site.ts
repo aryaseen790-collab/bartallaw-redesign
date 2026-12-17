@@ -49,6 +49,8 @@ export const services = [
   { label: 'Business Succession Planning', href: '/business-succession-planning/', image: '/images/wp/2025/01/Business-Succession-Planning-In-New-York-1024x579.webp', alt: 'A handshake in front of the New York skyline at sunset', review: 'estate', blurb: 'Make sure your business outlasts you, on your terms.', keywords: ['business', 'llc'] },
   { label: 'Probate', href: '/probate-services/', image: '/images/wp/2025/06/Probate-petition.webp', alt: 'A probate petition being reviewed on a desk with a gavel', review: 'probate', blurb: 'Guidance for executors and families through New York probate.', keywords: ['probate', 'executor', 'intestacy'] },
   { label: 'Guardianship', href: '/guardianship-services/', image: '/images/wp/2024/03/When-Is-Financial-Guardianship-Needed.webp', alt: 'A family with young children and their dog at home', review: 'estate', blurb: 'Guardianship for minors and adults who need someone in their corner.', keywords: ['guardian'] },
+  // No page of its own yet: opens the booking form with this service ticked.
+  { label: 'Cross-Border & Int’l Planning', href: '/book-a-session/?topic=cross-border', image: '/images/wp/2024/10/Navigating-Estate-Planning-for-Non-US-Citizen-Spouses.webp', alt: 'A couple reviewing estate planning documents together', review: 'estate', blurb: 'Planning for families with homes, accounts, heirs or citizenship in more than one country.', keywords: ['international', 'cross-border', 'non-us', 'citizen', 'foreign'] },
 ] as const;
 
 export const nav = [

@@ -61,7 +61,7 @@ collections:
             label: Hero slider (top of the page)
             widget: object
             fields:
-              - { name: tagline, label: Small line above the headline, widget: string, hint: 'Use “ · ” (space, dot, space) to show the small separator dot.' }
+              - { name: tagline, label: Small line above “Life & Legacy”, widget: string, hint: 'Shown in small capitals. The part before “ · ” (space, dot, space) is shown first, then a small yellow dash, then the rest. Keep it to one short line.' }
               - name: slides
                 label: Slides
                 label_singular: slide
@@ -69,9 +69,8 @@ collections:
                 summary: '{{fields.headline}}'
                 fields:
                   - { name: tab, label: Tab label (under the slider), widget: string }
-                  - { name: eyebrow, label: Small label above the headline (optional), widget: string, required: false, hint: 'Shown in a small rounded box above the headline, e.g. “Estate Planning”. Leave empty for none.' }
-                  - { name: headline, label: Headline, widget: string }
-                  - { name: sub, label: Text under the headline, widget: text }
+                  - { name: headline, label: Headline, widget: string, hint: 'One short sentence; it shows on two lines at most.' }
+                  - { name: sub, label: Text under the headline, widget: text, hint: 'One or two sentences. Shorter reads better over the photo.' }
                   - { name: image, label: Background photo, widget: image, hint: 'A wide photo, at least 1920 pixels across.' }
                   - { name: alt, label: Photo description (for accessibility and Google), widget: string }
                   - { name: focus, label: Photo focus point, widget: string, required: false, default: '50% 50%', hint: 'Which part of the photo stays in view: left–right % then top–bottom %. “50% 50%” is the centre, “80% 30%” is right and near the top.' }

@@ -1,13 +1,25 @@
 ---
 // Homepage hero ("Life & Legacy"), from the Figma design (Bartal Law, frame 1:2).
-// A photo card with a teal wash; the two words sit apart and, on hover or keyboard focus,
-// slide together while a gold script ampersand draws itself between them. Touch screens,
-// which cannot hover, get the joined state automatically shortly after load.
-// Wording and photo are edited at /admin (Homepage > Hero).
+// A photo card with a teal wash. The LIFE & LEGACY lockup, buttons and member logos stay put while
+// three slides rotate underneath: each has its own photo and its own text. On hover or keyboard
+// focus the two words slide together and a gold script ampersand draws itself between them;
+// touch screens, which cannot hover, get the joined state automatically after load.
+// Wording and photos are edited at /admin (Homepage > Hero).
 import '@fontsource/montserrat/600.css';
 import home from '../data/cms/home.json';
 
 const h = home.hero;
+const slides = h.slides.map((s: any) => ({
+  tab: s.tab,
+  eyebrow: (s.eyebrow || '').trim(),
+  headline: s.headline,
+  sub: (s.sub || '').trim(),
+  img: s.image,
+  alt: s.alt,
+  pos: s.focus || '50% 50%',
+  side: !!s.photoRightOnly,
+}));
+const SLIDE_MS = 7000;
 
 // "Proud member of" row, in the Figma's order. White versions live in /images/associations/white/
 // (generated from the full-colour logos in /images/associations/). --h is each logo's display
@@ -26,19 +38,22 @@ const members = [
 // Gold ampersand: the "&" glyph of Monsieur La Doulaise (SIL Open Font License), as a path.
 const AMP = 'M770 48Q770 19 738 19Q672 19 608.5 88Q545 157 494 271Q631 203 700 153Q769 103 770 48ZM400 598Q392 664 392 727Q392 790 407 845Q469 820 502.5 774.5Q536 729 536 686Q536 643 512 618Q488 593 445 593Q425 593 400 598ZM388 851Q373 794 373 729Q373 664 382 602Q303 626 252.5 699Q202 772 202 852V859Q237 866 288.5 866Q340 866 388 851ZM461 311Q278 401 233 432Q188 463 153 492.5Q118 522 99 548Q54 610 54 674Q54 826 184 856V851Q184 766 239 689.5Q294 613 384 588Q406 447 461 311ZM6 692Q6 640 36 589Q66 538 101.5 502.5Q137 467 211 421.5Q285 376 328 354Q453 289 473 281Q528 158 598.5 82Q669 6 741 6Q763 6 778 15.5Q793 25 793 46.5Q793 68 782 91.5Q771 115 747 138Q723 161 699 179.5Q675 198 634 222Q571 257 481 301Q424 439 402 584Q430 579 454 579Q509 579 538 605.5Q567 632 567 678.5Q567 725 525.5 777Q484 829 412 858Q443 952 519 965Q521 965 521 973Q521 981 518 981Q428 971 392 866Q330 886 282 886Q234 886 204 883Q215 952 270.5 995.5Q326 1039 427 1039Q459 1039 495 1027L503 1032Q472 1049 413 1049Q310 1049 253 1002Q196 955 186 881Q6 856 6 692Z';
 ---
-<section class="lh" aria-label="Bartal Law, Life and Legacy">
-  <div class="lh__card" data-lh>
-    <img
-      class="lh__photo"
-      src={h.image}
-      alt={h.alt}
-      style={`object-position:${h.focus || '50% 40%'}`}
-      width="1536"
-      height="1024"
-      loading="eager"
-      fetchpriority="high"
-      decoding="async"
-    />
+<section class="lh" aria-roledescription="carousel" aria-label="Bartal Law, Life and Legacy">
+  <div class="lh__card is-playing" data-lh style={`--lh-slide-ms:${SLIDE_MS}ms`}>
+    <div class="lh__media" aria-hidden="true">
+      {slides.map((s, i) => (
+        <div class:list={['lh__bg', { 'is-active': i === 0, 'lh__bg--side': s.side }]} data-lh-bg>
+          <img
+            src={s.img}
+            alt=""
+            style={`object-position:${s.pos}`}
+            loading={i === 0 ? 'eager' : 'lazy'}
+            fetchpriority={i === 0 ? 'high' : 'auto'}
+            decoding="async"
+          />
+        </div>
+      ))}
+    </div>
     <div class="lh__wash" aria-hidden="true"></div>
 
     <div class="lh__stage">
@@ -53,7 +68,23 @@ const AMP = 'M770 48Q770 19 738 19Q672 19 608.5 88Q545 157 494 271Q631 203 700 1
           <span class="lh__word lh__word--2">{h.wordTwo}</span>
         </h1>
 
-        <p class="lh__sub">{h.sub}</p>
+        <div class="lh__copy" aria-live="off" data-lh-live>
+          {slides.map((s, i) => (
+            <div
+              class:list={['lh__slide', { 'is-active': i === 0 }]}
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${i + 1} of ${slides.length}: ${s.tab}`}
+              aria-hidden={i === 0 ? undefined : 'true'}
+              data-lh-slide
+            >
+              {s.eyebrow && <p class="lh__eyebrow">{s.eyebrow}</p>}
+              <p class="lh__headline">{s.headline}</p>
+              {s.sub && <p class="lh__sub">{s.sub}</p>}
+              {s.side && <span class="sr-only">{s.alt}</span>}
+            </div>
+          ))}
+        </div>
 
         <div class="lh__actions">
           <a href="/book-a-session/" data-cta="home-hero" class="lh__btn lh__btn--fill">
@@ -65,6 +96,28 @@ const AMP = 'M770 48Q770 19 738 19Q672 19 608.5 88Q545 157 494 271Q631 203 700 1
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
           </a>
         </div>
+      </div>
+
+      <div class="lh__nav">
+        <div class="lh__tabs" role="tablist" aria-label="Choose a slide">
+          {slides.map((s, i) => (
+            <button
+              type="button"
+              role="tab"
+              class:list={['lh__tab', { 'is-active': i === 0 }]}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              aria-label={`Slide ${i + 1}: ${s.tab}`}
+              data-lh-tab={i}
+            >
+              <span class="lh__tab-label">{s.tab}</span>
+              <span class="lh__tab-track"><span class="lh__tab-fill"></span></span>
+            </button>
+          ))}
+        </div>
+        <button type="button" class="lh__pause" data-lh-pause aria-label="Pause slideshow">
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5v14M15.5 5v14" /></svg>
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" /></svg>
+        </button>
       </div>
     </div>
 
@@ -107,20 +160,26 @@ const AMP = 'M770 48Q770 19 738 19Q672 19 608.5 88Q545 157 494 271Q631 203 700 1
   .lh__card {
     position: relative; isolation: isolate; overflow: hidden;
     display: flex; flex-direction: column;
-    min-height: clamp(520px, calc(100svh - 140px), 920px);
+    min-height: clamp(560px, calc(100svh - 140px), 920px);
     border-radius: clamp(22px, 2.1vw, 40px);
     color: var(--white);
     background: var(--lh-teal-b);
   }
 
-  /* Photo + teal wash */
-  .lh__photo {
-    position: absolute; inset: 0; z-index: -2;
+  /* ---------- Photos (crossfade) + teal wash ---------- */
+  .lh__media { position: absolute; inset: 0; z-index: -2; }
+  .lh__bg { position: absolute; inset: 0; opacity: 0; transition: opacity 1.3s cubic-bezier(.4, 0, .2, 1); }
+  .lh__bg.is-active { opacity: 1; }
+  .lh__bg img {
     width: 100%; height: 100%; object-fit: cover;
     filter: saturate(.72) contrast(.95);
-    animation: lh-settle 2.4s cubic-bezier(.2, .7, .2, 1) both;
+    transform: scale(1.06);
   }
+  .lh__bg.is-active img { animation: lh-settle calc(var(--lh-slide-ms) + 1500ms) cubic-bezier(.25, .1, .25, 1) forwards; }
   @keyframes lh-settle { from { transform: scale(1.07); } to { transform: scale(1); } }
+  /* photo kept to the right part, for pictures with words or a subject that would sit behind the type */
+  .lh__bg--side { left: 36%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 38%); mask-image: linear-gradient(90deg, transparent 0, #000 38%); }
+
   .lh__wash {
     position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background:
@@ -132,7 +191,7 @@ const AMP = 'M770 48Q770 19 738 19Q672 19 608.5 88Q545 157 494 271Q631 203 700 1
   /* ---------- Type composition (desktop) ----------
      Positions are measured from the Figma frame at 160px type, expressed in em,
      relative to the top-left of the capital L of the first word. */
-  .lh__stage { flex: 1; display: grid; place-items: center; padding: clamp(2.5rem, 6vh, 4.5rem) 1.5rem 1rem; }
+  .lh__stage { position: relative; flex: 1; display: grid; place-items: center; padding: clamp(5.5rem, 13vh, 8rem) 1.5rem 3.75rem; }
   .lh__type {
     position: relative; font-size: var(--lh-fs);
     width: 7.25em; height: 2.04em;          /* the whole group is also the hover zone */
@@ -160,14 +219,43 @@ const AMP = 'M770 48Q770 19 738 19Q672 19 608.5 88Q545 157 494 271Q631 203 700 1
     transition: stroke-dashoffset .35s ease, fill-opacity .25s ease;
   }
 
-  /* The line has its own (small) font size, so its offsets use the headline size, not em. */
-  .lh__sub {
-    position: absolute; left: calc(var(--lh-fs) * 4); top: calc(var(--lh-fs) * .03); margin: 0;
-    width: max(calc(var(--lh-fs) * 2.3), 300px);
-    font-family: var(--font-body); font-weight: 300;
-    font-size: clamp(16px, .145em, 24px); line-height: 1.45; letter-spacing: .01em;
-    color: rgba(255, 255, 255, .95); text-shadow: 0 1px 12px rgba(12, 40, 42, .35);
+  /* Slide text: where the Figma's single line sits, beside the first word and above the second.
+     It grows upward from just above the second word, so longer slides never touch it. Its own text
+     is small, so its offsets use the headline size (--lh-fs), not em. */
+  .lh__copy {
+    position: absolute; left: calc(var(--lh-fs) * 4); bottom: calc(var(--lh-fs) * 1.6);
+    width: max(calc(var(--lh-fs) * 3.15), 300px);
+    display: grid; align-items: end;
     transition: transform var(--lh-dur) var(--lh-ease);
+  }
+  .lh__slide { grid-area: 1 / 1; visibility: hidden; }
+  .lh__slide.is-active { visibility: visible; }
+  .lh__slide > * {
+    opacity: 0; transform: translateY(12px);
+    transition: opacity .6s ease, transform .7s cubic-bezier(.2, .7, .2, 1);
+  }
+  .lh__slide.is-active > * { opacity: 1; transform: none; }
+  .lh__slide.is-active > :nth-child(2) { transition-delay: .08s; }
+  .lh__slide.is-active > :nth-child(3) { transition-delay: .16s; }
+  .lh__slide:not(.is-active) > * { transition-duration: .3s; transition-delay: 0s; }
+
+  .lh__eyebrow {
+    margin: 0 0 .7rem; max-width: 46ch;
+    font-family: 'Montserrat', var(--font-display); font-weight: 600;
+    font-size: 11.5px; line-height: 1.6; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--lh-gold);
+  }
+  .lh__headline {
+    margin: 0; font-family: var(--font-body); font-weight: 400;
+    font-size: clamp(18px, .148em, 25px); line-height: 1.3; letter-spacing: .005em;
+    color: var(--white); text-wrap: balance;
+    text-shadow: 0 1px 12px rgba(12, 40, 42, .35);
+  }
+  .lh__sub {
+    margin: .55rem 0 0; font-family: var(--font-body); font-weight: 300;
+    font-size: clamp(14.5px, .1em, 16.5px); line-height: 1.5;
+    color: rgba(255, 255, 255, .86); text-wrap: pretty;
+    text-shadow: 0 1px 10px rgba(12, 40, 42, .35);
   }
 
   .lh__actions {
@@ -180,8 +268,8 @@ const AMP = 'M770 48Q770 19 738 19Q672 19 608.5 88Q545 157 494 271Q631 203 700 1
   .lh__type:hover .lh__word--1, .lh__type:focus-within .lh__word--1 { transform: translateX(.625em); }
   .lh__type.is-joined .lh__word--2,
   .lh__type:hover .lh__word--2, .lh__type:focus-within .lh__word--2 { transform: translateX(-.59em); }
-  .lh__type.is-joined .lh__sub,
-  .lh__type:hover .lh__sub, .lh__type:focus-within .lh__sub { transform: translateX(calc(var(--lh-fs) * -.44)); }
+  .lh__type.is-joined .lh__copy,
+  .lh__type:hover .lh__copy, .lh__type:focus-within .lh__copy { transform: translateX(calc(var(--lh-fs) * -.44)); }
   .lh__type.is-joined .lh__amp path,
   .lh__type:hover .lh__amp path, .lh__type:focus-within .lh__amp path {
     stroke-dashoffset: 0; fill-opacity: 1;
@@ -207,6 +295,43 @@ const AMP = 'M770 48Q770 19 738 19Q672 19 608.5 88Q545 157 494 271Q631 203 700 1
   .lh__btn--fill:hover { box-shadow: 0 16px 32px -14px rgba(10, 40, 42, .75); filter: brightness(1.06); }
   .lh__btn--line { border: 1.5px solid rgba(255, 255, 255, .85); background: rgba(255, 255, 255, .02); }
   .lh__btn--line:hover { background: rgba(255, 255, 255, .12); border-color: var(--white); }
+
+  /* ---------- Slide tabs + pause (bottom-right of the photo, above the logo row) ---------- */
+  .lh__nav {
+    position: absolute; right: 4.4%; bottom: 1.1rem;
+    display: flex; align-items: center; gap: 1.1rem;
+  }
+  .lh__tabs { display: flex; gap: 1.25rem; }
+  .lh__tab {
+    display: grid; gap: .45rem; padding: .3rem 0; background: none; border: 0; cursor: pointer;
+    font: 500 13.5px/1.2 var(--font-body); letter-spacing: .01em; text-align: left;
+    color: rgba(255, 255, 255, .62); transition: color .2s;
+  }
+  .lh__tab:hover, .lh__tab.is-active { color: var(--white); }
+  .lh__tab:focus-visible { outline: 2px solid var(--lh-gold); outline-offset: 4px; border-radius: 4px; }
+  .lh__tab-track { display: block; height: 2px; min-width: 64px; border-radius: 2px; background: rgba(255, 255, 255, .28); overflow: hidden; }
+  .lh__tab-fill { display: block; height: 100%; width: 100%; background: var(--lh-gold); transform: scaleX(0); transform-origin: left; }
+  .lh__tab.is-active .lh__tab-fill { transform: scaleX(1); }
+  /* The active tab's fill is the slideshow clock: when its animation ends, the next slide shows.
+     Pausing the animation pauses the slideshow. (Reduced-motion turns animations off, so the
+     slideshow then stays put until a visitor picks a slide.) */
+  .lh__card.is-playing .lh__tab.is-active .lh__tab-fill { animation: lh-fill var(--lh-slide-ms) linear both; }
+  .lh__card.is-paused .lh__tab.is-active .lh__tab-fill,
+  .lh__card:focus-within .lh__tab.is-active .lh__tab-fill { animation-play-state: paused; }
+  @media (hover: hover) { .lh__card:hover .lh__tab.is-active .lh__tab-fill { animation-play-state: paused; } }
+  @keyframes lh-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  .lh__pause {
+    display: grid; place-items: center; width: 34px; height: 34px; padding: 0; cursor: pointer;
+    border-radius: 50%; border: 1px solid rgba(255, 255, 255, .45); background: rgba(255, 255, 255, .06);
+    color: var(--white); transition: background-color .2s, border-color .2s;
+  }
+  .lh__pause:hover { background: rgba(255, 255, 255, .16); border-color: var(--white); }
+  .lh__pause:focus-visible { outline: 2px solid var(--lh-gold); outline-offset: 3px; }
+  .lh__pause svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .lh__pause .i-play { fill: currentColor; stroke: none; }
+  .lh__pause .i-play, .lh__card.is-paused .lh__pause .i-pause { display: none; }
+  .lh__card.is-paused .lh__pause .i-play { display: block; }
 
   /* ---------- "Proud member of" ---------- */
   .lh__members {
@@ -235,8 +360,8 @@ const AMP = 'M770 48Q770 19 738 19Q672 19 608.5 88Q545 157 494 271Q631 203 700 1
      desktop, shifted so the box starts at the top of the ampersand. */
   @media (max-width: 1099px) {
     .lh { padding: 10px; }
-    .lh__card { min-height: clamp(540px, calc(100svh - 120px), 820px); }
-    .lh__stage { padding: 3rem 1.25rem 1.5rem; }
+    .lh__card { min-height: clamp(600px, calc(100svh - 120px), 880px); }
+    .lh__stage { padding: 3rem 1.25rem 4.25rem; }
     .lh__type {
       --lh-fs: clamp(44px, calc((100vw - 76px) / 6.1), 104px);
       width: auto; height: auto; display: grid; justify-items: center; text-align: center;
@@ -245,9 +370,18 @@ const AMP = 'M770 48Q770 19 738 19Q672 19 608.5 88Q545 157 494 271Q631 203 700 1
     .lh__word--1 { left: 0; top: .27em; }
     .lh__word--2 { left: 2.09em; top: .895em; }
     .lh__amp { left: 1.035em; top: 0; }
-    .lh__type .lh__word, .lh__type .lh__sub { transform: none !important; }
-    .lh__sub { position: static; width: auto; max-width: 30ch; margin: 1.1rem auto 0; font-size: clamp(16px, 2.6vw, 21px); }
+    .lh__type .lh__word, .lh__type .lh__copy { transform: none !important; }
+    .lh__copy { position: static; width: auto; max-width: 36ch; margin: 1.1rem auto 0; align-items: center; }
+    .lh__eyebrow { margin-inline: auto; }
+    .lh__headline { font-size: clamp(18px, 2.9vw, 23px); }
+    .lh__sub { font-size: clamp(14.5px, 2.1vw, 16.5px); }
     .lh__actions { position: static; justify-content: center; flex-wrap: wrap; margin-top: 1.6rem; gap: 12px; }
+
+    .lh__nav { left: 0; right: 0; bottom: 1rem; justify-content: center; }
+    .lh__tab-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .lh__tabs { gap: .55rem; }
+    .lh__tab { padding: .7rem 0; }
+    .lh__tab-track { min-width: 44px; height: 3px; }
 
     .lh__members { flex-direction: column; align-items: stretch; gap: 1rem; margin: 0 1.25rem; text-align: center; }
     .lh__members-label { max-width: none; }
@@ -259,19 +393,68 @@ const AMP = 'M770 48Q770 19 738 19Q672 19 608.5 88Q545 157 494 271Q631 203 700 1
   @media (max-width: 560px) {
     .lh__btn { height: 50px; font-size: 16.5px; padding: 0 22px; width: 100%; justify-content: center; }
     .lh__actions { width: 100%; max-width: 340px; margin-inline: auto; }
+    .lh__eyebrow { font-size: 10.5px; }
   }
   @keyframes lh-marquee { to { transform: translateX(-50%); } }
 </style>
 
 <script>
-  // Touch screens can't hover, so join the words once the hero is on screen.
-  const type = document.querySelector<HTMLElement>('[data-lh-type]');
-  if (type) {
-    const noHover = matchMedia('(hover: none), (max-width: 1099px)');
-    const join = () => setTimeout(() => type.classList.add('is-joined'), 700);
-    if (noHover.matches) {
-      if (document.readyState === 'complete') join();
-      else addEventListener('load', join, { once: true });
+  const card = document.querySelector<HTMLElement>('[data-lh]');
+  if (card) {
+    const type = card.querySelector<HTMLElement>('[data-lh-type]')!;
+    const bgs = [...card.querySelectorAll<HTMLElement>('[data-lh-bg]')];
+    const slides = [...card.querySelectorAll<HTMLElement>('[data-lh-slide]')];
+    const tabs = [...card.querySelectorAll<HTMLButtonElement>('[data-lh-tab]')];
+    const pause = card.querySelector<HTMLButtonElement>('[data-lh-pause]')!;
+    let current = 0;
+
+    const show = (next: number) => {
+      next = (next + slides.length) % slides.length;
+      if (next === current) return;
+      [bgs, slides].forEach((set) => { set[current].classList.remove('is-active'); set[next].classList.add('is-active'); });
+      slides[current].setAttribute('aria-hidden', 'true');
+      slides[next].removeAttribute('aria-hidden');
+      tabs[current].classList.remove('is-active');
+      tabs[current].setAttribute('aria-selected', 'false');
+      // restart the clock on the new tab
+      void tabs[next].offsetWidth;
+      tabs[next].classList.add('is-active');
+      tabs[next].setAttribute('aria-selected', 'true');
+      current = next;
+    };
+
+    // The active tab's progress fill is the clock: advance when it finishes.
+    tabs.forEach((t, i) => {
+      t.querySelector('.lh__tab-fill')!.addEventListener('animationend', () => { if (i === current) show(current + 1); });
+      t.addEventListener('click', () => show(i));
+      t.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          show(current + (e.key === 'ArrowRight' ? 1 : -1));
+          tabs[current].focus();
+        }
+      });
+    });
+
+    pause.addEventListener('click', () => {
+      const paused = card.classList.toggle('is-paused');
+      card.classList.toggle('is-playing', !paused);
+      pause.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+    });
+
+    // Swipe between slides on touch screens.
+    let x0: number | null = null;
+    card.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') x0 = e.clientX; }, { passive: true });
+    card.addEventListener('pointerup', (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 48) show(current + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
+    // Touch screens can't hover, so join the words once the page has loaded.
+    if (matchMedia('(hover: none), (max-width: 1099px)').matches) {
+      const join = () => setTimeout(() => type.classList.add('is-joined'), 700);
+      if (document.readyState === 'complete') join(); else addEventListener('load', join, { once: true });
     }
   }
 </script>

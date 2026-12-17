@@ -13,7 +13,7 @@ Changes go live about **2–5 minutes** after you press **Save**.
 
 | In the editor | What it changes on the website |
 |---|---|
-| **Pages & sections → Homepage** | The hero at the top (the two big words, the line beside them, button labels, photo), the white cards under it, and every section of the homepage |
+| **Pages & sections → Homepage** | The hero at the top (the two big words, button labels, and its three slides: photo, headline and text), the white cards under it, and every section of the homepage |
 | **Pages & sections → About page** | Everything on the About page, including your bio, Greg’s bio and the photos |
 | **Pages & sections → FAQ** | The questions and answers. Turn on **Show on the homepage** for the ones the homepage should show |
 | **Pages & sections → Promo pop-up** | The pop-up that offers the free 15-minute call: its wording, photo, how many seconds before it appears, or switch it off |

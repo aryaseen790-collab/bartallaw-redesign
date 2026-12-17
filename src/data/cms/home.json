@@ -5,13 +5,41 @@
     "tagline": "Bartal Law · NYC and Long Island Estate Planning Attorney",
     "wordOne": "Life",
     "wordTwo": "Legacy",
-    "sub": "Do something today that your future self will thank you for.",
-    "image": "/images/wp/2026/06/Family-Trust-for-a-New-York-Family.webp",
-    "alt": "Three generations of a family sitting together on a sofa at home",
-    "focus": "50% 38%",
     "bookButton": "Book a Session",
     "processButton": "Our 5-Step Process",
-    "membersLabel": "Proud member of"
+    "membersLabel": "Proud member of",
+    "slides": [
+      {
+        "tab": "Estate Planning NYC",
+        "eyebrow": "Estate Planning, Medicaid Planning, Wills, Trusts, Probate, Adminstration, Guardianship",
+        "headline": "An Everlasting Gift to You and Your Loved Ones",
+        "sub": "Protect your loved ones, preserve your assets, prepare for life’s uncertainties, and build your legacy with personalized Wills, Trusts, Legal Directives and Estate Planning Solutions.",
+        "image": "/images/wp/2026/06/Family-Trust-for-a-New-York-Family.webp",
+        "alt": "Three generations of a family sitting together on a sofa at home",
+        "focus": "50% 38%",
+        "photoRightOnly": false
+      },
+      {
+        "tab": "Your Future Self Will Thank You",
+        "eyebrow": "",
+        "headline": "Pass On A Legacy!",
+        "sub": "Your values, your assets, your creations, your stories and your generosity, carried forward for generations.",
+        "image": "/images/hero/slide-2.webp",
+        "alt": "Hands of a family together holding a small tree growing from coins",
+        "focus": "60% 50%",
+        "photoRightOnly": false
+      },
+      {
+        "tab": "Your Way",
+        "eyebrow": "",
+        "headline": "Your Life, Your Family, Your Legacy, Your Way.",
+        "sub": "One 60-minute session on Zoom. Leave knowing exactly what your family needs.",
+        "image": "/images/wp/2026/07/Planning-ahead-for-the-grandkids.webp",
+        "alt": "A grandmother looking through a family photo album with her two grandchildren",
+        "focus": "50% 35%",
+        "photoRightOnly": false
+      }
+    ]
   },
   "practiceAreas": {
     "eyebrow": "Practice areas",

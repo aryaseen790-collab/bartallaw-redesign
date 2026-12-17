@@ -1,0 +1,277 @@
+---
+// Homepage hero ("Life & Legacy"), from the Figma design (Bartal Law, frame 1:2).
+// A photo card with a teal wash; the two words sit apart and, on hover or keyboard focus,
+// slide together while a gold script ampersand draws itself between them. Touch screens,
+// which cannot hover, get the joined state automatically shortly after load.
+// Wording and photo are edited at /admin (Homepage > Hero).
+import '@fontsource/montserrat/600.css';
+import home from '../data/cms/home.json';
+
+const h = home.hero;
+
+// "Proud member of" row, in the Figma's order. White versions live in /images/associations/white/
+// (generated from the full-colour logos in /images/associations/). --h is each logo's display
+// height, tuned so their visual weight matches.
+const members = [
+  { name: 'WealthCounsel', file: 'wealthcounsel', h: 28 },
+  { name: 'Estate Planning Council of Nassau County', file: 'estate-planning-council', h: 44 },
+  { name: 'AARP', file: 'aarp', h: 34 },
+  { name: 'ARAG', file: 'arag', h: 60 },
+  { name: 'American Bar Association', file: 'aba', h: 50 },
+  { name: 'Avvo', file: 'avvo', h: 34 },
+  { name: 'New York State Bar Association', file: 'nysba', h: 56 },
+  { name: 'National Academy of Elder Law Attorneys', file: 'naela', h: 40 },
+];
+
+// Gold ampersand: the "&" glyph of Monsieur La Doulaise (SIL Open Font License), as a path.
+const AMP = 'M770 48Q770 19 738 19Q672 19 608.5 88Q545 157 494 271Q631 203 700 153Q769 103 770 48ZM400 598Q392 664 392 727Q392 790 407 845Q469 820 502.5 774.5Q536 729 536 686Q536 643 512 618Q488 593 445 593Q425 593 400 598ZM388 851Q373 794 373 729Q373 664 382 602Q303 626 252.5 699Q202 772 202 852V859Q237 866 288.5 866Q340 866 388 851ZM461 311Q278 401 233 432Q188 463 153 492.5Q118 522 99 548Q54 610 54 674Q54 826 184 856V851Q184 766 239 689.5Q294 613 384 588Q406 447 461 311ZM6 692Q6 640 36 589Q66 538 101.5 502.5Q137 467 211 421.5Q285 376 328 354Q453 289 473 281Q528 158 598.5 82Q669 6 741 6Q763 6 778 15.5Q793 25 793 46.5Q793 68 782 91.5Q771 115 747 138Q723 161 699 179.5Q675 198 634 222Q571 257 481 301Q424 439 402 584Q430 579 454 579Q509 579 538 605.5Q567 632 567 678.5Q567 725 525.5 777Q484 829 412 858Q443 952 519 965Q521 965 521 973Q521 981 518 981Q428 971 392 866Q330 886 282 886Q234 886 204 883Q215 952 270.5 995.5Q326 1039 427 1039Q459 1039 495 1027L503 1032Q472 1049 413 1049Q310 1049 253 1002Q196 955 186 881Q6 856 6 692Z';
+---
+<section class="lh" aria-label="Bartal Law, Life and Legacy">
+  <div class="lh__card" data-lh>
+    <img
+      class="lh__photo"
+      src={h.image}
+      alt={h.alt}
+      style={`object-position:${h.focus || '50% 40%'}`}
+      width="1536"
+      height="1024"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <div class="lh__wash" aria-hidden="true"></div>
+
+    <div class="lh__stage">
+      <div class="lh__type" data-lh-type>
+        <h1 class="lh__title">
+          <span class="sr-only">{h.tagline}: </span>
+          <span class="lh__word lh__word--1">{h.wordOne}</span>
+          <span class="sr-only"> &amp; </span>
+          <svg class="lh__amp" viewBox="0 0 799 1055" aria-hidden="true" focusable="false">
+            <path d={AMP} pathLength="1" />
+          </svg>
+          <span class="lh__word lh__word--2">{h.wordTwo}</span>
+        </h1>
+
+        <p class="lh__sub">{h.sub}</p>
+
+        <div class="lh__actions">
+          <a href="/book-a-session/" data-cta="home-hero" class="lh__btn lh__btn--fill">
+            {h.bookButton}
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+          </a>
+          <a href="#process" class="lh__btn lh__btn--line">
+            {h.processButton}
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="lh__members">
+      <p class="lh__members-label">{h.membersLabel}</p>
+      <div class="lh__logos" aria-label="Associations and memberships">
+        <ul class="lh__track">
+          {[...members, ...members].map((m, i) => (
+            <li class:list={{ 'lh__dupe': i >= members.length }} aria-hidden={i >= members.length ? 'true' : undefined}>
+              <img
+                src={`/images/associations/white/${m.file}.webp`}
+                alt={i < members.length ? m.name : ''}
+                style={`--h:${m.h}`}
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Colours sampled from the Figma frame. */
+  .lh {
+    --lh-teal-a: #5DA49D;            /* button / gradient start */
+    --lh-teal-b: #3C7978;            /* button / gradient end */
+    --lh-gold: #E0CA78;              /* ampersand and arrows */
+    --lh-ease: cubic-bezier(.65, .05, .2, 1);
+    --lh-dur: .75s;
+    /* Type scale: one number drives the whole composition, which is laid out in em. */
+    --lh-fs: clamp(64px, min(8.35vw, 17svh), 164px);
+
+    padding: 14px;
+    background: linear-gradient(#EDF4F2, var(--grey));
+  }
+
+  .lh__card {
+    position: relative; isolation: isolate; overflow: hidden;
+    display: flex; flex-direction: column;
+    min-height: clamp(520px, calc(100svh - 140px), 920px);
+    border-radius: clamp(22px, 2.1vw, 40px);
+    color: var(--white);
+    background: var(--lh-teal-b);
+  }
+
+  /* Photo + teal wash */
+  .lh__photo {
+    position: absolute; inset: 0; z-index: -2;
+    width: 100%; height: 100%; object-fit: cover;
+    filter: saturate(.72) contrast(.95);
+    animation: lh-settle 2.4s cubic-bezier(.2, .7, .2, 1) both;
+  }
+  @keyframes lh-settle { from { transform: scale(1.07); } to { transform: scale(1); } }
+  .lh__wash {
+    position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      linear-gradient(0deg, rgba(22, 52, 58, .6) 0%, rgba(22, 52, 58, 0) 32%),
+      linear-gradient(180deg, rgba(36, 78, 88, .3) 0%, rgba(36, 78, 88, 0) 30%),
+      rgba(56, 100, 110, .6);
+  }
+
+  /* ---------- Type composition (desktop) ----------
+     Positions are measured from the Figma frame at 160px type, expressed in em,
+     relative to the top-left of the capital L of the first word. */
+  .lh__stage { flex: 1; display: grid; place-items: center; padding: clamp(2.5rem, 6vh, 4.5rem) 1.5rem 1rem; }
+  .lh__type {
+    position: relative; font-size: var(--lh-fs);
+    width: 7.25em; height: 2.04em;          /* the whole group is also the hover zone */
+  }
+  .lh__title { margin: 0; font: inherit; color: inherit; letter-spacing: 0; }
+  .lh__word {
+    position: absolute; left: 0; top: 0;
+    font-family: 'Montserrat', var(--font-display); font-weight: 600;
+    font-size: 1em; line-height: .7; letter-spacing: -.02em; text-transform: uppercase;
+    white-space: nowrap; color: var(--white);
+    transition: transform var(--lh-dur) var(--lh-ease);
+    text-shadow: 0 2px 24px rgba(12, 40, 42, .18);
+  }
+  .lh__word--1 { left: 0; top: 0; }
+  .lh__word--2 { left: 3.306em; top: .625em; }
+
+  .lh__amp {
+    position: absolute; left: 1.66em; top: -.27em; height: 2.02em; width: auto;
+    overflow: visible; pointer-events: none; z-index: 1;
+  }
+  .lh__amp path {
+    fill: var(--lh-gold); fill-opacity: 0;
+    stroke: var(--lh-gold); stroke-width: 1.4px; vector-effect: non-scaling-stroke;
+    stroke-dasharray: 1; stroke-dashoffset: 1;
+    transition: stroke-dashoffset .35s ease, fill-opacity .25s ease;
+  }
+
+  /* The line has its own (small) font size, so its offsets use the headline size, not em. */
+  .lh__sub {
+    position: absolute; left: calc(var(--lh-fs) * 4); top: calc(var(--lh-fs) * .03); margin: 0;
+    width: max(calc(var(--lh-fs) * 2.3), 300px);
+    font-family: var(--font-body); font-weight: 300;
+    font-size: clamp(16px, .145em, 24px); line-height: 1.45; letter-spacing: .01em;
+    color: rgba(255, 255, 255, .95); text-shadow: 0 1px 12px rgba(12, 40, 42, .35);
+    transition: transform var(--lh-dur) var(--lh-ease);
+  }
+
+  .lh__actions {
+    position: absolute; left: 3.56em; top: 1.69em;
+    display: flex; gap: 20px;
+  }
+
+  /* Joined state: the words slide together and the ampersand writes itself in. */
+  .lh__type.is-joined .lh__word--1,
+  .lh__type:hover .lh__word--1, .lh__type:focus-within .lh__word--1 { transform: translateX(.625em); }
+  .lh__type.is-joined .lh__word--2,
+  .lh__type:hover .lh__word--2, .lh__type:focus-within .lh__word--2 { transform: translateX(-.59em); }
+  .lh__type.is-joined .lh__sub,
+  .lh__type:hover .lh__sub, .lh__type:focus-within .lh__sub { transform: translateX(calc(var(--lh-fs) * -.44)); }
+  .lh__type.is-joined .lh__amp path,
+  .lh__type:hover .lh__amp path, .lh__type:focus-within .lh__amp path {
+    stroke-dashoffset: 0; fill-opacity: 1;
+    transition: stroke-dashoffset 1.25s cubic-bezier(.45, .05, .25, 1) .28s, fill-opacity .6s ease 1.05s;
+  }
+
+  /* ---------- Buttons ---------- */
+  .lh__btn {
+    display: inline-flex; align-items: center; gap: 14px;
+    height: 52px; padding: 0 26px 0 28px; border-radius: 999px;
+    font-family: var(--font-body); font-weight: 600; font-size: 18px; letter-spacing: .005em;
+    color: var(--white); text-decoration: none; white-space: nowrap;
+    transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease, border-color .25s ease;
+  }
+  .lh__btn svg { width: 22px; height: 22px; fill: none; stroke: var(--lh-gold); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s ease; }
+  .lh__btn:hover { transform: translateY(-2px); }
+  .lh__btn:hover svg { transform: translateX(4px); }
+  .lh__btn:focus-visible { outline: 3px solid var(--lh-gold); outline-offset: 3px; }
+  .lh__btn--fill {
+    background: linear-gradient(90deg, var(--lh-teal-a), var(--lh-teal-b));
+    box-shadow: 0 10px 26px -12px rgba(10, 40, 42, .65);
+  }
+  .lh__btn--fill:hover { box-shadow: 0 16px 32px -14px rgba(10, 40, 42, .75); filter: brightness(1.06); }
+  .lh__btn--line { border: 1.5px solid rgba(255, 255, 255, .85); background: rgba(255, 255, 255, .02); }
+  .lh__btn--line:hover { background: rgba(255, 255, 255, .12); border-color: var(--white); }
+
+  /* ---------- "Proud member of" ---------- */
+  .lh__members {
+    display: flex; align-items: center; gap: clamp(1.5rem, 4vw, 4rem);
+    margin: 0 4.4%; padding: clamp(1.4rem, 2.4vw, 2.6rem) 0 clamp(1.6rem, 2.6vw, 2.8rem);
+    border-top: 1px solid rgba(255, 255, 255, .3);
+  }
+  .lh__members-label {
+    flex: none; margin: 0; max-width: 11ch;
+    font-family: 'Montserrat', var(--font-display); font-weight: 600;
+    font-size: clamp(.85rem, .95vw, 1.08rem); line-height: 1.35; letter-spacing: .02em; text-transform: uppercase;
+  }
+  .lh__logos { flex: 1; min-width: 0; overflow: hidden; }
+  .lh__track { display: flex; align-items: center; justify-content: space-between; gap: clamp(1.2rem, 2.2vw, 2.5rem); list-style: none; margin: 0; padding: 0; }
+  .lh__track li { flex: none; }
+  .lh__track img {
+    height: calc(var(--h) * clamp(.6px, .052vw, 1px)); width: auto;
+    opacity: .92; transition: opacity .2s, transform .3s;
+  }
+  .lh__track img:hover { opacity: 1; transform: translateY(-2px); }
+  .lh__dupe { display: none; }
+
+  /* ---------- Narrower screens ----------
+     No hover to rely on, so the composition is laid out in its joined (Figma "hover") arrangement,
+     scaled to the screen, and the ampersand draws itself in shortly after load. Same em geometry as
+     desktop, shifted so the box starts at the top of the ampersand. */
+  @media (max-width: 1099px) {
+    .lh { padding: 10px; }
+    .lh__card { min-height: clamp(540px, calc(100svh - 120px), 820px); }
+    .lh__stage { padding: 3rem 1.25rem 1.5rem; }
+    .lh__type {
+      --lh-fs: clamp(44px, calc((100vw - 76px) / 6.1), 104px);
+      width: auto; height: auto; display: grid; justify-items: center; text-align: center;
+    }
+    .lh__title { position: relative; width: 6.0em; height: 2.02em; text-align: left; }
+    .lh__word--1 { left: 0; top: .27em; }
+    .lh__word--2 { left: 2.09em; top: .895em; }
+    .lh__amp { left: 1.035em; top: 0; }
+    .lh__type .lh__word, .lh__type .lh__sub { transform: none !important; }
+    .lh__sub { position: static; width: auto; max-width: 30ch; margin: 1.1rem auto 0; font-size: clamp(16px, 2.6vw, 21px); }
+    .lh__actions { position: static; justify-content: center; flex-wrap: wrap; margin-top: 1.6rem; gap: 12px; }
+
+    .lh__members { flex-direction: column; align-items: stretch; gap: 1rem; margin: 0 1.25rem; text-align: center; }
+    .lh__members-label { max-width: none; }
+    .lh__logos { mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+    .lh__track { justify-content: flex-start; width: max-content; gap: 2.5rem; animation: lh-marquee 30s linear infinite; }
+    .lh__track img { height: calc(var(--h) * .72px); }
+    .lh__dupe { display: list-item; }
+  }
+  @media (max-width: 560px) {
+    .lh__btn { height: 50px; font-size: 16.5px; padding: 0 22px; width: 100%; justify-content: center; }
+    .lh__actions { width: 100%; max-width: 340px; margin-inline: auto; }
+  }
+  @keyframes lh-marquee { to { transform: translateX(-50%); } }
+</style>
+
+<script>
+  // Touch screens can't hover, so join the words once the hero is on screen.
+  const type = document.querySelector<HTMLElement>('[data-lh-type]');
+  if (type) {
+    const noHover = matchMedia('(hover: none), (max-width: 1099px)');
+    const join = () => setTimeout(() => type.classList.add('is-joined'), 700);
+    if (noHover.matches) {
+      if (document.readyState === 'complete') join();
+      else addEventListener('load', join, { once: true });
+    }
+  }
+</script>

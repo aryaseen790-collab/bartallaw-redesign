@@ -1,0 +1,76 @@
+---
+// Privacy policy text copied verbatim from the WordPress site. Ask the firm to review it
+// before launch: the new site sets no cookies of its own, but embeds Google Maps and links to Calendly.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site';
+
+const sections = [
+  { h: 'Information Collection', p: [
+    'We may collect non-personal information, such as a domain name and IP Address. The domain name and IP address reveals nothing personal about you other than the IP address from which you have accessed our site. We may also collect information about the type of Internet browser you are using, operating system, what brought you to our Website, as well as which of our Web pages you have accessed.',
+    'Additionally, if you communicate with us regarding our Website or our services, we will collect any information that you provide to us in any such communication.',
+    'We may contact you via email in the future to tell you about specials, new products or services, or changes to this privacy policy.',
+  ] },
+  { h: 'Information Use', p: [
+    'We use the collected information primarily for our own internal purposes, such as providing, maintaining, evaluating, and improving our services and Website, fulfilling requests for information, and providing customer support.',
+  ] },
+  { h: 'Security', p: [
+    'We follow generally accepted industry standards to protect the information submitted to us, both during transmission and once we receive it.',
+    'If we collect sensitive information (such as credit card data), that information is encrypted and transmitted to us in a secure way. You can verify this by looking for a closed lock icon at the bottom of your web browser, or looking for “https” at the beginning of the address of the web page.',
+    'While we use encryption to protect sensitive information transmitted online, we also protect your information offline. Only employees who need the information to perform a specific job (for example, billing or customer service) are granted access to personally identifiable information. The computers/servers in which we store personally identifiable information are kept in a secure environment.',
+  ] },
+  { h: 'Cookies', p: [
+    'We use “cookies” on this site. A cookie is a piece of data stored on a site visitor’s hard drive to help us improve your access to our site and identify repeat visitors to our site. For instance, when we use a cookie to identify you, you would not have to log in a password more than once, thereby saving time while on our site. Cookies can also enable us to track and target the interests of our users to enhance the experience on our site. Usage of a cookie is in no way linked to any personally identifiable information on our site.',
+  ] },
+  { h: 'Sharing', p: [
+    'We will not sell or otherwise provide the information we collect to outside third parties for the purpose of direct or indirect mass email marketing.',
+    'We will disclose personal information and/or an IP address, when required by law or in the good-faith belief that such action is necessary to:',
+    [
+      'Cooperate with the investigations of purported unlawful activities and conform to the edicts of the law or comply with legal process served on our company',
+      'Protect and defend the rights or property of our Website and related properties',
+      'Identify persons who may be violating the law, the rights of third parties, or otherwise misusing our Website or its related properties',
+    ],
+    'Please keep in mind that whenever you voluntarily disclose personal information online – for example through e-mail, discussion boards, or elsewhere – that information can be collected and used by others. In short, if you post personal information online that is accessible to the public, you may receive unsolicited messages from other parties in return.',
+    'Ultimately, you are solely responsible for maintaining the secrecy of your personal information. Please be careful and responsible whenever you are online.',
+  ] },
+  { h: 'Links', p: [
+    'This Website may contain links at times to other sites. Please be aware that we are not responsible for the content or privacy practices of such other sites. We encourage our users to be aware when they leave our site and to read the privacy statements of any other site that collects personally identifiable information.',
+  ] },
+  { h: 'Surveys & Contests', p: [
+    'From time-to-time our site may request information via surveys or contests. Participation in these surveys or contests is completely voluntary and you may choose whether or not to participate and therefore disclose this information. Information requested may include contact information (such as name and shipping address), and demographic information (such as zip code, age). Contact information will be used to notify the winners and award prizes. Survey information will be used for purposes of monitoring or improving the use and satisfaction of this site.',
+  ] },
+  { h: 'Consent', p: [
+    'By using this Website, you consent to the collection and use of information as specified above. If we make changes to our Privacy Policy, we will post those changes on this page. Please review this page frequently to remain up-to-date with the information we collect, how we use it, and under what circumstances we disclose it. You must review the new Privacy Policy carefully to make sure you understand our practices and procedures.',
+  ] },
+];
+const slug = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-');
+---
+<Base title="Privacy Policy | Bartal Law" description="We recognize that you may be concerned about our use and disclosure of your personal information. Your privacy is very important to us.">
+  <PageHero eyebrow="Legal" title="Privacy Policy" lead="How Bartal Law collects, uses and protects information when you use this website." crumbs={[{ label: 'Privacy Policy' }]} compact />
+  <section class="section">
+    <div class="container pp">
+      <nav class="pp__toc" aria-label="Sections">
+        <ol>{sections.map((s) => <li><a href={`#${slug(s.h)}`}>{s.h}</a></li>)}</ol>
+      </nav>
+      <article class="prose pp__body">
+        <p class="lead">We recognize that you may be concerned about our use and disclosure of your personal information. Your privacy is very important to us, and the following will inform you of the information that Bartal Law, may collect from you, and how it is used. By using our website, www.bartallaw.com, you are accepting the practices described in this policy.</p>
+        {sections.map((s) => (
+          <section data-reveal="up">
+            <h2 id={slug(s.h)}>{s.h}</h2>
+            {s.p.map((p) => (Array.isArray(p) ? <ul>{p.map((li) => <li>{li}</li>)}</ul> : <p>{p}</p>))}
+          </section>
+        ))}
+        <p>If you feel that we are not abiding by this privacy policy, you should contact us immediately via telephone at <a href={site.phoneHref}>(718) 475-2115</a> or via mail Att. Bartal Law: 61-43 186th St., Suite 465, Fresh Meadows NY 11365.</p>
+      </article>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pp { display: grid; grid-template-columns: 220px minmax(0, 760px); gap: clamp(2rem, 5vw, 4rem); justify-content: center; }
+  .pp__toc ol { position: sticky; top: 110px; list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+  .pp__toc a { display: block; padding: .35rem 0 .35rem .9rem; color: var(--text-muted); text-decoration: none; font-size: .92rem; }
+  .pp__toc a:hover { color: var(--blue-teal); }
+  .pp__body section h2 { margin-top: 1.8em; }
+  @media (max-width: 900px) { .pp { grid-template-columns: 1fr; } .pp__toc { display: none; } }
+</style>

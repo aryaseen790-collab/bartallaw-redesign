@@ -1,0 +1,83 @@
+---
+// Shown after an enquiry form is sent. Not indexed. A clean URL for conversion goals in
+// Google Analytics / Ads ("page_view of /thank-you/" or the generate_lead event).
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Thank you | Bartal Law" description="Thank you for contacting Bartal Law." noindex>
+  <section class="ty grain">
+    <div class="orbs" aria-hidden="true" data-parallax="0.2"><span class="orb orb--a"></span><span class="orb orb--b"></span></div>
+    <div class="container ty__inner">
+      <div class="ty__card" data-reveal="zoom">
+        <span class="ty__check" aria-hidden="true">
+          <svg viewBox="0 0 52 52" width="64" height="64"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="3" /><path d="M15 27l7 7 15-16" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </span>
+        <h1 data-ty-title>Thank you. We’ve got your request.</h1>
+        <p class="ty__lead" data-ty-lead>We’ll be in touch, usually within one business day. Keep an eye on your inbox, including the spam folder, for a message from {site.email}.</p>
+        <p class="ty__ref" data-ty-ref hidden>Your reference: <strong data-ty-id></strong></p>
+
+        <div class="ty__book" data-ty-book hidden>
+          <p><strong>Want to lock in a time now?</strong> Pick a slot that suits you. We already have your details.</p>
+          <a class="btn btn--primary" href={site.bookingUrl} data-ty-cal target="_blank" rel="noopener">Choose a time</a>
+        </div>
+
+        <div class="ty__actions">
+          <a href="/news-links/" class="btn btn--ghost">Read our latest guides</a>
+          <a href="/" class="text-link">Back to the homepage</a>
+        </div>
+        <p class="ty__small">Something urgent? Call <a href={site.phoneHref}>{site.phone}</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ty { position: relative; isolation: isolate; overflow: hidden; padding: clamp(4rem, 10vw, 7rem) 0; background: radial-gradient(900px 500px at 85% -10%, rgba(41,213,197,.35), transparent 60%), linear-gradient(135deg, #073E4F, var(--blue-teal) 60%, #0A7C93); }
+  .ty__inner { display: grid; place-items: center; }
+  .ty__card { max-width: 680px; text-align: center; padding: clamp(2rem, 5vw, 3.25rem); border-radius: 30px; background: rgba(255,255,255,.97); box-shadow: 0 60px 120px -50px rgba(0,0,0,.55); }
+  .ty__check { display: inline-grid; color: var(--turquoise); margin-bottom: 1rem; }
+  .ty__check circle { stroke-dasharray: 151; stroke-dashoffset: 151; animation: ty-draw .9s .2s var(--ease-out) forwards; }
+  .ty__check path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: ty-draw .5s .9s var(--ease-out) forwards; color: var(--blue-teal); stroke: var(--blue-teal); }
+  @keyframes ty-draw { to { stroke-dashoffset: 0; } }
+  .ty h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: .75rem; }
+  .ty__lead { color: var(--text-muted); font-size: 1.08rem; }
+  .ty__ref { font-size: .9rem; color: var(--text-muted); }
+  .ty__ref strong { font-family: var(--font-display); color: var(--blue-teal); letter-spacing: .05em; }
+  .ty__book { margin: 1.5rem 0; padding: 1.25rem; border-radius: 18px; background: var(--turquoise-tint); }
+  .ty__book p { margin: 0 0 1rem; }
+  .ty__actions { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; align-items: center; margin-top: 1.25rem; }
+  .ty__small { margin: 1.5rem 0 0; font-size: .9rem; color: var(--text-muted); }
+  .ty [hidden] { display: none; }
+  @media (prefers-reduced-motion: reduce) { .ty__check circle, .ty__check path { animation: none; stroke-dashoffset: 0; } }
+</style>
+
+<script>
+  import { reportConversion } from '../scripts/attribution';
+  type Lead = { id: string; first: string; name: string; email: string; phone: string; session: string; source: string; campaign?: string };
+  let lead: Lead | null = null;
+  try { lead = JSON.parse(sessionStorage.getItem('bl_lead') || 'null'); } catch { /* ignore */ }
+  if (lead) {
+    // Count the conversion once per lead (a refresh of this page doesn't count again).
+    if (sessionStorage.getItem('bl_lead_reported') !== lead.id) {
+      reportConversion('lead_thank_you', { lead_id: lead.id, request: lead.session, lead_source: lead.source });
+      sessionStorage.setItem('bl_lead_reported', lead.id);
+    }
+    const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+    if (lead.first) $('[data-ty-title]').textContent = `Thank you, ${lead.first}. We’ve got your request.`;
+    $('[data-ty-id]').textContent = lead.id;
+    $('[data-ty-ref]').hidden = false;
+    // Offer self-scheduling for session requests, with their details and lead source passed to Calendly.
+    if (lead.session === 'planning' || lead.session === 'intro') {
+      const a = $<HTMLAnchorElement>('[data-ty-cal]');
+      const u = new URL(lead.session === 'intro' ? 'https://calendly.com/bartallaw/15min' : a.href);
+      u.searchParams.set('name', lead.name);
+      u.searchParams.set('email', lead.email);
+      u.searchParams.set('utm_source', 'bartallaw.com');
+      u.searchParams.set('utm_medium', 'website_form');
+      u.searchParams.set('utm_campaign', lead.source.slice(0, 80));
+      u.searchParams.set('utm_content', lead.id);
+      a.href = u.toString();
+      $('[data-ty-book]').hidden = false;
+    }
+  }
+</script>

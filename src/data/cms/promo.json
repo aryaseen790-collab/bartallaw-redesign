@@ -1,0 +1,19 @@
+{
+  "enabled": true,
+  "delaySeconds": 6,
+  "pill": "Free 15-minute call · No obligation",
+  "heading": "Your family deserves a plan,",
+  "headingHighlight": "not a puzzle.",
+  "text": "Talk with Daphne Bartal for 15 minutes and get clear on wills, trusts and protecting the people you love. It costs nothing.",
+  "points": [
+    "Straight answers, no legal jargon",
+    "Flat-fee pricing, no hourly surprises",
+    "Zoom, phone or in person in Queens & Manhattan"
+  ],
+  "button": "Book my free call",
+  "dismiss": "No thanks, maybe later",
+  "photo": "/images/daphne-bartal.jpg",
+  "name": "Daphne Bartal",
+  "credential": "Esq., Tax LL.M.",
+  "experience": "20+ years in trusts, wills & estate planning"
+}

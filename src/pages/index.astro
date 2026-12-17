@@ -1,0 +1,417 @@
+---
+import Base from '../layouts/Base.astro';
+import FaqList from '../components/FaqList.astro';
+import HeroSlider from '../components/HeroSlider.astro';
+import Reviews from '../components/Reviews.astro';
+import Offices from '../components/Offices.astro';
+import PostCard from '../components/PostCard.astro';
+import { site, audiences, tiers, process, sessionPromises, associations } from '../data/site';
+import { googleProfile } from '../data/reviews';
+import { faqs } from '../data/faq';
+import home from '../data/cms/home.json';
+import { getPosts } from '../lib/posts';
+
+const featuredFaqs = faqs.filter((f) => f.featured);
+const latest = (await getPosts()).slice(0, 3);
+
+// Proof strip, edited at /admin (Homepage > Stats strip).
+const stats = home.stats.map((s: any) =>
+  s.type === 'rating' ? { value: googleProfile.rating, decimals: 1, stars: true, label: s.label }
+  : s.type === 'number' ? { value: Number(s.number) || 0, suffix: s.after, label: s.label }
+  : s.type === 'icon' ? { icon: s.icon || 'care', label: s.label }
+  : { text: s.text, label: s.label });
+const statIcons: Record<string, string> = {
+  person: '<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c.9-4 3.8-6.2 7.5-6.2s6.6 2.2 7.5 6.2"/><path d="M17.6 4.2l.6 1.3 1.4.2-1 1 .2 1.4-1.2-.7-1.3.7.3-1.4-1-1 1.4-.2z"/>',
+  care: '<path d="M12 10.6s-3.3-2-3.3-4.4a1.85 1.85 0 0 1 3.3-1.15 1.85 1.85 0 0 1 3.3 1.15c0 2.4-3.3 4.4-3.3 4.4z"/><path d="M2.6 10.4v4.9c0 .9.35 1.75 1 2.4l3 3h4.1v-3.5c0-.95-.38-1.85-1.05-2.5l-2.5-2.5a1.25 1.25 0 0 0-1.8 1.75l1.7 1.75"/><path d="M2.6 10.4a1.15 1.15 0 0 1 2.3 0v3.4"/><path d="M21.4 10.4v4.9c0 .9-.35 1.75-1 2.4l-3 3h-4.1v-3.5c0-.95.38-1.85 1.05-2.5l2.5-2.5a1.25 1.25 0 0 1 1.8 1.75l-1.7 1.75"/><path d="M21.4 10.4a1.15 1.15 0 0 0-2.3 0v3.4"/>',
+  tag: '<path d="M3 12.6V4.5A1.5 1.5 0 0 1 4.5 3h8.1l8.4 8.4a1.5 1.5 0 0 1 0 2.1l-7 7a1.5 1.5 0 0 1-2.1 0z"/><circle cx="7.8" cy="7.8" r="1.5"/><path d="M9.6 13.4l2.2 2.2 4.2-4.2"/>',
+};
+
+const icons: Record<string, string> = {
+  // Practice-area icons (Homepage > Practice areas at /admin)
+  shield: '<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.4"/>',
+  scroll: '<path d="M7 3.5h10.5A1.5 1.5 0 0 1 19 5v12.5"/><path d="M5 6.5A1.5 1.5 0 0 1 6.5 5H15v13.5a2 2 0 0 0 4 0"/><path d="M5 6.5v12A2 2 0 0 0 7 20.5h10"/><path d="M8.5 9.5h4M8.5 13h4"/>',
+  medical: '<rect x="3.5" y="7" width="17" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M12 10.5v6M9 13.5h6"/>',
+  lock: '<rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/>',
+  folder: '<path d="M3 7a1.5 1.5 0 0 1 1.5-1.5h4.3l2 2h8.7A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><path d="M8.5 14h7"/>',
+  gavel: '<path d="M13.5 4.5l6 6M11 7l6 6M12.25 5.75l-4.5 4.5 6 6 4.5-4.5"/><path d="M10.5 13.5L4 20"/><path d="M13 21h8"/>',
+  family: '<circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M2.5 20c.6-3.6 2.8-5.5 5.5-5.5s4.9 1.9 5.5 5.5M13.5 20c.4-2.6 1.8-4 3.5-4s3.1 1.4 3.5 4"/>',
+  heart: '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
+  briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>',
+  hand: '<path d="M7 11V6.5a1.5 1.5 0 0 1 3 0V11m0-1V4.5a1.5 1.5 0 0 1 3 0V11m0-1V6a1.5 1.5 0 0 1 3 0v7.5c0 3.6-2.5 6.5-6 6.5-2.3 0-3.7-1-5-3l-2.4-3.6a1.5 1.5 0 0 1 2.4-1.8L7 13"/>',
+  home: '<path d="M3 11l9-7 9 7M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/>',
+  alert: '<path d="M12 3l9.5 16.5h-19z"/><path d="M12 10v4M12 17h.01"/>',
+};
+---
+<Base
+  title={home.seoTitle}
+  description={home.seoDescription}
+>
+  <!-- 1. Hero slider -->
+  <HeroSlider />
+
+  <!-- 2. Proof: animated stats floating over the hero edge + association logos -->
+  <section class="trust" aria-label="Credentials">
+    <div class="container">
+      <ul class="stats" data-stagger="100">
+        {stats.map((s) => (
+          <li data-reveal="tilt">
+            <div class="stat" data-tilt="10">
+              {s.value !== undefined && (
+                <span class="stat__num lift"><span data-count={s.value} data-decimals={s.decimals || 0}>{s.decimals ? s.value.toFixed(s.decimals) : s.value}</span>{s.suffix && <span class="stat__suffix">{s.suffix}</span>}{s.stars && <span class="stat__stars" aria-label="five stars">★★★★★</span>}</span>
+              )}
+              {s.icon && <span class="stat__icon lift" aria-hidden="true"><svg viewBox="0 0 24 24" width="50" height="50" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" set:html={statIcons[s.icon] || statIcons.care} /></span>}
+              {s.text && <span class="stat__num stat__num--text lift">{s.text}</span>}
+              <span class="stat__label lift-sm">{String(s.label).split(/\n/).map((line, li) => <>{li > 0 && <br />}{line}</>)}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <div class="trust__logos" aria-label="Associations and memberships" data-reveal="blur">
+        <div class="trust__track">
+          {[...associations, ...associations].map((a, i) => (
+            <img src={`/images/associations/${a.file}`} alt={i < associations.length ? a.name : ''} aria-hidden={i >= associations.length ? 'true' : undefined} loading="lazy" height="40" />
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Practice areas: every service at a glance, high on the page -->
+  <section class="section practice" id="practice-areas" aria-labelledby="practice-heading">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow" data-reveal="up">{home.practiceAreas.eyebrow}</p>
+        <h2 id="practice-heading" data-split>{home.practiceAreas.heading}</h2>
+        <p class="lead" data-reveal="up" data-reveal-delay="200">{home.practiceAreas.lead}</p>
+      </div>
+      <ul class="practice__grid" data-stagger="60">
+        {home.practiceAreas.items.map((p) => (
+          <li data-reveal="up">
+            <a href={p.link} class="practice__card">
+              <span class="practice__icon"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[p.icon] || icons.shield} /></span>
+              <span class="practice__title">{p.title}</span>
+              <span class="practice__text">{p.text}</span>
+              <span class="practice__more" aria-hidden="true">Learn more <span>→</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="center-cta" data-reveal="up">
+        <a href="/book-a-session/" data-cta="home-practice-areas" class="btn btn--primary">Book a Session</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Who we help -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal="up">{home.audiences.eyebrow}</p>
+        <h2 data-split>{home.audiences.heading}</h2>
+        <p class="lead" data-reveal="up" data-reveal-delay="200">{home.audiences.lead}</p>
+      </div>
+      <ul class="audiences" data-stagger="80">
+        {audiences.map((a) => (
+          <li data-reveal="tilt">
+            <a href={a.href} class="audience" data-tilt="10">
+              <span class="audience__icon lift"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[a.icon] || icons.heart} /></span>
+              <span class="audience__title lift-sm">{a.title}</span>
+              <span class="audience__text">{a.text}</span>
+              <span class="audience__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. What we do: the three tiers -->
+  <section class="section section--grey tiers-section" id="services">
+    <div class="tiers-bg" aria-hidden="true" data-parallax="0.35"></div>
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow" data-reveal="up">{home.services.eyebrow}</p>
+        <h2 data-split>{home.services.heading}</h2>
+        <p class="lead" data-reveal="up" data-reveal-delay="200">{home.services.lead}</p>
+      </div>
+      <div class="tiers" data-stagger="140">
+        {tiers.map((t, i) => (
+          <div data-reveal="tilt">
+            <article class="tier" data-tilt="7">
+              <span class="tier__num lift">0{i + 1}</span>
+              <h3 class="lift-sm">{t.name}</h3>
+              <p>{t.blurb}</p>
+              <ul>{t.items.map((item) => <li>{item}</li>)}</ul>
+            </article>
+          </div>
+        ))}
+      </div>
+      <div class="center-cta" data-reveal="up">
+        <a href="/estate-planning-services-in-new-york/" class="btn btn--ghost">{home.services.button}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Meet Daphne: photo card floating in front of a 3D frame -->
+  <section class="section meet">
+    <div class="container about">
+      <div class="portrait" data-reveal="zoom">
+        <div class="portrait__stage" data-tilt="8">
+          <div class="portrait__frame"></div>
+          <div class="portrait__ring" aria-hidden="true"></div>
+          <img class="portrait__img" src={home.meet.photo} alt={home.meet.photoAlt} width="768" height="576" loading="lazy" decoding="async" />
+          <div class="portrait__chip portrait__chip--a"><strong><span data-count={home.meet.badgeNumber}>{home.meet.badgeNumber}</span>+</strong> {home.meet.badgeText}</div>
+          <div class="portrait__chip portrait__chip--b"><strong>{home.meet.badge2Bold}</strong> {home.meet.badge2Text}</div>
+        </div>
+      </div>
+      <div class="about__copy">
+        <p class="eyebrow" data-reveal="up">{home.meet.eyebrow}</p>
+        <h2 data-split>{home.meet.heading}</h2>
+        <div class="rich" data-reveal="up" set:html={home.meet.body} />
+        <ul class="chips" data-stagger="70">
+          {home.meet.chips.map((c) => <li data-reveal="zoom">{c}</li>)}
+        </ul>
+        <a href="/about/" class="text-link" data-reveal="up">{home.meet.linkText}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Our process: line fills as you scroll -->
+  <section class="section section--tint" id="process">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow" data-reveal="up">{home.process.eyebrow}</p>
+        <h2 data-split>{home.process.heading}</h2>
+        <p class="lead" data-reveal="up" data-reveal-delay="200">{home.process.lead}</p>
+      </div>
+      <div class="steps-wrap" data-scroll-progress>
+        <span class="steps__rail" aria-hidden="true"><span class="steps__fill"></span></span>
+        <ol class="steps" data-stagger="120">
+          {process.map((s, i) => (
+            <li class="step" data-reveal="up">
+              <span class="step__num">{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Conversion band -->
+  <section class="book grain">
+    <div class="orbs" aria-hidden="true" data-parallax="0.3"><span class="orb orb--a"></span><span class="orb orb--c"></span></div>
+    <div class="container book__grid">
+      <div>
+        <p class="eyebrow eyebrow--light" data-reveal="up">{home.booking.eyebrow}</p>
+        <h2 data-split>{home.booking.heading}</h2>
+        <p class="book__intro" data-reveal="up">{home.booking.intro}</p>
+        <div data-reveal="zoom"><a href="/book-a-session/" data-cta="home-booking-band" class="btn btn--primary" data-magnetic>{home.booking.button}</a></div>
+      </div>
+      <ol class="promises" data-stagger="110">
+        {sessionPromises.map((p) => (
+          <li data-reveal="flip"><strong>{p.lead}</strong> {p.rest}</li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 8. Real Google reviews -->
+  <Reviews />
+
+  <!-- 9. Latest articles -->
+  <section class="section section--grey">
+    <div class="container">
+      <div class="latest__head">
+        <div class="section-head">
+          <p class="eyebrow" data-reveal="up">{home.articles.eyebrow}</p>
+          <h2 data-split>{home.articles.heading}</h2>
+        </div>
+        <div data-reveal="up"><a href="/news-links/" class="btn btn--ghost">{home.articles.button}</a></div>
+      </div>
+      <div class="latest" data-stagger="110">
+        {latest.map((p) => <div data-reveal="tilt"><PostCard post={p} /></div>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. FAQ preview -->
+  <section class="section" id="faq">
+    <div class="container faq-preview">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal="up">{home.faq.eyebrow}</p>
+        <h2 data-split>{home.faq.heading}</h2>
+        <p class="lead" data-reveal="up">{home.faq.lead}</p>
+        <a href="/faq/" class="text-link" data-reveal="up">{home.faq.linkText}</a>
+        <div class="ask" data-reveal="up">
+          <img src="/images/daphne-bartal.jpg" alt="" width="64" height="64" loading="lazy" decoding="async" />
+          <div>
+            <p class="ask__title">{home.faq.askTitle}</p>
+            <p class="ask__text">{home.faq.askText}</p>
+            <p class="ask__links"><a href="/contact-us/#message">Send a question</a><a href={site.phoneHref}>{site.phone}</a></p>
+          </div>
+        </div>
+      </div>
+      <div data-reveal="up"><FaqList items={featuredFaqs} /></div>
+    </div>
+  </section>
+
+  <!-- 11. Locations & contact -->
+  <div class="section--grey"><Offices /></div>
+</Base>
+
+<style>
+  /* Stats + logos */
+  .trust { position: relative; z-index: 3; background: var(--grey); padding: 0 0 1.75rem; border-bottom: 1px solid var(--line); }
+  .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; list-style: none; margin: 0 0 1.75rem; padding: 1.25rem 0 0; }
+  .stats > li { display: flex; }
+  .stats .stat { width: 100%; }
+  .stat { display: grid; align-content: center; justify-items: center; gap: .45rem; padding: 1.2rem .9rem; text-align: center; border-radius: 14px; background: var(--white); border: 1px solid var(--line); box-shadow: 0 14px 30px -20px rgba(8,40,52,.4); }
+  .stat__num { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.8rem, 3.4vw, 2.5rem); line-height: 1; color: var(--blue-teal); }
+  .stat__suffix { color: var(--turquoise); margin-left: 2px; }
+  .stat__label { font-size: .92rem; color: var(--blue-teal-deep); font-weight: 600; line-height: 1.35; text-wrap: balance; }
+  .stat__num { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; min-height: 2.75rem; }
+  .stat__num--text { font-size: clamp(1.1rem, 1.55vw, 1.35rem); letter-spacing: -.005em; }
+  .stat__stars { margin-left: .4rem; font-size: .95rem; letter-spacing: .06em; color: #F4B400; }
+  .stat__icon { display: grid; place-items: center; min-height: 2.75rem; color: #1A9A9C; }
+  .trust__logos { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .trust__track { display: flex; gap: 3rem; width: max-content; align-items: center; animation: marquee 40s linear infinite; }
+  .trust__logos:hover .trust__track { animation-play-state: paused; }
+  .trust__track img { height: 40px; width: auto; filter: grayscale(1); opacity: .75; transition: filter .2s, opacity .2s, transform .3s; }
+  .trust__track img:hover { filter: none; opacity: 1; transform: scale(1.1); }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* Audiences */
+  /* Practice areas */
+  .practice { padding-top: clamp(3.5rem, 7vw, 5.5rem); }
+  .practice__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .practice__grid > li { display: flex; }
+  .practice__card {
+    flex: 1; display: flex; flex-direction: column; gap: .45rem; padding: 1.5rem 1.4rem 1.35rem;
+    border: 1px solid var(--line); border-top: 4px solid var(--turquoise); border-radius: 18px;
+    background: var(--white); color: var(--text); text-decoration: none;
+    transition: transform .3s var(--ease-out), box-shadow .3s, border-color .3s;
+  }
+  .practice__card:hover, .practice__card:focus-visible { transform: translateY(-4px); box-shadow: 0 18px 40px -22px rgba(11, 110, 138, .45); border-top-color: var(--blue-teal); }
+  .practice__icon { width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center; margin-bottom: .45rem; background: linear-gradient(135deg, var(--blue-teal-tint), var(--turquoise-tint)); color: var(--blue-teal); transition: background .3s, color .3s; }
+  .practice__card:hover .practice__icon { background: var(--blue-teal); color: var(--turquoise); }
+  .practice__title { font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; line-height: 1.25; color: var(--blue-teal); }
+  .practice__text { color: var(--text-muted); font-size: .95rem; line-height: 1.5; }
+  .practice__more { margin-top: auto; padding-top: .5rem; color: var(--link); font-weight: 700; font-size: .92rem; }
+  .practice__more span { display: inline-block; transition: transform .3s var(--ease-out); }
+  .practice__card:hover .practice__more span { transform: translateX(5px); }
+  @media (max-width: 1000px) { .practice__grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) {
+    .practice__grid { gap: .75rem; }
+    .practice__card { padding: 1rem .9rem; gap: .3rem; border-radius: 14px; }
+    .practice__icon { width: 42px; height: 42px; margin-bottom: .3rem; }
+    .practice__text, .practice__more { display: none; } /* phones: a quick, scannable list of the eight services */
+    .practice__title { font-size: 1rem; }
+  }
+
+  .audiences { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .audience { display: grid; gap: .35rem; height: 100%; padding: 1.6rem; border: 1px solid var(--line); border-radius: 20px; text-decoration: none; color: var(--text); background: var(--white); }
+  .audience:hover { border-color: var(--turquoise); box-shadow: 0 30px 50px -30px rgba(8,40,52,.45); }
+  .audience__icon { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(135deg, var(--blue-teal-tint), var(--turquoise-tint)); color: var(--blue-teal); margin-bottom: .6rem; transition: background .3s, color .3s; }
+  .audience:hover .audience__icon { background: var(--blue-teal); color: var(--turquoise); }
+  .audience__title { font-family: var(--font-display); font-weight: 700; color: var(--blue-teal); font-size: 1.07rem; }
+  .audience__text { color: var(--text-muted); font-size: .97rem; }
+  .audience__arrow { margin-top: .4rem; color: var(--link); font-weight: 700; transition: transform .3s var(--ease-out); }
+  .audience:hover .audience__arrow { transform: translateX(6px); }
+
+  /* Tiers */
+  .tiers-section { position: relative; overflow: hidden; isolation: isolate; }
+  .tiers-bg { position: absolute; right: -10%; top: -20%; width: 60vw; height: 60vw; z-index: -1; border-radius: 50%; background: radial-gradient(circle, rgba(41,213,197,.18), transparent 65%); }
+  .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; align-items: stretch; }
+  .tiers > div { height: 100%; }
+  .tier { height: 100%; background: var(--white); border-radius: 22px; padding: 2rem; box-shadow: 0 30px 60px -35px rgba(8,40,52,.45); border-top: 4px solid var(--turquoise); }
+  .tier__num { display: inline-block; font-family: var(--font-display); font-weight: 800; font-size: 2.6rem; line-height: 1; -webkit-text-stroke: 1.5px var(--blue-teal); color: transparent; }
+  .tier h3 { font-size: 1.5rem; margin: .5rem 0 .5rem; }
+  .tier p { color: var(--text-muted); }
+  .tier ul { list-style: none; margin: 1.25rem 0 0; padding: 1.25rem 0 0; border-top: 1px solid var(--line); display: grid; gap: .5rem; }
+  .tier li { display: flex; gap: .6rem; }
+  .tier li::before { content: ''; flex: none; width: 7px; height: 7px; margin-top: .65em; border-radius: 50%; background: var(--blue-teal); }
+  .center-cta { text-align: center; margin-top: 2.5rem; }
+
+  /* Meet Daphne */
+  .meet { overflow: hidden; }
+  .about { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .portrait { max-width: 440px; width: 100%; margin-inline: auto; }
+  .portrait__stage { position: relative; aspect-ratio: 4 / 5; }
+  .portrait__frame { position: absolute; inset: 7% -6% -6% 9%; border-radius: 32px; background: radial-gradient(circle at 30% 20%, #5EE6D9, var(--turquoise) 40%, var(--blue-teal) 100%); box-shadow: 0 50px 80px -40px rgba(8,40,52,.6); }
+  .portrait__ring { position: absolute; inset: 6% -6% 34% 34%; border-radius: 50%; border: 2px dashed rgba(11,110,138,.3); animation: orb-spin 50s linear infinite; }
+  .portrait__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 35%; border-radius: 28px; transform: translateZ(45px); box-shadow: 0 40px 70px -35px rgba(8,40,52,.65); }
+  .portrait__chip { position: absolute; padding: .7rem 1rem; border-radius: 14px; background: var(--white); box-shadow: 0 20px 40px -15px rgba(8,40,52,.45); font-size: .85rem; color: var(--text-muted); line-height: 1.25; }
+  .portrait__chip strong { display: block; font-family: var(--font-display); color: var(--blue-teal); font-size: 1.15rem; }
+  .portrait__chip--a { left: -6%; top: 40%; transform: translateZ(80px); }
+  .portrait__chip--b { right: -4%; bottom: 10%; transform: translateZ(70px); }
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 1.5rem 0; padding: 0; }
+  .chips li { background: var(--blue-teal-tint); color: var(--blue-teal); font-weight: 600; font-size: .9rem; padding: .35rem .85rem; border-radius: 999px; }
+
+  /* Steps */
+  .steps-wrap { position: relative; }
+  .steps__rail { position: absolute; top: 26px; left: 10%; right: 10%; height: 3px; border-radius: 3px; background: rgba(11,110,138,.15); }
+  .steps__fill { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, var(--turquoise), var(--blue-teal)); transform-origin: left; transform: scaleX(var(--progress, 0)); }
+  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.25rem; list-style: none; margin: 0; padding: 0; position: relative; }
+  .step { position: relative; text-align: center; }
+  .step__num { display: grid; place-items: center; width: 54px; height: 54px; margin: 0 auto 1.25rem; border-radius: 50%; background: var(--blue-teal); color: var(--white); font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; box-shadow: 0 0 0 6px var(--turquoise-tint), 0 14px 24px -10px rgba(8,40,52,.6); }
+  .step h3 { font-size: 1.05rem; }
+  .step p { font-size: .95rem; color: var(--text-muted); margin: 0; }
+
+  /* Book band */
+  .book { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(135deg, #062F3C, var(--blue-teal) 60%, #0B8199); color: rgba(255,255,255,.9); padding: var(--section-y) 0; }
+  .book__grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .book h2 { color: var(--white); }
+  .eyebrow--light { color: var(--turquoise); }
+  .book__intro { font-size: 1.15rem; margin-bottom: 2rem; }
+  .promises { list-style: none; counter-reset: p; margin: 0; padding: 0; display: grid; gap: .9rem; }
+  .promises li { counter-increment: p; position: relative; padding: 1rem 1.25rem 1rem 4rem; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); border-radius: 14px; backdrop-filter: blur(8px); }
+  .promises li::before { content: counter(p); position: absolute; left: 1.25rem; top: 1rem; width: 30px; height: 30px; border-radius: 50%; background: var(--yellow); color: #1B1B1B; display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: .9rem; }
+  .promises strong { color: var(--white); }
+  .book .orb--c { right: auto; bottom: auto; left: 40%; top: 9%; width: 64px; height: 64px; }
+
+  /* Latest */
+  .latest__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .latest__head .section-head { margin: 0; }
+  .latest { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .latest > div { height: 100%; }
+
+  /* FAQ preview */
+  .faq-preview { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  .faq-preview .section-head { position: sticky; top: 110px; }
+  .ask { display: grid; grid-template-columns: 64px 1fr; gap: 1rem; align-items: start; margin-top: 2rem; padding: 1.25rem; border-radius: 20px; background: var(--white); border: 1px solid var(--line); box-shadow: 0 24px 50px -36px rgba(8,40,52,.55); }
+  .ask img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: 62% 32%; border: 3px solid var(--turquoise-tint); }
+  .ask__title { margin: 0 0 .25rem; font-family: var(--font-display); font-weight: 700; color: var(--blue-teal); }
+  .ask__text { margin: 0 0 .6rem; font-size: .93rem; color: var(--text-muted); }
+  .ask__links { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin: 0; font-weight: 600; font-size: .93rem; }
+
+  /* Responsive */
+  @media (max-width: 1000px) {
+    .steps { grid-template-columns: 1fr; gap: 0; max-width: 560px; margin-inline: auto; }
+    .steps__rail { left: max(calc(50% - 280px + 25px), 25px); right: auto; top: 0; bottom: 2rem; width: 3px; height: auto; }
+    .steps__fill { transform-origin: top; transform: scaleY(var(--progress, 0)); background: linear-gradient(180deg, var(--turquoise), var(--blue-teal)); }
+    .step { display: grid; grid-template-columns: 54px 1fr; column-gap: 1.25rem; text-align: left; padding-bottom: 2rem; }
+    .step__num { grid-row: span 2; margin: 0; }
+    .step h3 { margin-top: .75rem; }
+  }
+  @media (max-width: 900px) {
+    .about, .book__grid, .faq-preview { grid-template-columns: 1fr; }
+    .faq-preview .section-head { position: static; }
+    .audiences, .tiers, .latest { grid-template-columns: 1fr 1fr; }
+    .stats { grid-template-columns: repeat(6, 1fr); }
+    .stats > li { grid-column: span 2; }
+    .stats > li:nth-child(4) { grid-column: 2 / span 2; }
+  }
+  @media (max-width: 600px) {
+    .audiences, .tiers, .latest { grid-template-columns: 1fr; }
+    .stats { padding-top: 1rem; gap: .6rem; grid-template-columns: 1fr 1fr; }
+    .stats > li, .stats > li:nth-child(4) { grid-column: auto; }
+    .stats > li:last-child { grid-column: 1 / -1; }
+    .stat__label { font-size: .88rem; }
+    .stat { padding: 1rem .75rem; }
+    .portrait__chip { font-size: .78rem; }
+    .portrait__chip--a { left: 0; }
+    .portrait__chip--b { right: 0; }
+  }
+</style>

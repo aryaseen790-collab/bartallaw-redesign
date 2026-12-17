@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<!--[if IE 7]>
+<html class="ie ie7" lang="en-US" prefix="og: https://ogp.me/ns#">
+<![endif]-->
+<!--[if IE 8]>
+<html class="ie ie8" lang="en-US" prefix="og: https://ogp.me/ns#">
+<![endif]-->
+<!--[if !(IE 7) & !(IE 8)]><!-->
+<html lang="en-US" prefix="og: https://ogp.me/ns#">
+<!--<![endif]-->
+<head><meta charset="UTF-8"><script>if(navigator.userAgent.match(/MSIE|Internet Explorer/i)||navigator.userAgent.match(/Trident\/7\..*?rv:11/i)){var href=document.location.href;if(!href.match(/[?&]nowprocket/)){if(href.indexOf("?")==-1){if(href.indexOf("#")==-1){document.location.href=href+"?nowprocket=1"}else{document.location.href=href.replace("#","?nowprocket=1#")}}else{if(href.indexOf("#")==-1){document.location.href=href+"&nowprocket=1"}else{document.location.href=href.replace("#","&nowprocket=1#")}}}}</script><script>class RocketLazyLoadScripts{constructor(){this.v="1.2.3",this.triggerEvents=["keydown","mousedown","mousemove","touchmove","touchstart","touchend","wheel"],this.userEventHandler=this._triggerListener.bind(this),this.touchStartHandler=this._onTouchStart.bind(this),this.touchMoveHandler=this._onTouchMove.bind(this),this.touchEndHandler=this._onTouchEnd.bind(this),this.clickHandler=this._onClick.bind(this),this.interceptedClicks=[],window.addEventListener("pageshow",t=>{this.persisted=t.persisted}),window.addEventListener("DOMContentLoaded",()=>{this._preconnect3rdParties()}),this.delayedScripts={normal:[],async:[],defer:[]},this.trash=[],this.allJQueries=[]}_addUserInteractionListener(t){if(document.hidden){t._triggerListener();return}this.triggerEvents.forEach(e=>window.addEventListener(e,t.userEventHandler,{passive:!0})),window.addEventListener("touchstart",t.touchStartHandler,{passive:!0}),window.addEventListener("mousedown",t.touchStartHandler),document.addEventListener("visibilitychange",t.userEventHandler)}_removeUserInteractionListener(){this.triggerEvents.forEach(t=>window.removeEventListener(t,this.userEventHandler,{passive:!0})),document.removeEventListener("visibilitychange",this.userEventHandler)}_onTouchStart(t){"HTML"!==t.target.tagName&&(window.addEventListener("touchend",this.touchEndHandler),window.addEventListener("mouseup",this.touchEndHandler),window.addEventListener("touchmove",this.touchMoveHandler,{passive:!0}),window.addEventListener("mousemove",this.touchMoveHandler),t.target.addEventListener("click",this.clickHandler),this._renameDOMAttribute(t.target,"onclick","rocket-onclick"),this._pendingClickStarted())}_onTouchMove(t){window.removeEventListener("touchend",this.touchEndHandler),window.removeEventListener("mouseup",this.touchEndHandler),window.removeEventListener("touchmove",this.touchMoveHandler,{passive:!0}),window.removeEventListener("mousemove",this.touchMoveHandler),t.target.removeEventListener("click",this.clickHandler),this._renameDOMAttribute(t.target,"rocket-onclick","onclick"),this._pendingClickFinished()}_onTouchEnd(t){window.removeEventListener("touchend",this.touchEndHandler),window.removeEventListener("mouseup",this.touchEndHandler),window.removeEventListener("touchmove",this.touchMoveHandler,{passive:!0}),window.removeEventListener("mousemove",this.touchMoveHandler)}_onClick(t){t.target.removeEventListener("click",this.clickHandler),this._renameDOMAttribute(t.target,"rocket-onclick","onclick"),this.interceptedClicks.push(t),t.preventDefault(),t.stopPropagation(),t.stopImmediatePropagation(),this._pendingClickFinished()}_replayClicks(){window.removeEventListener("touchstart",this.touchStartHandler,{passive:!0}),window.removeEventListener("mousedown",this.touchStartHandler),this.interceptedClicks.forEach(t=>{t.target.dispatchEvent(new MouseEvent("click",{view:t.view,bubbles:!0,cancelable:!0}))})}_waitForPendingClicks(){return new Promise(t=>{this._isClickPending?this._pendingClickFinished=t:t()})}_pendingClickStarted(){this._isClickPending=!0}_pendingClickFinished(){this._isClickPending=!1}_renameDOMAttribute(t,e,r){t.hasAttribute&&t.hasAttribute(e)&&(event.target.setAttribute(r,event.target.getAttribute(e)),event.target.removeAttribute(e))}_triggerListener(){this._removeUserInteractionListener(this),"loading"===document.readyState?document.addEventListener("DOMContentLoaded",this._loadEverythingNow.bind(this)):this._loadEverythingNow()}_preconnect3rdParties(){let t=[];document.querySelectorAll("script[type=rocketlazyloadscript]").forEach(e=>{if(e.hasAttribute("src")){let r=new URL(e.src).origin;r!==location.origin&&t.push({src:r,crossOrigin:e.crossOrigin||"module"===e.getAttribute("data-rocket-type")})}}),t=[...new Map(t.map(t=>[JSON.stringify(t),t])).values()],this._batchInjectResourceHints(t,"preconnect")}async _loadEverythingNow(){this.lastBreath=Date.now(),this._delayEventListeners(this),this._delayJQueryReady(this),this._handleDocumentWrite(),this._registerAllDelayedScripts(),this._preloadAllScripts(),await this._loadScriptsFromList(this.delayedScripts.normal),await this._loadScriptsFromList(this.delayedScripts.defer),await this._loadScriptsFromList(this.delayedScripts.async);try{await this._triggerDOMContentLoaded(),await this._triggerWindowLoad()}catch(t){console.error(t)}window.dispatchEvent(new Event("rocket-allScriptsLoaded")),this._waitForPendingClicks().then(()=>{this._replayClicks()}),this._emptyTrash()}_registerAllDelayedScripts(){document.querySelectorAll("script[type=rocketlazyloadscript]").forEach(t=>{t.hasAttribute("data-rocket-src")?t.hasAttribute("async")&&!1!==t.async?this.delayedScripts.async.push(t):t.hasAttribute("defer")&&!1!==t.defer||"module"===t.getAttribute("data-rocket-type")?this.delayedScripts.defer.push(t):this.delayedScripts.normal.push(t):this.delayedScripts.normal.push(t)})}async _transformScript(t){return new Promise((await this._littleBreath(),navigator.userAgent.indexOf("Firefox/")>0||""===navigator.vendor)?e=>{let r=document.createElement("script");[...t.attributes].forEach(t=>{let e=t.nodeName;"type"!==e&&("data-rocket-type"===e&&(e="type"),"data-rocket-src"===e&&(e="src"),r.setAttribute(e,t.nodeValue))}),t.text&&(r.text=t.text),r.hasAttribute("src")?(r.addEventListener("load",e),r.addEventListener("error",e)):(r.text=t.text,e());try{t.parentNode.replaceChild(r,t)}catch(i){e()}}:async e=>{function r(){t.setAttribute("data-rocket-status","failed"),e()}try{let i=t.getAttribute("data-rocket-type"),n=t.getAttribute("data-rocket-src");t.text,i?(t.type=i,t.removeAttribute("data-rocket-type")):t.removeAttribute("type"),t.addEventListener("load",function r(){t.setAttribute("data-rocket-status","executed"),e()}),t.addEventListener("error",r),n?(t.removeAttribute("data-rocket-src"),t.src=n):t.src="data:text/javascript;base64,"+window.btoa(unescape(encodeURIComponent(t.text)))}catch(s){r()}})}async _loadScriptsFromList(t){let e=t.shift();return e&&e.isConnected?(await this._transformScript(e),this._loadScriptsFromList(t)):Promise.resolve()}_preloadAllScripts(){this._batchInjectResourceHints([...this.delayedScripts.normal,...this.delayedScripts.defer,...this.delayedScripts.async],"preload")}_batchInjectResourceHints(t,e){var r=document.createDocumentFragment();t.forEach(t=>{let i=t.getAttribute&&t.getAttribute("data-rocket-src")||t.src;if(i){let n=document.createElement("link");n.href=i,n.rel=e,"preconnect"!==e&&(n.as="script"),t.getAttribute&&"module"===t.getAttribute("data-rocket-type")&&(n.crossOrigin=!0),t.crossOrigin&&(n.crossOrigin=t.crossOrigin),t.integrity&&(n.integrity=t.integrity),r.appendChild(n),this.trash.push(n)}}),document.head.appendChild(r)}_delayEventListeners(t){let e={};function r(t,r){!function t(r){!e[r]&&(e[r]={originalFunctions:{add:r.addEventListener,remove:r.removeEventListener},eventsToRewrite:[]},r.addEventListener=function(){arguments[0]=i(arguments[0]),e[r].originalFunctions.add.apply(r,arguments)},r.removeEventListener=function(){arguments[0]=i(arguments[0]),e[r].originalFunctions.remove.apply(r,arguments)});function i(t){return e[r].eventsToRewrite.indexOf(t)>=0?"rocket-"+t:t}}(t),e[t].eventsToRewrite.push(r)}function i(t,e){let r=t[e];Object.defineProperty(t,e,{get:()=>r||function(){},set(i){t["rocket"+e]=r=i}})}r(document,"DOMContentLoaded"),r(window,"DOMContentLoaded"),r(window,"load"),r(window,"pageshow"),r(document,"readystatechange"),i(document,"onreadystatechange"),i(window,"onload"),i(window,"onpageshow")}_delayJQueryReady(t){let e;function r(r){if(r&&r.fn&&!t.allJQueries.includes(r)){r.fn.ready=r.fn.init.prototype.ready=function(e){return t.domReadyFired?e.bind(document)(r):document.addEventListener("rocket-DOMContentLoaded",()=>e.bind(document)(r)),r([])};let i=r.fn.on;r.fn.on=r.fn.init.prototype.on=function(){if(this[0]===window){function t(t){return t.split(" ").map(t=>"load"===t||0===t.indexOf("load.")?"rocket-jquery-load":t).join(" ")}"string"==typeof arguments[0]||arguments[0]instanceof String?arguments[0]=t(arguments[0]):"object"==typeof arguments[0]&&Object.keys(arguments[0]).forEach(e=>{let r=arguments[0][e];delete arguments[0][e],arguments[0][t(e)]=r})}return i.apply(this,arguments),this},t.allJQueries.push(r)}e=r}r(window.jQuery),Object.defineProperty(window,"jQuery",{get:()=>e,set(t){r(t)}})}async _triggerDOMContentLoaded(){this.domReadyFired=!0,await this._littleBreath(),document.dispatchEvent(new Event("rocket-DOMContentLoaded")),await this._littleBreath(),window.dispatchEvent(new Event("rocket-DOMContentLoaded")),await this._littleBreath(),document.dispatchEvent(new Event("rocket-readystatechange")),await this._littleBreath(),document.rocketonreadystatechange&&document.rocketonreadystatechange()}async _triggerWindowLoad(){await this._littleBreath(),window.dispatchEvent(new Event("rocket-load")),await this._littleBreath(),window.rocketonload&&window.rocketonload(),await this._littleBreath(),this.allJQueries.forEach(t=>t(window).trigger("rocket-jquery-load")),await this._littleBreath();let t=new Event("rocket-pageshow");t.persisted=this.persisted,window.dispatchEvent(t),await this._littleBreath(),window.rocketonpageshow&&window.rocketonpageshow({persisted:this.persisted})}_handleDocumentWrite(){let t=new Map;document.write=document.writeln=function(e){let r=document.currentScript;r||console.error("WPRocket unable to document.write this: "+e);let i=document.createRange(),n=r.parentElement,s=t.get(r);void 0===s&&(s=r.nextSibling,t.set(r,s));let a=document.createDocumentFragment();i.setStart(a,0),a.appendChild(i.createContextualFragment(e)),n.insertBefore(a,s)}}async _littleBreath(){Date.now()-this.lastBreath>45&&(await this._requestAnimFrame(),this.lastBreath=Date.now())}async _requestAnimFrame(){return document.hidden?new Promise(t=>setTimeout(t)):new Promise(t=>requestAnimationFrame(t))}_emptyTrash(){this.trash.forEach(t=>t.remove())}static run(){let t=new RocketLazyLoadScripts;t._addUserInteractionListener(t)}}RocketLazyLoadScripts.run();</script>
+	
+	<meta name="viewport" content="width=device-width">
+    <meta name="google-site-verification" content="ci8lmE-ymYJ83nRiIaN4vrRCt812wWolIXQ4uJcPg2Y" />
+	<title>Secure Your Future with a Power of Attorney in New York</title>
+	<link rel="profile" href="https://gmpg.org/xfn/11">
+	<link rel="pingback" href="https://bartallaw.com/xmlrpc.php">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://bartallaw.com/wp-content/themes/Bartallaw-child/css/bootstrap.min.css">
+	<link data-minify="1" rel="stylesheet" href="https://bartallaw.com/wp-content/cache/min/1/wp-content/themes/Bartallaw-child/css/style.css?ver=1796385543">
+	<link data-minify="1" href="https://bartallaw.com/wp-content/cache/min/1/wp-content/themes/Bartallaw-child/css/font/css/font-awesome.css?ver=1796385543">
+	<link href="https://bartallaw.com/wp-content/themes/Bartallaw-child../font/static">
+	<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+	<!--[if lt IE 9]>
+	<script src="https://bartallaw.com/wp-content/themes/Bartallaw/js/html5.js?ver=3.7.0"></script>
+	<![endif]-->
+	
+ 
+	<link data-minify="1" rel='preload' href='https://bartallaw.com/wp-content/cache/min/1/wp-content/uploads/complianz/css/banner-1-optout.css?ver=1796385543' as='style' />
+
+<!-- Search Engine Optimization by Rank Math PRO - https://rankmath.com/ -->
+<meta name="description" content="From financial to medical decisions, Bartal Law in New York offers tailored Power of Attorney services to protect your legacy. Schedule a consultation to learn more."/>
+<meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"/>
+<link rel="canonical" href="https://bartallaw.com/power-of-attorney/" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Secure Your Future with a Power of Attorney in New York" />
+<meta property="og:description" content="From financial to medical decisions, Bartal Law in New York offers tailored Power of Attorney services to protect your legacy. Schedule a consultation to learn more." />
+<meta property="og:url" content="https://bartallaw.com/power-of-attorney/" />
+<meta property="og:site_name" content="Bartal Law - Life &amp; Legacy" />
+<meta property="og:updated_time" content="2026-02-22T19:50:13+00:00" />
+<meta property="og:image" content="https://bartallaw.com/wp-content/uploads/2025/01/Power-of-Attorney-In-New-York-Bartal-Law.webp" />
+<meta property="og:image:secure_url" content="https://bartallaw.com/wp-content/uploads/2025/01/Power-of-Attorney-In-New-York-Bartal-Law.webp" />
+<meta property="og:image:width" content="1472" />
+<meta property="og:image:height" content="832" />
+<meta property="og:image:alt" content="Representation of Power of Attorney in New York with hands protecting a small model home" />
+<meta property="og:image:type" content="image/webp" />
+<meta property="article:published_time" content="2025-01-19T04:07:07+00:00" />
+<meta property="article:modified_time" content="2026-02-22T19:50:13+00:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Secure Your Future with a Power of Attorney in New York" />
+<meta name="twitter:description" content="From financial to medical decisions, Bartal Law in New York offers tailored Power of Attorney services to protect your legacy. Schedule a consultation to learn more." />
+<meta name="twitter:image" content="https://bartallaw.com/wp-content/uploads/2025/01/Power-of-Attorney-In-New-York-Bartal-Law.webp" />
+<!-- /Rank Math WordPress SEO plugin -->
+
+<link rel='dns-prefetch' href='//www.googletagmanager.com' />
+<link rel="alternate" type="application/rss+xml" title="Bartal Law &raquo; Feed" href="https://bartallaw.com/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Bartal Law &raquo; Comments Feed" href="https://bartallaw.com/comments/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://bartallaw.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fbartallaw.com%2Fpower-of-attorney%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://bartallaw.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fbartallaw.com%2Fpower-of-attorney%2F&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<link data-minify="1" rel='stylesheet' id='fluentform-elementor-widget-css' href='https://bartallaw.com/wp-content/cache/min/1/wp-content/plugins/fluentform/assets/css/fluent-forms-elementor-widget.css?ver=1796385543' media='all' />
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<link rel='stylesheet' id='wp-block-library-css' href='https://bartallaw.com/wp-includes/css/dist/block-library/style.min.css?ver=7.1.5' media='all' />
+<style id="wp-block-library-theme-inline-css">
+.wp-block-audio :where(figcaption){color:#555;font-size:13px;text-align:center}.is-dark-theme .wp-block-audio :where(figcaption){color:hsla(0,0%,100%,.65)}.wp-block-audio{margin:0 0 1em}.wp-block-code{border:1px solid #ccc;border-radius:4px;font-family:Menlo,Consolas,monaco,monospace;padding:.8em 1em}.wp-block-embed :where(figcaption){color:#555;font-size:13px;text-align:center}.is-dark-theme .wp-block-embed :where(figcaption){color:hsla(0,0%,100%,.65)}.wp-block-embed{margin:0 0 1em}.blocks-gallery-caption{color:#555;font-size:13px;text-align:center}.is-dark-theme .blocks-gallery-caption{color:hsla(0,0%,100%,.65)}:root :where(.wp-block-image figcaption){color:#555;font-size:13px;text-align:center}.is-dark-theme :root :where(.wp-block-image figcaption){color:hsla(0,0%,100%,.65)}.wp-block-image{margin:0 0 1em}.wp-block-pullquote{border-bottom:4px solid;border-top:4px solid;color:currentColor;margin-bottom:1.75em}.wp-block-pullquote :where(cite),.wp-block-pullquote :where(footer),.wp-block-pullquote__citation{color:currentColor;font-size:.8125em;font-style:normal;text-transform:uppercase}.wp-block-quote{border-left:.25em solid;margin:0 0 1.75em;padding-left:1em}.wp-block-quote cite,.wp-block-quote footer{color:currentColor;font-size:.8125em;font-style:normal;position:relative}.wp-block-quote:where(.has-text-align-right){border-left:none;border-right:.25em solid;padding-left:0;padding-right:1em}.wp-block-quote:where(.has-text-align-center){border:none;padding-left:0}.wp-block-quote.is-large,.wp-block-quote.is-style-large,.wp-block-quote:where(.is-style-plain){border:none}.wp-block-search .wp-block-search__label{font-weight:700}.wp-block-search__button{border:1px solid #ccc;padding:.375em .625em}:where(.wp-block-group.has-background){padding:1.25em 2.375em}.wp-block-separator.has-css-opacity{opacity:.4}.wp-block-separator{border:none;border-bottom:2px solid;margin-left:auto;margin-right:auto}.wp-block-separator.has-alpha-channel-opacity{opacity:1}.wp-block-separator:not(.is-style-wide):not(.is-style-dots){width:100px}.wp-block-separator.has-background:not(.is-style-dots){border-bottom:none;height:1px}.wp-block-separator.has-background:not(.is-style-wide):not(.is-style-dots){height:2px}.wp-block-table{margin:0 0 1em}.wp-block-table td,.wp-block-table th{word-break:normal}.wp-block-table :where(figcaption){color:#555;font-size:13px;text-align:center}.is-dark-theme .wp-block-table :where(figcaption){color:hsla(0,0%,100%,.65)}.wp-block-video :where(figcaption){color:#555;font-size:13px;text-align:center}.is-dark-theme .wp-block-video :where(figcaption){color:hsla(0,0%,100%,.65)}.wp-block-video{margin:0 0 1em}:root :where(.wp-block-template-part.has-background){margin-bottom:0;margin-top:0;padding:1.25em 2.375em}
+/*# sourceURL=/wp-includes/css/dist/block-library/theme.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #fff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--color--dark-gray: #141412;--wp--preset--color--red: #bc360a;--wp--preset--color--medium-orange: #db572f;--wp--preset--color--light-orange: #ea9629;--wp--preset--color--yellow: #fbca3c;--wp--preset--color--dark-brown: #220e10;--wp--preset--color--medium-brown: #722d19;--wp--preset--color--light-brown: #eadaa6;--wp--preset--color--beige: #e8e5ce;--wp--preset--color--off-white: #f7f5e7;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--gradient--autumn-brown: linear-gradient(135deg, rgba(226,45,15,1) 0%, rgba(158,25,13,1) 100%);--wp--preset--gradient--sunset-yellow: linear-gradient(135deg, rgba(233,139,41,1) 0%, rgba(238,179,95,1) 100%);--wp--preset--gradient--light-sky: linear-gradient(135deg,rgba(228,228,228,1.0) 0%,rgba(208,225,252,1.0) 100%);--wp--preset--gradient--dark-sky: linear-gradient(135deg,rgba(0,0,0,1.0) 0%,rgba(56,61,69,1.0) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-dark-gray-color{color: var(--wp--preset--color--dark-gray) !important;}.has-red-color{color: var(--wp--preset--color--red) !important;}.has-medium-orange-color{color: var(--wp--preset--color--medium-orange) !important;}.has-light-orange-color{color: var(--wp--preset--color--light-orange) !important;}.has-yellow-color{color: var(--wp--preset--color--yellow) !important;}.has-dark-brown-color{color: var(--wp--preset--color--dark-brown) !important;}.has-medium-brown-color{color: var(--wp--preset--color--medium-brown) !important;}.has-light-brown-color{color: var(--wp--preset--color--light-brown) !important;}.has-beige-color{color: var(--wp--preset--color--beige) !important;}.has-off-white-color{color: var(--wp--preset--color--off-white) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-dark-gray-background-color{background-color: var(--wp--preset--color--dark-gray) !important;}.has-red-background-color{background-color: var(--wp--preset--color--red) !important;}.has-medium-orange-background-color{background-color: var(--wp--preset--color--medium-orange) !important;}.has-light-orange-background-color{background-color: var(--wp--preset--color--light-orange) !important;}.has-yellow-background-color{background-color: var(--wp--preset--color--yellow) !important;}.has-dark-brown-background-color{background-color: var(--wp--preset--color--dark-brown) !important;}.has-medium-brown-background-color{background-color: var(--wp--preset--color--medium-brown) !important;}.has-light-brown-background-color{background-color: var(--wp--preset--color--light-brown) !important;}.has-beige-background-color{background-color: var(--wp--preset--color--beige) !important;}.has-off-white-background-color{background-color: var(--wp--preset--color--off-white) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-dark-gray-border-color{border-color: var(--wp--preset--color--dark-gray) !important;}.has-red-border-color{border-color: var(--wp--preset--color--red) !important;}.has-medium-orange-border-color{border-color: var(--wp--preset--color--medium-orange) !important;}.has-light-orange-border-color{border-color: var(--wp--preset--color--light-orange) !important;}.has-yellow-border-color{border-color: var(--wp--preset--color--yellow) !important;}.has-dark-brown-border-color{border-color: var(--wp--preset--color--dark-brown) !important;}.has-medium-brown-border-color{border-color: var(--wp--preset--color--medium-brown) !important;}.has-light-brown-border-color{border-color: var(--wp--preset--color--light-brown) !important;}.has-beige-border-color{border-color: var(--wp--preset--color--beige) !important;}.has-off-white-border-color{border-color: var(--wp--preset--color--off-white) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-autumn-brown-gradient-background{background: var(--wp--preset--gradient--autumn-brown) !important;}.has-sunset-yellow-gradient-background{background: var(--wp--preset--gradient--sunset-yellow) !important;}.has-light-sky-gradient-background{background: var(--wp--preset--gradient--light-sky) !important;}.has-dark-sky-gradient-background{background: var(--wp--preset--gradient--dark-sky) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+:root :where(.wp-block-icon svg){width: 24px;}
+:where(.wp-block-gallery.is-layout-flex){gap: var( --wp--style--gallery-gap-default, var( --gallery-block--gutter-size, var( --wp--style--block-gap, 0.5em ) ) );}:where(.wp-block-gallery.is-layout-grid){gap: var( --wp--style--gallery-gap-default, var( --gallery-block--gutter-size, var( --wp--style--block-gap, 0.5em ) ) );}
+:where(.wp-block-latest-posts.is-layout-flex){gap: 1.25em;}:where(.wp-block-latest-posts.is-layout-grid){gap: 1.25em;}
+:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}
+:where(.wp-block-term-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-term-template.is-layout-grid){gap: 1.25em;}
+:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}
+:root :where(.wp-block-pullquote){font-size: 1.5em;line-height: 1.6;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+<link data-minify="1" rel='stylesheet' id='contact-form-7-css' href='https://bartallaw.com/wp-content/cache/min/1/wp-content/plugins/contact-form-7/includes/css/styles.css?ver=1796385543' media='all' />
+<link rel='stylesheet' id='cmplz-general-css' href='https://bartallaw.com/wp-content/plugins/complianz-gdpr/assets/css/cookieblocker.min.css?ver=1795823529' media='all' />
+<link rel='stylesheet' id='uagb-block-positioning-css-css' href='https://bartallaw.com/wp-content/plugins/ultimate-addons-for-gutenberg/assets/css/spectra-block-positioning.min.css?ver=2.20.7' media='all' />
+<link rel='stylesheet' id='uagb-aos-css-css' href='https://bartallaw.com/wp-content/plugins/ultimate-addons-for-gutenberg/assets/css/aos.min.css?ver=2.20.7' media='all' />
+<link data-minify="1" rel='stylesheet' id='uag-style-4600-css' href='https://bartallaw.com/wp-content/cache/min/1/wp-content/uploads/uag-plugin/assets/5000/uag-css-4600.css?ver=1796387289' media='all' />
+<link data-minify="1" rel='stylesheet' id='grw-public-main-css-css' href='https://bartallaw.com/wp-content/cache/min/1/wp-content/plugins/widget-google-reviews/assets/7.3.2/css/public-main.css?ver=1796385543' media='all' />
+<link data-minify="1" rel='stylesheet' id='twentythirteen-fonts-css' href='https://bartallaw.com/wp-content/cache/min/1/wp-content/themes/Bartallaw/fonts/source-sans-pro-plus-bitter.css?ver=1796385543' media='all' />
+<link data-minify="1" rel='stylesheet' id='genericons-css' href='https://bartallaw.com/wp-content/cache/min/1/wp-content/themes/Bartallaw/genericons/genericons.css?ver=1796385543' media='all' />
+<link data-minify="1" rel='stylesheet' id='chld_thm_cfg_parent-css' href='https://bartallaw.com/wp-content/cache/min/1/wp-content/themes/Bartallaw/style.css?ver=1796385543' media='all' />
+<link rel='stylesheet' id='twentythirteen-style-css' href='https://bartallaw.com/wp-content/themes/Bartallaw-child/style.css?ver=20230328' media='all' />
+<link data-minify="1" rel='stylesheet' id='twentythirteen-block-style-css' href='https://bartallaw.com/wp-content/cache/min/1/wp-content/themes/Bartallaw/css/blocks.css?ver=1796385543' media='all' />
+<link data-minify="1" rel='stylesheet' id='newsletter-css' href='https://bartallaw.com/wp-content/cache/min/1/wp-content/plugins/newsletter/style.css?ver=1796385543' media='all' />
+<link data-minify="1" rel='stylesheet' id='newsletter-popup-css' href='https://bartallaw.com/wp-content/cache/min/1/wp-content/plugins/newsletter/subscription/assets/popup.css?ver=1796385543' media='all' />
+<style id="kadence-blocks-global-variables-inline-css">
+:root {--global-kb-font-size-sm:clamp(0.8rem, 0.73rem + 0.217vw, 0.9rem);--global-kb-font-size-md:clamp(1.1rem, 0.995rem + 0.326vw, 1.25rem);--global-kb-font-size-lg:clamp(1.75rem, 1.576rem + 0.543vw, 2rem);--global-kb-font-size-xl:clamp(2.25rem, 1.728rem + 1.63vw, 3rem);--global-kb-font-size-xxl:clamp(2.5rem, 1.456rem + 3.26vw, 4rem);--global-kb-font-size-xxxl:clamp(2.75rem, 0.489rem + 7.065vw, 6rem);}:root {--global-palette1: var(--kb-token--primitive--color--brand--primary, #3182CE);--global-palette2: var(--kb-token--primitive--color--brand--secondary, #2B6CB0);--global-palette3: var(--kb-token--primitive--color--neutral--900, #1A202C);--global-palette4: var(--kb-token--primitive--color--neutral--700, #2D3748);--global-palette5: var(--kb-token--primitive--color--neutral--600, #4A5568);--global-palette6: var(--kb-token--primitive--color--neutral--500, #718096);--global-palette7: var(--kb-token--primitive--color--neutral--100, #EDF2F7);--global-palette8: var(--kb-token--primitive--color--neutral--50, #F7FAFC);--global-palette9: var(--kb-token--primitive--color--neutral--0, #ffffff);--global-palette10: var(--kb-token--primitive--color--extended--complement, #ED8936);--global-palette11: var(--kb-token--primitive--color--extended--success, #13612e);--global-palette12: var(--kb-token--primitive--color--extended--info, #1159af);--global-palette13: var(--kb-token--primitive--color--extended--alert, #b82105);--global-palette14: var(--kb-token--primitive--color--extended--warning, #f7630c);--global-palette15: var(--kb-token--primitive--color--extended--rating, #f5a524);}
+:root,:root:where(.kb-tokens){--kb-token--primitive--color--brand--primary:#3182CE;--kb-token--primitive--color--brand--secondary:#2B6CB0;--kb-token--primitive--color--brand--accent:#ED8936;--kb-token--primitive--color--brand--button:#3633e1;--kb-token--primitive--color--brand--button-hover:#2f2ffc;--kb-token--primitive--color--neutral--0:#ffffff;--kb-token--primitive--color--neutral--50:#F7FAFC;--kb-token--primitive--color--neutral--100:#EDF2F7;--kb-token--primitive--color--neutral--200:#E2E8F0;--kb-token--primitive--color--neutral--300:#CBD5E0;--kb-token--primitive--color--neutral--500:#718096;--kb-token--primitive--color--neutral--600:#4A5568;--kb-token--primitive--color--neutral--700:#2D3748;--kb-token--primitive--color--neutral--900:#1A202C;--kb-token--primitive--color--notice--success:#38A169;--kb-token--primitive--color--notice--warning:#DD6B20;--kb-token--primitive--color--notice--error:#E53E3E;--kb-token--primitive--color--notice--info:#3182CE;--kb-token--primitive--color--extended--complement:#ED8936;--kb-token--primitive--color--extended--success:#13612e;--kb-token--primitive--color--extended--info:#1159af;--kb-token--primitive--color--extended--alert:#b82105;--kb-token--primitive--color--extended--warning:#f7630c;--kb-token--primitive--color--extended--rating:#f5a524;--kb-token--primitive--color--transparent:transparent;--kb-token--primitive--dimension--spacing--xxs:0.5rem;--kb-token--primitive--dimension--spacing--xs:1rem;--kb-token--primitive--dimension--spacing--sm:1.5rem;--kb-token--primitive--dimension--spacing--md:2rem;--kb-token--primitive--dimension--spacing--lg:3rem;--kb-token--primitive--dimension--spacing--xl:4rem;--kb-token--primitive--dimension--spacing--xxl:5rem;--kb-token--primitive--dimension--spacing--3xl:6.5rem;--kb-token--primitive--dimension--spacing--4xl:8rem;--kb-token--primitive--dimension--spacing--5xl:10rem;--kb-token--primitive--dimension--gap--none:0rem;--kb-token--primitive--dimension--gap--xs:0.5rem;--kb-token--primitive--dimension--gap--sm:1rem;--kb-token--primitive--dimension--gap--md:2rem;--kb-token--primitive--dimension--gap--lg:4rem;--kb-token--primitive--dimension--font-size--sm:clamp(0.8rem, 0.73rem + 0.217vw, 0.9rem);--kb-token--primitive--dimension--font-size--md:clamp(1.1rem, 0.995rem + 0.326vw, 1.25rem);--kb-token--primitive--dimension--font-size--lg:clamp(1.75rem, 1.576rem + 0.543vw, 2rem);--kb-token--primitive--dimension--font-size--xl:clamp(2.25rem, 1.728rem + 1.63vw, 3rem);--kb-token--primitive--dimension--font-size--xxl:clamp(2.5rem, 1.456rem + 3.26vw, 4rem);--kb-token--primitive--dimension--font-size--xxxl:clamp(2.75rem, 0.489rem + 7.065vw, 6rem);--kb-token--primitive--dimension--radius--xs:0.125rem;--kb-token--primitive--dimension--radius--sm:0.25rem;--kb-token--primitive--dimension--radius--md:0.375rem;--kb-token--primitive--dimension--radius--lg:0.5rem;--kb-token--primitive--dimension--radius--xl:0.75rem;--kb-token--primitive--dimension--radius--2xl:1rem;--kb-token--primitive--dimension--radius--3xl:1.5rem;--kb-token--primitive--dimension--radius--full:9999px;--kb-token--primitive--dimension--border-width--sm:1px;--kb-token--primitive--dimension--border-width--md:2px;--kb-token--primitive--dimension--border-width--lg:4px;--kb-token--primitive--dimension--icon-size--sm:1rem;--kb-token--primitive--dimension--icon-size--md:1.5rem;--kb-token--primitive--dimension--icon-size--lg:2.25rem;--kb-token--primitive--fontSize--xs:0.64rem;--kb-token--primitive--fontSize--sm:0.8rem;--kb-token--primitive--fontSize--md:1rem;--kb-token--primitive--fontSize--lg:1.25rem;--kb-token--primitive--fontSize--xl:1.563rem;--kb-token--primitive--fontSize--2xl:1.953rem;--kb-token--primitive--fontSize--3xl:2.441rem;--kb-token--primitive--shadow--xs:0px 1px 2px 0px #1717171f;--kb-token--primitive--shadow--sm:0px 2px 4px 0px #1717171f;--kb-token--primitive--shadow--md:0px 2px 8px 0px #1717171f;--kb-token--semantic--color--text:var(--kb-token--primitive--color--neutral--900);--kb-token--semantic--color--text-muted:var(--kb-token--primitive--color--neutral--500);--kb-token--semantic--color--surface:var(--kb-token--primitive--color--neutral--0);--kb-token--semantic--color--surface-alt:var(--kb-token--primitive--color--neutral--50);--kb-token--semantic--color--border:var(--kb-token--primitive--color--neutral--200);--kb-token--semantic--color--border-hover:var(--kb-token--primitive--color--transparent);--kb-token--semantic--color--link:var(--kb-token--primitive--color--brand--primary);--kb-token--semantic--color--button-bg:var(--kb-token--primitive--color--brand--button);--kb-token--semantic--color--button-text:var(--kb-token--primitive--color--neutral--0);--kb-token--semantic--color--button-bg-hover:var(--kb-token--primitive--color--brand--button-hover);--kb-token--semantic--color--button-text-hover:var(--kb-token--primitive--color--neutral--0);--kb-token--semantic--color--button-border:var(--kb-token--primitive--color--transparent);--kb-token--semantic--color--icon:currentColor;--kb-token--semantic--color--icon-hover:var(--kb-token--primitive--color--brand--primary);--kb-token--semantic--color--rowlayout-bg:var(--kb-token--primitive--color--transparent);--kb-token--semantic--color--column-bg:var(--kb-token--primitive--color--transparent);--kb-token--semantic--color--column-bg-hover:var(--kb-token--primitive--color--transparent);--kb-token--semantic--color--image-bg:var(--kb-token--primitive--color--transparent);--kb-token--semantic--color--heading-bg:var(--kb-token--primitive--color--transparent);--kb-token--semantic--spacing--inline:var(--kb-token--primitive--dimension--spacing--md);--kb-token--semantic--spacing--block:var(--kb-token--primitive--dimension--spacing--lg);--kb-token--semantic--spacing--section:var(--kb-token--primitive--dimension--spacing--xl);--kb-token--semantic--spacing--media-padding:0;--kb-token--semantic--spacing--heading-padding:0;--kb-token--semantic--radius--control:3px;--kb-token--semantic--radius--media:0;--kb-token--semantic--radius--rowlayout:0;--kb-token--semantic--radius--column:0;--kb-token--semantic--radius--column-hover:0;--kb-token--semantic--radius--heading:0;--kb-token--semantic--border-width--default:var(--kb-token--primitive--dimension--border-width--sm);--kb-token--semantic--border-width--default-hover:0;--kb-token--semantic--border-width--media:0;--kb-token--semantic--border-width--button:0;--kb-token--semantic--border-style--default:none;--kb-token--semantic--border-style--default-hover:solid;--kb-token--semantic--border-style--button:solid;--kb-token--semantic--icon-size--default:var(--kb-token--primitive--dimension--icon-size--md);--kb-token--semantic--icon-size--icon:50px;--kb-token--semantic--font-size--control:1.125rem;--kb-token--semantic--font-size--heading:2rem;--kb-token--semantic--font-weight--control:normal;--kb-token--semantic--font-weight--heading:400;--kb-token--semantic--line-height--control:normal;--kb-token--semantic--line-height--heading:1.125;--kb-token--semantic--font-style--control:normal;--kb-token--semantic--text-transform--control:none;--kb-token--semantic--text-transform--heading:none;--kb-token--semantic--letter-spacing--control:0;--kb-token--semantic--letter-spacing--heading:0;--kb-token--semantic--shadow--card:0px 2px 8px 0px var(--kb-token--primitive--color--neutral--900);--kb-token--semantic--shadow--media:0px 0px 0px 0px var(--kb-token--primitive--color--transparent);--kb-token--semantic--shadow--button:0px 0px 0px 0px var(--kb-token--primitive--color--transparent);--kb-token--semantic--shadow--button-hover:0px 0px 0px 0px var(--kb-token--primitive--color--transparent);--global-kb-spacing-xxs:var(--kb-token--primitive--dimension--spacing--xxs,0.5rem);--global-kb-spacing-xs:var(--kb-token--primitive--dimension--spacing--xs,1rem);--global-kb-spacing-sm:var(--kb-token--primitive--dimension--spacing--sm,1.5rem);--global-kb-spacing-md:var(--kb-token--primitive--dimension--spacing--md,2rem);--global-kb-spacing-lg:var(--kb-token--primitive--dimension--spacing--lg,3rem);--global-kb-spacing-xl:var(--kb-token--primitive--dimension--spacing--xl,4rem);--global-kb-spacing-xxl:var(--kb-token--primitive--dimension--spacing--xxl,5rem);--global-kb-spacing-3xl:var(--kb-token--primitive--dimension--spacing--3xl,6.5rem);--global-kb-spacing-4xl:var(--kb-token--primitive--dimension--spacing--4xl,8rem);--global-kb-spacing-5xl:var(--kb-token--primitive--dimension--spacing--5xl,10rem);--global-kb-gap-none:var(--kb-token--primitive--dimension--gap--none,0rem);--global-kb-gap-xs:var(--kb-token--primitive--dimension--gap--xs,0.5rem);--global-kb-gap-sm:var(--kb-token--primitive--dimension--gap--sm,1rem);--global-kb-gap-md:var(--kb-token--primitive--dimension--gap--md,2rem);--global-kb-gap-lg:var(--kb-token--primitive--dimension--gap--lg,4rem);--global-kb-font-size-sm:var(--kb-token--primitive--dimension--font-size--sm,clamp(0.8rem, 0.73rem + 0.217vw, 0.9rem));--global-kb-font-size-md:var(--kb-token--primitive--dimension--font-size--md,clamp(1.1rem, 0.995rem + 0.326vw, 1.25rem));--global-kb-font-size-lg:var(--kb-token--primitive--dimension--font-size--lg,clamp(1.75rem, 1.576rem + 0.543vw, 2rem));--global-kb-font-size-xl:var(--kb-token--primitive--dimension--font-size--xl,clamp(2.25rem, 1.728rem + 1.63vw, 3rem));--global-kb-font-size-xxl:var(--kb-token--primitive--dimension--font-size--xxl,clamp(2.5rem, 1.456rem + 3.26vw, 4rem));--global-kb-font-size-xxxl:var(--kb-token--primitive--dimension--font-size--xxxl,clamp(2.75rem, 0.489rem + 7.065vw, 6rem));}
+:root,:root:where(.kb-tokens){--kb-token--preset--kadence-singlebtn--default--button-bg:var(--kb-token--semantic--color--button-bg);--kb-token--preset--kadence-singlebtn--default--button-text:var(--kb-token--semantic--color--button-text);--kb-token--preset--kadence-singlebtn--default--button-bg-hover:var(--kb-token--semantic--color--button-bg-hover);--kb-token--preset--kadence-singlebtn--default--button-text-hover:var(--kb-token--semantic--color--button-text-hover);--kb-token--preset--kadence-singlebtn--default--button-radius:var(--kb-token--semantic--radius--control);--kb-token--preset--kadence-singlebtn--default--button-border-width:var(--kb-token--semantic--border-width--button);--kb-token--preset--kadence-singlebtn--default--button-border-style:var(--kb-token--semantic--border-style--button);--kb-token--preset--kadence-singlebtn--default--button-border-color:var(--kb-token--semantic--color--button-border);--kb-token--preset--kadence-singlebtn--default--button-padding--top:0.4em;--kb-token--preset--kadence-singlebtn--default--button-padding--right:1em;--kb-token--preset--kadence-singlebtn--default--button-padding--bottom:0.4em;--kb-token--preset--kadence-singlebtn--default--button-padding--left:1em;--kb-token--preset--kadence-singlebtn--default--button-padding:var(--kb-token--preset--kadence-singlebtn--default--button-padding--top) var(--kb-token--preset--kadence-singlebtn--default--button-padding--right) var(--kb-token--preset--kadence-singlebtn--default--button-padding--bottom) var(--kb-token--preset--kadence-singlebtn--default--button-padding--left);--kb-token--preset--kadence-singlebtn--default--button-margin--top:0;--kb-token--preset--kadence-singlebtn--default--button-margin--right:0;--kb-token--preset--kadence-singlebtn--default--button-margin--bottom:0;--kb-token--preset--kadence-singlebtn--default--button-margin--left:0;--kb-token--preset--kadence-singlebtn--default--button-margin:var(--kb-token--preset--kadence-singlebtn--default--button-margin--top) var(--kb-token--preset--kadence-singlebtn--default--button-margin--right) var(--kb-token--preset--kadence-singlebtn--default--button-margin--bottom) var(--kb-token--preset--kadence-singlebtn--default--button-margin--left);--kb-token--preset--kadence-image--default--background:var(--kb-token--semantic--color--image-bg);--kb-token--preset--kadence-image--default--border:var(--kb-token--semantic--color--border);--kb-token--preset--kadence-image--default--borderWidth:var(--kb-token--semantic--border-width--media);--kb-token--preset--kadence-image--default--borderRadius:var(--kb-token--semantic--radius--media);--kb-token--preset--kadence-image--default--shadow:var(--kb-token--semantic--shadow--media);--kb-token--preset--kadence-image--default--padding:var(--kb-token--semantic--spacing--media-padding);--kb-token--preset--kadence-rowlayout--default--background:var(--kb-token--semantic--color--rowlayout-bg);--kb-token--preset--kadence-rowlayout--default--borderRadius:var(--kb-token--semantic--radius--rowlayout);--kb-token--preset--kadence-column--default--background:var(--kb-token--semantic--color--column-bg);--kb-token--preset--kadence-column--default--borderRadius:var(--kb-token--semantic--radius--column);--kb-token--preset--kadence-single-icon--default--color:var(--kb-token--semantic--color--icon);--kb-token--preset--kadence-single-icon--default--size:var(--kb-token--semantic--icon-size--icon);--kb-token--preset--kadence-advancedheading--default--background:var(--kb-token--semantic--color--heading-bg);--kb-token--preset--kadence-advancedheading--default--padding:var(--kb-token--semantic--spacing--heading-padding);--kb-token--preset--kadence-advancedheading--default--borderColor:var(--kb-token--semantic--color--border);--kb-token--preset--kadence-advancedheading--default--borderWidth:var(--kb-token--semantic--border-width--default);--kb-token--preset--kadence-advancedheading--default--borderRadius:var(--kb-token--semantic--radius--heading);--kb-token--preset--kadence-advancedheading--default--borderStyle:var(--kb-token--semantic--border-style--default);}.wp-block-kadence-singlebtn.kb-preset--default{--kb-btn-radius:var(--kb-token--preset--kadence-singlebtn--default--button-radius);--kb-btn-border-width:var(--kb-token--preset--kadence-singlebtn--default--button-border-width);--kb-btn-border-style:var(--kb-token--preset--kadence-singlebtn--default--button-border-style);--kb-btn-border-color:var(--kb-token--preset--kadence-singlebtn--default--button-border-color);--kb-btn-padding:var(--kb-token--preset--kadence-singlebtn--default--button-padding);--kb-btn-margin:var(--kb-token--preset--kadence-singlebtn--default--button-margin);}.wp-block-kadence-singlebtn.kb-preset--outline{--global-palette-btn-bg:unset;--global-palette-btn:unset;--global-palette-btn-bg-hover:unset;--global-palette-btn-hover:unset;--kb-btn-radius:unset;--kb-btn-padding:unset;--kb-btn-margin:unset;--kb-btn-border-width:unset;--kb-btn-border-style:unset;--kb-btn-border-color:unset;--kb-btn-shadow:unset;--kb-btn-shadow-hover:unset;}.wp-block-kadence-singlebtn.kb-preset--theme-base{--global-palette-btn-bg:unset;--global-palette-btn:unset;--global-palette-btn-bg-hover:unset;--global-palette-btn-hover:unset;--kb-btn-radius:unset;--kb-btn-padding:unset;--kb-btn-margin:unset;--kb-btn-border-width:unset;--kb-btn-border-style:unset;--kb-btn-border-color:unset;--kb-btn-shadow:unset;--kb-btn-shadow-hover:unset;}.wp-block-kadence-image.kb-preset--default{--kb-img-bg:var(--kb-token--preset--kadence-image--default--background);--kb-img-border-color:var(--kb-token--preset--kadence-image--default--border);--kb-img-border-width:var(--kb-token--preset--kadence-image--default--borderWidth);--kb-img-radius:var(--kb-token--preset--kadence-image--default--borderRadius);--kb-img-shadow:var(--kb-token--preset--kadence-image--default--shadow);--kb-img-padding:var(--kb-token--preset--kadence-image--default--padding);}.wp-block-kadence-rowlayout.kb-preset--default{--kb-row-bg:var(--kb-token--preset--kadence-rowlayout--default--background);--kb-row-radius:var(--kb-token--preset--kadence-rowlayout--default--borderRadius);}.wp-block-kadence-column.kb-preset--default{--kb-col-bg:var(--kb-token--preset--kadence-column--default--background);--kb-col-radius:var(--kb-token--preset--kadence-column--default--borderRadius);}.wp-block-kadence-single-icon.kb-preset--default{--kb-icon-color:var(--kb-token--preset--kadence-single-icon--default--color);--kb-icon-size:var(--kb-token--preset--kadence-single-icon--default--size);}.wp-block-kadence-advancedheading.kb-preset--default{--kb-heading-bg:var(--kb-token--preset--kadence-advancedheading--default--background);--kb-heading-padding:var(--kb-token--preset--kadence-advancedheading--default--padding);--kb-heading-border-color:var(--kb-token--preset--kadence-advancedheading--default--borderColor);--kb-heading-border-width:var(--kb-token--preset--kadence-advancedheading--default--borderWidth);--kb-heading-radius:var(--kb-token--preset--kadence-advancedheading--default--borderRadius);--kb-heading-border-style:var(--kb-token--preset--kadence-advancedheading--default--borderStyle);}.wp-block-kadence-singlebtn{--kb-btn-radius:var(--kb-token--preset--kadence-singlebtn--default--button-radius);--kb-btn-border-width:var(--kb-token--preset--kadence-singlebtn--default--button-border-width);--kb-btn-border-style:var(--kb-token--preset--kadence-singlebtn--default--button-border-style);--kb-btn-border-color:var(--kb-token--preset--kadence-singlebtn--default--button-border-color);--kb-btn-padding:var(--kb-token--preset--kadence-singlebtn--default--button-padding);--kb-btn-margin:var(--kb-token--preset--kadence-singlebtn--default--button-margin);}.wp-block-kadence-image{--kb-img-bg:var(--kb-token--preset--kadence-image--default--background);--kb-img-border-color:var(--kb-token--preset--kadence-image--default--border);--kb-img-border-width:var(--kb-token--preset--kadence-image--default--borderWidth);--kb-img-radius:var(--kb-token--preset--kadence-image--default--borderRadius);--kb-img-shadow:var(--kb-token--preset--kadence-image--default--shadow);--kb-img-padding:var(--kb-token--preset--kadence-image--default--padding);}.wp-block-kadence-rowlayout{--kb-row-bg:var(--kb-token--preset--kadence-rowlayout--default--background);--kb-row-radius:var(--kb-token--preset--kadence-rowlayout--default--borderRadius);}.wp-block-kadence-column{--kb-col-bg:var(--kb-token--preset--kadence-column--default--background);--kb-col-radius:var(--kb-token--preset--kadence-column--default--borderRadius);}.wp-block-kadence-single-icon{--kb-icon-color:var(--kb-token--preset--kadence-single-icon--default--color);--kb-icon-size:var(--kb-token--preset--kadence-single-icon--default--size);}.wp-block-kadence-advancedheading{--kb-heading-bg:var(--kb-token--preset--kadence-advancedheading--default--background);--kb-heading-padding:var(--kb-token--preset--kadence-advancedheading--default--padding);--kb-heading-border-color:var(--kb-token--preset--kadence-advancedheading--default--borderColor);--kb-heading-border-width:var(--kb-token--preset--kadence-advancedheading--default--borderWidth);--kb-heading-radius:var(--kb-token--preset--kadence-advancedheading--default--borderRadius);--kb-heading-border-style:var(--kb-token--preset--kadence-advancedheading--default--borderStyle);}
+[data-kb-palette]{--kb-token--preset--kadence-singlebtn--default--button-bg:var(--kb-token--semantic--color--button-bg);--kb-token--preset--kadence-singlebtn--default--button-text:var(--kb-token--semantic--color--button-text);--kb-token--preset--kadence-singlebtn--default--button-bg-hover:var(--kb-token--semantic--color--button-bg-hover);--kb-token--preset--kadence-singlebtn--default--button-text-hover:var(--kb-token--semantic--color--button-text-hover);--kb-token--preset--kadence-singlebtn--default--button-radius:var(--kb-token--semantic--radius--control);--kb-token--preset--kadence-singlebtn--default--button-border-width:var(--kb-token--semantic--border-width--button);--kb-token--preset--kadence-singlebtn--default--button-border-style:var(--kb-token--semantic--border-style--button);--kb-token--preset--kadence-singlebtn--default--button-border-color:var(--kb-token--semantic--color--button-border);--kb-token--preset--kadence-singlebtn--default--button-padding--top:0.4em;--kb-token--preset--kadence-singlebtn--default--button-padding--right:1em;--kb-token--preset--kadence-singlebtn--default--button-padding--bottom:0.4em;--kb-token--preset--kadence-singlebtn--default--button-padding--left:1em;--kb-token--preset--kadence-singlebtn--default--button-padding:var(--kb-token--preset--kadence-singlebtn--default--button-padding--top) var(--kb-token--preset--kadence-singlebtn--default--button-padding--right) var(--kb-token--preset--kadence-singlebtn--default--button-padding--bottom) var(--kb-token--preset--kadence-singlebtn--default--button-padding--left);--kb-token--preset--kadence-singlebtn--default--button-margin--top:0;--kb-token--preset--kadence-singlebtn--default--button-margin--right:0;--kb-token--preset--kadence-singlebtn--default--button-margin--bottom:0;--kb-token--preset--kadence-singlebtn--default--button-margin--left:0;--kb-token--preset--kadence-singlebtn--default--button-margin:var(--kb-token--preset--kadence-singlebtn--default--button-margin--top) var(--kb-token--preset--kadence-singlebtn--default--button-margin--right) var(--kb-token--preset--kadence-singlebtn--default--button-margin--bottom) var(--kb-token--preset--kadence-singlebtn--default--button-margin--left);--kb-token--preset--kadence-image--default--background:var(--kb-token--semantic--color--image-bg);--kb-token--preset--kadence-image--default--border:var(--kb-token--semantic--color--border);--kb-token--preset--kadence-image--default--borderWidth:var(--kb-token--semantic--border-width--media);--kb-token--preset--kadence-image--default--borderRadius:var(--kb-token--semantic--radius--media);--kb-token--preset--kadence-image--default--shadow:var(--kb-token--semantic--shadow--media);--kb-token--preset--kadence-image--default--padding:var(--kb-token--semantic--spacing--media-padding);--kb-token--preset--kadence-rowlayout--default--background:var(--kb-token--semantic--color--rowlayout-bg);--kb-token--preset--kadence-rowlayout--default--borderRadius:var(--kb-token--semantic--radius--rowlayout);--kb-token--preset--kadence-column--default--background:var(--kb-token--semantic--color--column-bg);--kb-token--preset--kadence-column--default--borderRadius:var(--kb-token--semantic--radius--column);--kb-token--preset--kadence-single-icon--default--color:var(--kb-token--semantic--color--icon);--kb-token--preset--kadence-single-icon--default--size:var(--kb-token--semantic--icon-size--icon);--kb-token--preset--kadence-advancedheading--default--background:var(--kb-token--semantic--color--heading-bg);--kb-token--preset--kadence-advancedheading--default--padding:var(--kb-token--semantic--spacing--heading-padding);--kb-token--preset--kadence-advancedheading--default--borderColor:var(--kb-token--semantic--color--border);--kb-token--preset--kadence-advancedheading--default--borderWidth:var(--kb-token--semantic--border-width--default);--kb-token--preset--kadence-advancedheading--default--borderRadius:var(--kb-token--semantic--radius--heading);--kb-token--preset--kadence-advancedheading--default--borderStyle:var(--kb-token--semantic--border-style--default);}:root [class*="kadence-"].has-palette-1-color{color:var(--global-palette1) !important;}:root [class*="kadence-"].has-palette-1-background-color{background-color:var(--global-palette1) !important;}:root [class*="kadence-"].has-theme-palette-1-color{color:var(--global-palette1) !important;}:root [class*="kadence-"].has-theme-palette-1-background-color{background-color:var(--global-palette1) !important;}:root [class*="kadence-"].has-palette-2-color{color:var(--global-palette2) !important;}:root [class*="kadence-"].has-palette-2-background-color{background-color:var(--global-palette2) !important;}:root [class*="kadence-"].has-theme-palette-2-color{color:var(--global-palette2) !important;}:root [class*="kadence-"].has-theme-palette-2-background-color{background-color:var(--global-palette2) !important;}:root [class*="kadence-"].has-palette-3-color{color:var(--global-palette3) !important;}:root [class*="kadence-"].has-palette-3-background-color{background-color:var(--global-palette3) !important;}:root [class*="kadence-"].has-theme-palette-3-color{color:var(--global-palette3) !important;}:root [class*="kadence-"].has-theme-palette-3-background-color{background-color:var(--global-palette3) !important;}:root [class*="kadence-"].has-palette-4-color{color:var(--global-palette4) !important;}:root [class*="kadence-"].has-palette-4-background-color{background-color:var(--global-palette4) !important;}:root [class*="kadence-"].has-theme-palette-4-color{color:var(--global-palette4) !important;}:root [class*="kadence-"].has-theme-palette-4-background-color{background-color:var(--global-palette4) !important;}:root [class*="kadence-"].has-palette-5-color{color:var(--global-palette5) !important;}:root [class*="kadence-"].has-palette-5-background-color{background-color:var(--global-palette5) !important;}:root [class*="kadence-"].has-theme-palette-5-color{color:var(--global-palette5) !important;}:root [class*="kadence-"].has-theme-palette-5-background-color{background-color:var(--global-palette5) !important;}:root [class*="kadence-"].has-palette-6-color{color:var(--global-palette6) !important;}:root [class*="kadence-"].has-palette-6-background-color{background-color:var(--global-palette6) !important;}:root [class*="kadence-"].has-theme-palette-6-color{color:var(--global-palette6) !important;}:root [class*="kadence-"].has-theme-palette-6-background-color{background-color:var(--global-palette6) !important;}:root [class*="kadence-"].has-palette-7-color{color:var(--global-palette7) !important;}:root [class*="kadence-"].has-palette-7-background-color{background-color:var(--global-palette7) !important;}:root [class*="kadence-"].has-theme-palette-7-color{color:var(--global-palette7) !important;}:root [class*="kadence-"].has-theme-palette-7-background-color{background-color:var(--global-palette7) !important;}:root [class*="kadence-"].has-palette-8-color{color:var(--global-palette8) !important;}:root [class*="kadence-"].has-palette-8-background-color{background-color:var(--global-palette8) !important;}:root [class*="kadence-"].has-theme-palette-8-color{color:var(--global-palette8) !important;}:root [class*="kadence-"].has-theme-palette-8-background-color{background-color:var(--global-palette8) !important;}:root [class*="kadence-"].has-palette-9-color{color:var(--global-palette9) !important;}:root [class*="kadence-"].has-palette-9-background-color{background-color:var(--global-palette9) !important;}:root [class*="kadence-"].has-theme-palette-9-color{color:var(--global-palette9) !important;}:root [class*="kadence-"].has-theme-palette-9-background-color{background-color:var(--global-palette9) !important;}:root [class*="kadence-"].has-palette-10-color{color:var(--global-palette10) !important;}:root [class*="kadence-"].has-palette-10-background-color{background-color:var(--global-palette10) !important;}:root [class*="kadence-"].has-theme-palette-10-color{color:var(--global-palette10) !important;}:root [class*="kadence-"].has-theme-palette-10-background-color{background-color:var(--global-palette10) !important;}:root [class*="kadence-"].has-palette-11-color{color:var(--global-palette11) !important;}:root [class*="kadence-"].has-palette-11-background-color{background-color:var(--global-palette11) !important;}:root [class*="kadence-"].has-theme-palette-11-color{color:var(--global-palette11) !important;}:root [class*="kadence-"].has-theme-palette-11-background-color{background-color:var(--global-palette11) !important;}:root [class*="kadence-"].has-palette-12-color{color:var(--global-palette12) !important;}:root [class*="kadence-"].has-palette-12-background-color{background-color:var(--global-palette12) !important;}:root [class*="kadence-"].has-theme-palette-12-color{color:var(--global-palette12) !important;}:root [class*="kadence-"].has-theme-palette-12-background-color{background-color:var(--global-palette12) !important;}:root [class*="kadence-"].has-palette-13-color{color:var(--global-palette13) !important;}:root [class*="kadence-"].has-palette-13-background-color{background-color:var(--global-palette13) !important;}:root [class*="kadence-"].has-theme-palette-13-color{color:var(--global-palette13) !important;}:root [class*="kadence-"].has-theme-palette-13-background-color{background-color:var(--global-palette13) !important;}:root [class*="kadence-"].has-palette-14-color{color:var(--global-palette14) !important;}:root [class*="kadence-"].has-palette-14-background-color{background-color:var(--global-palette14) !important;}:root [class*="kadence-"].has-theme-palette-14-color{color:var(--global-palette14) !important;}:root [class*="kadence-"].has-theme-palette-14-background-color{background-color:var(--global-palette14) !important;}:root [class*="kadence-"].has-palette-15-color{color:var(--global-palette15) !important;}:root [class*="kadence-"].has-palette-15-background-color{background-color:var(--global-palette15) !important;}:root [class*="kadence-"].has-theme-palette-15-color{color:var(--global-palette15) !important;}:root [class*="kadence-"].has-theme-palette-15-background-color{background-color:var(--global-palette15) !important;}
+.wp-block-kadence-single-icon *.kb-svg-icon-wrap{font-size:var(--kb-icon-size,var(--kb-token--semantic--icon-size--icon,50px));}
+/*# sourceURL=kadence-blocks-global-variables-inline-css */
+</style>
+<link rel='stylesheet' id='elementor-frontend-css' href='https://bartallaw.com/wp-content/uploads/elementor/css/custom-frontend.min.css?ver=1796385505' media='all' />
+<link rel='stylesheet' id='eael-general-css' href='https://bartallaw.com/wp-content/plugins/essential-addons-for-elementor-lite/assets/front-end/css/view/general.min.css?ver=6.6.4' media='all' />
+<style id="kadence_blocks_palette_css">:root .has-palette1-color{color:#3182CE}:root .has-palette1-background-color{background-color:#3182CE}:root .has-palette2-color{color:#2B6CB0}:root .has-palette2-background-color{background-color:#2B6CB0}:root .has-palette3-color{color:#1A202C}:root .has-palette3-background-color{background-color:#1A202C}:root .has-palette4-color{color:#2D3748}:root .has-palette4-background-color{background-color:#2D3748}:root .has-palette5-color{color:#4A5568}:root .has-palette5-background-color{background-color:#4A5568}:root .has-palette6-color{color:#718096}:root .has-palette6-background-color{background-color:#718096}:root .has-palette7-color{color:#EDF2F7}:root .has-palette7-background-color{background-color:#EDF2F7}:root .has-palette8-color{color:#F7FAFC}:root .has-palette8-background-color{background-color:#F7FAFC}:root .has-palette9-color{color:#ffffff}:root .has-palette9-background-color{background-color:#ffffff}:root .has-palette10-color{color:#ED8936}:root .has-palette10-background-color{background-color:#ED8936}:root .has-palette11-color{color:#13612e}:root .has-palette11-background-color{background-color:#13612e}:root .has-palette12-color{color:#1159af}:root .has-palette12-background-color{background-color:#1159af}:root .has-palette13-color{color:#b82105}:root .has-palette13-background-color{background-color:#b82105}:root .has-palette14-color{color:#f7630c}:root .has-palette14-background-color{background-color:#f7630c}:root .has-palette15-color{color:#f5a524}:root .has-palette15-background-color{background-color:#f5a524}</style><!--n2css--><!--n2js--><script type="text/plain" data-service="burst" data-category="statistics" id="burst-timeme-js" async data-cmplz-src="https://bartallaw.com/wp-content/plugins/burst-statistics/helpers/timeme/timeme.min.js?ver=1761134930"></script>
+<script id="burst-js-extra">
+var burst = {"tracking":{"isInitialHit":true,"lastUpdateTimestamp":0,"beacon_url":"https://bartallaw.com/wp-content/plugins/burst-statistics/endpoint.php","ajaxUrl":"https://bartallaw.com/wp-admin/admin-ajax.php"},"options":{"cookieless":0,"pageUrl":"https://bartallaw.com/power-of-attorney/","beacon_enabled":1,"do_not_track":0,"enable_turbo_mode":0,"track_url_change":0,"cookie_retention_days":30,"debug":0},"goals":{"completed":[],"scriptUrl":"https://bartallaw.com/wp-content/plugins/burst-statistics//assets/js/build/burst-goals.js?v=1761134930","active":[]},"cache":{"uid":null,"fingerprint":null,"isUserAgent":null,"isDoNotTrack":null,"useCookies":null}};
+//# sourceURL=burst-js-extra
+</script>
+<script type="text/plain" data-service="burst" data-category="statistics" id="burst-js" async data-cmplz-src="https://bartallaw.com/wp-content/plugins/burst-statistics/assets/js/build/burst.min.js?ver=1761134930"></script>
+<script type="rocketlazyloadscript" id="jquery-core-js" data-rocket-src="https://bartallaw.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script type="rocketlazyloadscript" id="jquery-migrate-js" data-rocket-src="https://bartallaw.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"></script>
+<script id="cf7pp-redirect_method-js-extra">
+var ajax_object_cf7pp = {"ajax_url":"https://bartallaw.com/wp-admin/admin-ajax.php","rest_url":"https://bartallaw.com/wp-json/cf7pp/v1/","request_method":"1","forms":"[\"2481|paypal\"]","path_paypal":"https://bartallaw.com/?cf7pp_paypal_redirect=","path_stripe":"https://bartallaw.com/?cf7pp_stripe_redirect=","method":"1"};
+//# sourceURL=cf7pp-redirect_method-js-extra
+</script>
+<script type="rocketlazyloadscript" data-minify="1" id="cf7pp-redirect_method-js" data-rocket-src="https://bartallaw.com/wp-content/cache/min/1/wp-content/plugins/contact-form-7-paypal-add-on/assets/js/redirect_method.js?ver=1779084437"></script>
+<script type="rocketlazyloadscript" data-minify="1" id="wpen-jsredirect-js" data-rocket-src="https://bartallaw.com/wp-content/cache/min/1/wp-content/plugins/wp-letsencrypt-ssl/admin/js/jsredirect.js?ver=1779084437"></script>
+<script type="rocketlazyloadscript" data-minify="1" id="grw-public-main-js-js" defer="defer" data-rocket-src="https://bartallaw.com/wp-content/cache/min/1/wp-content/plugins/widget-google-reviews/assets/7.3.2/js/public-main.js?ver=1796040016"></script>
+
+<!-- Google tag (gtag.js) snippet added by Site Kit -->
+<!-- Google Analytics snippet added by Site Kit -->
+<script type="rocketlazyloadscript" id="google_gtagjs-js" data-rocket-src="https://www.googletagmanager.com/gtag/js?id=GT-K4C2Z294" async></script>
+<script type="rocketlazyloadscript" id="google_gtagjs-js-after">
+window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}
+gtag("set","linker",{"domains":["bartallaw.com"]});
+gtag("js", new Date());
+gtag("set", "developer_id.dZTNiMT", true);
+gtag("config", "GT-K4C2Z294");
+ window._googlesitekit = window._googlesitekit || {}; window._googlesitekit.throttledEvents = []; window._googlesitekit.gtagEvent = (name, data) => { var key = JSON.stringify( { name, data } ); if ( !! window._googlesitekit.throttledEvents[ key ] ) { return; } window._googlesitekit.throttledEvents[ key ] = true; setTimeout( () => { delete window._googlesitekit.throttledEvents[ key ]; }, 5 ); gtag( "event", name, { ...data, event_source: "site-kit", ...( data && data.user_data ? {"developer_id.dZjRkOT":true} : {} ) } ); }; 
+//# sourceURL=google_gtagjs-js-after
+</script>
+<link rel="https://api.w.org/" href="https://bartallaw.com/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://bartallaw.com/wp-json/wp/v2/pages/4600" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://bartallaw.com/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.1.5" />
+<link rel='shortlink' href='https://bartallaw.com/?p=4600' />
+<meta name="cdp-version" content="1.6.0" /><meta name="generator" content="Site Kit by Google 1.193.0" /><meta name="google-site-verification" content="3gtchhEdb3-wHewp6az00E-HuRGsDKkR5ckFINoAkwk" />
+			<style>.cmplz-hidden {
+					display: none !important;
+				}
+
+				/* Sizes the close icon before the banner stylesheet arrives. The
+					same rule is in the generated sheet, and the template carries
+					width/height attributes — but templates/cookiebanner.php is
+					theme-overridable, so a copied template only gets it here. */
+				.cmplz-cookiebanner .cmplz-close svg {
+					width: 20px;
+					height: 20px;
+				}</style>
+				<meta name="generator" content="Elementor 4.4.2; features: additional_custom_breakpoints; settings: css_print_method-external, google_font-disabled, font_display-swap">
+
+<!-- Schema & Structured Data For WP v1.71.1 - -->
+<script type="application/ld+json" class="saswp-schema-markup-output">
+{"@context":"https:\/\/schema.org\/","@graph":[{"@context":"https:\/\/schema.org\/","@graph":[{"@context":"https:\/\/schema.org\/","@type":"SiteNavigationElement","@id":"https:\/\/bartallaw.com\/#home","name":"Home","url":"https:\/\/bartallaw.com\/"},{"@context":"https:\/\/schema.org\/","@type":"SiteNavigationElement","@id":"https:\/\/bartallaw.com\/#about","name":"About","url":"https:\/\/bartallaw.com\/about\/"},{"@context":"https:\/\/schema.org\/","@type":"SiteNavigationElement","@id":"https:\/\/bartallaw.com\/#wills-trusts","name":"Wills \u0026 Trusts","url":"https:\/\/bartallaw.com\/wills-trusts-services\/"},{"@context":"https:\/\/schema.org\/","@type":"SiteNavigationElement","@id":"https:\/\/bartallaw.com\/#estate-planning","name":"Estate Planning","url":"https:\/\/bartallaw.com\/estate-planning-services\/"},{"@context":"https:\/\/schema.org\/","@type":"SiteNavigationElement","@id":"https:\/\/bartallaw.com\/#asset-protection","name":"Asset Protection","url":"https:\/\/bartallaw.com\/nyc-asset-protection-lawyer-services\/"},{"@context":"https:\/\/schema.org\/","@type":"SiteNavigationElement","@id":"https:\/\/bartallaw.com\/#healthcare-proxy","name":"Healthcare Proxy","url":"https:\/\/bartallaw.com\/healthcare-proxy\/"},{"@context":"https:\/\/schema.org\/","@type":"SiteNavigationElement","@id":"https:\/\/bartallaw.com\/#power-of-attorney","name":"Power of Attorney","url":"https:\/\/bartallaw.com\/power-of-attorney\/"},{"@context":"https:\/\/schema.org\/","@type":"SiteNavigationElement","@id":"https:\/\/bartallaw.com\/#medicaid-planning","name":"Medicaid Planning","url":"https:\/\/bartallaw.com\/medicaid-planning-services\/"},{"@context":"https:\/\/schema.org\/","@type":"SiteNavigationElement","@id":"https:\/\/bartallaw.com\/#business-succession-planning","name":"Business Succession Planning","url":"https:\/\/bartallaw.com\/business-succession-planning\/"},{"@context":"https:\/\/schema.org\/","@type":"SiteNavigationElement","@id":"https:\/\/bartallaw.com\/#probate","name":"Probate","url":"https:\/\/bartallaw.com\/probate-services\/"},{"@context":"https:\/\/schema.org\/","@type":"SiteNavigationElement","@id":"https:\/\/bartallaw.com\/#guardianship","name":"Guardianship","url":"https:\/\/bartallaw.com\/guardianship-services\/"},{"@context":"https:\/\/schema.org\/","@type":"SiteNavigationElement","@id":"https:\/\/bartallaw.com\/#news-links","name":"News \u0026amp; Links","url":"https:\/\/bartallaw.com\/news-links\/"},{"@context":"https:\/\/schema.org\/","@type":"SiteNavigationElement","@id":"https:\/\/bartallaw.com\/#contact-us","name":"Contact Us","url":"https:\/\/bartallaw.com\/contact-us\/"}]},
+
+{"@context":"https:\/\/schema.org\/","@type":"BreadcrumbList","@id":"https:\/\/bartallaw.com\/power-of-attorney\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https:\/\/bartallaw.com","name":"NYC Estate Planning Attorney | Bartal Law"}},{"@type":"ListItem","position":2,"item":{"@id":"https:\/\/bartallaw.com\/power-of-attorney\/","name":"Secure Your Future with a Power of Attorney in New York"}}]},
+
+{"@context":"https:\/\/schema.org\/","@type":"BreadcrumbList","@id":"https:\/\/bartallaw.com\/power-of-attorney\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https:\/\/bartallaw.com","name":"NYC Estate Planning Attorney | Bartal Law"}},{"@type":"ListItem","position":2,"item":{"@id":"https:\/\/bartallaw.com\/power-of-attorney\/","name":"Secure Your Future with a Power of Attorney in New York"}}]},
+
+{"@context":"https:\/\/schema.org\/","@type":"LegalService","@id":"LocalBusiness","url":"https:\/\/bartallaw.com\/saswp\/local-business\/","name":"Bartal Law","description":"Life \u0026amp; Legacy Planning, a boutique firm at everyday prices, assisting individuals and families with their Estate Planning needs. Services include Wills and Trusts based planning, business succession, Medicaid planning and related helpful tools for all stages in life. Write us at Support@bartallaw.com to get educated on your options.","address":{"@type":"PostalAddress","streetAddress":"61-43 186th St Suite 465","addressLocality":"Fresh Meadows","addressRegion":"New York","postalCode":"11365","addressCountry":"US"},"telephone":"+1 718-475-2115","openingHours":["Mo-Fr 9:00-17:00"],"image":"https:\/\/bartallaw.com\/wp-content\/uploads\/2023\/07\/main-logo.webp","additionalType":"","priceRange":"$$$-$$$$","servesCuisine":"","areaServed":[{"@type":"Place","name":"New York City"},{"@type":"Place","name":" Manhattan"},{"@type":"Place","name":" Brooklyn"},{"@type":"Place","name":" Queens"},{"@type":"Place","name":" The Bronx"},{"@type":"Place","name":" Staten Island"},{"@type":"Place","name":" Long Island"},{"@type":"Place","name":" Nassau County"},{"@type":"Place","name":" Suffolk County"},{"@type":"Place","name":" Westchester County"},{"@type":"Place","name":" Yonkers"},{"@type":"Place","name":" Buffalo"},{"@type":"Place","name":" Rochester"},{"@type":"Place","name":" Albany"},{"@type":"Place","name":" Syracuse"},{"@type":"Place","name":" Binghamton"},{"@type":"Place","name":" Poughkeepsie"},{"@type":"Place","name":" White Plains"},{"@type":"Place","name":" New Rochelle"},{"@type":"Place","name":" Schenectady"},{"@type":"Place","name":" Bayside"},{"@type":"Place","name":" Queens NY"},{"@type":"Place","name":" Fresh Meadows"},{"@type":"Place","name":" Little Neck"},{"@type":"Place","name":" Auburndale"},{"@type":"Place","name":" Flushing"},{"@type":"Place","name":" Great Neck"},{"@type":"Place","name":" Roslyn"},{"@type":"Place","name":" Oakland Gardens"},{"@type":"Place","name":" Hollis Hills"},{"@type":"Place","name":" Queens Village"},{"@type":"Place","name":" Kew Gardens"},{"@type":"Place","name":" Kew Gardens Hills"},{"@type":"Place","name":" Jamaica Estates"},{"@type":"Place","name":" Whitestone"},{"@type":"Place","name":" West Hempstead"},{"@type":"Place","name":" Cedarhurst"},{"@type":"Place","name":" Hewlett"},{"@type":"Place","name":" Hewlett Harbour"},{"@type":"Place","name":" Far Rockaway"},{"@type":"Place","name":" Inwood"},{"@type":"Place","name":" Oceanside"},{"@type":"Place","name":" Woodmere"},{"@type":"Place","name":" North Woodmere"},{"@type":"Place","name":" Finger Lakes"},{"@type":"Place","name":" Lake George"}],"founder":[{"@type":"Person","name":"Daphne Bartal"}],"employee":[],"makesOffer":{"@type":"Offer","@id":"#service","itemOffered":{"@type":"Service","name":"Estate Planning","url":"https:\/\/bartallaw.com\/estate-planning-services\/","areaServed":[{"@type":"Place","name":"New York City"},{"@type":"Place","name":" Manhattan"},{"@type":"Place","name":" Brooklyn"},{"@type":"Place","name":" Queens"},{"@type":"Place","name":" The Bronx"},{"@type":"Place","name":" Staten Island"},{"@type":"Place","name":" Long Island"},{"@type":"Place","name":" Nassau County"},{"@type":"Place","name":" Suffolk County"},{"@type":"Place","name":" Westchester County"},{"@type":"Place","name":" Yonkers"},{"@type":"Place","name":" Buffalo"},{"@type":"Place","name":" Rochester"},{"@type":"Place","name":" Albany"},{"@type":"Place","name":" Syracuse"},{"@type":"Place","name":" Binghamton"},{"@type":"Place","name":" Poughkeepsie"},{"@type":"Place","name":" White Plains"},{"@type":"Place","name":" New Rochelle"},{"@type":"Place","name":" Schenectady"},{"@type":"Place","name":" Bayside"},{"@type":"Place","name":" Queens NY"},{"@type":"Place","name":" Fresh Meadows"},{"@type":"Place","name":" Little Neck"},{"@type":"Place","name":" Auburndale"},{"@type":"Place","name":" Flushing"},{"@type":"Place","name":" Great Neck"},{"@type":"Place","name":" Roslyn"},{"@type":"Place","name":" Oakland Gardens"},{"@type":"Place","name":" Hollis Hills"},{"@type":"Place","name":" Queens Village"},{"@type":"Place","name":" Kew Gardens"},{"@type":"Place","name":" Kew Gardens Hills"},{"@type":"Place","name":" Jamaica Estates"},{"@type":"Place","name":" Whitestone"},{"@type":"Place","name":" West Hempstead"},{"@type":"Place","name":" Cedarhurst"},{"@type":"Place","name":" Hewlett"},{"@type":"Place","name":" Hewlett Harbour"},{"@type":"Place","name":" Far Rockaway"},{"@type":"Place","name":" Inwood"},{"@type":"Place","name":" Oceanside"},{"@type":"Place","name":" Woodmere"},{"@type":"Place","name":" North Woodmere"},{"@type":"Place","name":" Finger Lakes"},{"@type":"Place","name":" Lake George"}]}},"sameAs":["https:\/\/www.facebook.com\/BartalLawLifeandLegacyPlanning\/","https:\/\/www.instagram.com\/bartal_law\/"],"hasMenu":"","hasMap":"","geo":{"@type":"GeoCoordinates","latitude":"40.73915133348326","longitude":"-73.78772986393716"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"5","reviewCount":"17"},"review":[]},
+
+{"@context":"https:\/\/schema.org\/","@type":"Organization","@id":"https:\/\/bartallaw.com#Organization","name":"Bartal Law","url":"https:\/\/bartallaw.com","sameAs":["https:\/\/www.facebook.com\/BartalLawLifeandLegacyPlanning\/"],"legalName":"Bartal Law","logo":{"@type":"ImageObject","url":"https:\/\/bartallaw.com\/wp-content\/uploads\/2023\/07\/main-logo.webp","width":"452","height":"152"},"contactPoint":{"@type":"ContactPoint","contactType":"customer support","telephone":"+1 718-475-2115","url":"https:\/\/bartallaw.com\/contact-us\/"},"description":"Bartal Law is your trusted NYC estate planning lawyer serving Fresh Meadows \u0026 Long Island, New York. Get expert legal help for all your estate planning needs.","address":{"streetAddress":"61-43 186th St Suite 465","addressLocality":"Fresh Meadows","addressRegion":"New York","addressCountry":"US","postalCode":"11365","telephone":"+1 718-475-2115","email":"support@bartallaw.com"},"image":{"@type":"ImageObject","url":"https:\/\/bartallaw.com\/wp-content\/uploads\/2025\/01\/Power-of-Attorney-In-New-York-Bartal-Law.webp","width":1472,"height":832},"memberOf":"ARAG Attorney Network","aggregateRating":{"@type":"AggregateRating","ratingValue":"5","ratingCount":"17"},"review":[]}]}
+</script>
+
+			<style>
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload),
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload) * {
+					background-image: none !important;
+				}
+				@media screen and (max-height: 1024px) {
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+				@media screen and (max-height: 640px) {
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+			</style>
+				<style type="text/css" id="twentythirteen-header-css">
+		.site-header {
+		background: url(https://bartallaw.com/wp-content/uploads/2024/02/cropped-Green-and-White-Simple-Blog-Post-Guide-LinkedIn-Article-Cover-Image-1-1.png) no-repeat scroll top;
+		background-size: 1600px auto;
+	}
+	@media (max-width: 767px) {
+		.site-header {
+			background-size: 768px auto;
+		}
+	}
+	@media (max-width: 359px) {
+		.site-header {
+			background-size: 360px auto;
+		}
+	}
+			</style>
+	<style id="uagb-style-conditional-extension">@media (min-width: 1025px){body .uag-hide-desktop.uagb-google-map__wrap,body .uag-hide-desktop{display:none !important}}@media (min-width: 768px) and (max-width: 1024px){body .uag-hide-tab.uagb-google-map__wrap,body .uag-hide-tab{display:none !important}}@media (max-width: 767px){body .uag-hide-mob.uagb-google-map__wrap,body .uag-hide-mob{display:none !important}}</style><link rel="icon" href="https://bartallaw.com/wp-content/uploads/2023/07/cropped-footer-logo-32x32.webp" sizes="32x32" />
+<link rel="icon" href="https://bartallaw.com/wp-content/uploads/2023/07/cropped-footer-logo-192x192.webp" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://bartallaw.com/wp-content/uploads/2023/07/cropped-footer-logo-180x180.webp" />
+<meta name="msapplication-TileImage" content="https://bartallaw.com/wp-content/uploads/2023/07/cropped-footer-logo-270x270.webp" />
+<style id="wp-custom-css">
+.content-section a,
+.content-area a,
+.entry-content a {
+    color: teal !important;
+}
+
+/* Optional: Add hover effect */
+.content-section a:hover,
+.content-area a:hover,
+.entry-content a:hover {
+    color: darkcyan !important;
+    text-decoration: underline;
+}
+
+
+@media only screen and (max-width: 767px) {
+    h1.title {
+        font-size: 25px;
+    }
+}
+/* General Navigation Styles */
+.navbar {
+    width: 100% !important;
+    margin: 0 auto !important;
+}
+
+.navbar-nav {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: row !important;
+}
+
+.navbar-nav li {
+    position: relative !important;
+    display: inline-block !important;
+}
+
+/* Menu Links */
+.nav-menu li a {
+	padding: 15px 20px !important;
+    display: block !important;
+    line-height: 1 !important;
+    background-color: transparent !important;
+    transition: background-color 0.3s ease !important;
+}
+
+.nav-menu li:hover > a,
+.nav-menu li a:hover,
+.nav-menu li:focus > a,
+.nav-menu li a:focus {
+    color: #fff !important;
+}
+
+/* Dropdown Submenu */
+.nav-menu .sub-menu,
+.nav-menu .children {
+	background: #007272 !important;
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    z-index: 9999 !important;
+    padding: 10px 0 !important;
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transition: all 0.3s ease !important;
+}
+
+.nav-menu li:hover > .sub-menu,
+.nav-menu li:focus > .sub-menu {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Submenu Links */
+.nav-menu .sub-menu li a {
+    color: #fff !important;
+    font-size: 14px !important;
+    padding: 10px 15px !important;
+    text-align: left !important;
+    width: 200px !important;
+    display: block !important;
+}
+
+.nav-menu .sub-menu li a:hover,
+.nav-menu .sub-menu li a:focus {
+    background-color: #fff !important;
+    color: black !important;
+}
+
+/* Mobile Navigation */
+.navbar-toggler {
+    border: none !important;
+    background: none !important;
+    outline: none !important;
+}
+
+.navbar-toggler .toggle_icon span {
+    display: block !important;
+    height: 3px !important;
+    margin: 5px 0 !important;
+    width: 30px !important;
+}
+
+.collapse {
+    display: none !important;
+}
+
+.collapse.show {
+    display: block !important;
+}
+
+.nav-button-mobile {
+    display: none !important;
+}
+
+/* Responsive Styles for Mobile */
+@media (max-width: 768px) {
+    .navbar-nav {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+    }
+
+    .nav-menu li {
+        display: block !important;
+        width: 100% !important;
+    }
+
+    .nav-menu li a {
+        padding: 10px 15px !important;
+        text-align: left !important;
+    }
+
+    .nav-button-mobile {
+        display: block !important;
+        margin-top: 15px !important;
+    }
+
+    .navbar-toggler {
+        display: block !important;
+    }
+
+    .main_nav {
+        width: 100% !important;
+    }
+}
+button, input[type="submit"], input[type="button"], input[type="reset"] {
+    background: #0891b2 !important;
+    background: blue !important;
+    border: none !important;
+    border-bottom: 3px solid #0e7490 !important;
+    border-radius: 20px !important;
+    color: #fff !important;
+    display: inline-block !important;
+    padding: 11px 24px 10px !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+    transition: background 0.2s ease, border-color 0.2s ease !important;
+}
+
+button:hover, input[type="submit"]:hover, input[type="button"]:hover, input[type="reset"]:hover {
+    background: #0e7490 !important;
+    background: linear-gradient(to bottom, #0891b2 0%, #0e7490 100%) !important;
+    border-bottom-color: #155e75 !important;
+}
+</style>
+<noscript><style id="rocket-lazyload-nojs-css">.rll-youtube-player, [data-lazy-src]{display:none !important;}</style></noscript>
+	<script type="rocketlazyloadscript" data-rocket-src="https://bartallaw.com/wp-content/themes/Bartallaw-child/js/bootstrap.min.js"></script>
+	<script type="rocketlazyloadscript">
+	/* jQuery(function(){
+
+    jQuery(".Submitsec").click(function(e) {
+        e.preventDefault();
+        window.open(this.href);
+    });
+}); */
+</script>
+
+	<style>
+		
+		@media only screen and (max-width: 991px) {
+			.main_nav {
+    margin-top: 0px;
+}
+		}
+	</style>
+	</head>
+
+<body data-cmplz=1 class="wp-singular page-template page-template-elementor_header_footer page page-id-4600 wp-embed-responsive wp-theme-Bartallaw wp-child-theme-Bartallaw-child single-author elementor-default elementor-template-full-width elementor-kit-25" data-burst_id="4600" data-burst_type="page">
+		<div id="page" class="hfeed site">
+<header class="header-section">
+	<div class="top-header">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-12">
+								<div class="textwidget"><p>START YOUR ESTATE PLAN TODAY! <a href="https://calendly.com/bartallaw/peace-of-mind-planning-session?primary_color=00fff6"><span class="header-span">BOOK PEACE OF MIND PLANNING SESSION</span></a></p>
+</div>
+						</div>
+			</div>
+		</div>
+	</div>
+	<div class="header">
+		<div class="container">
+			<div class="row">
+				<div class="col-xs-6 col-sm-6 col-md-2 align">
+					<div class="logo">
+						<a href="https://bartallaw.com"> 
+							<img width="300" height="101" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20101'%3E%3C/svg%3E" class="image wp-image-17  attachment-medium size-medium" alt="Bartal Law NYC logo" style="max-width: 100%; height: auto;" decoding="async" data-lazy-srcset="https://bartallaw.com/wp-content/uploads/2023/07/main-logo-1-300x101.webp 300w, https://bartallaw.com/wp-content/uploads/2023/07/main-logo-1.webp 452w" data-lazy-sizes="(max-width: 300px) 100vw, 300px" data-lazy-src="https://bartallaw.com/wp-content/uploads/2023/07/main-logo-1-300x101.webp" /><noscript><img width="300" height="101" src="https://bartallaw.com/wp-content/uploads/2023/07/main-logo-1-300x101.webp" class="image wp-image-17  attachment-medium size-medium" alt="Bartal Law NYC logo" style="max-width: 100%; height: auto;" decoding="async" srcset="https://bartallaw.com/wp-content/uploads/2023/07/main-logo-1-300x101.webp 300w, https://bartallaw.com/wp-content/uploads/2023/07/main-logo-1.webp 452w" sizes="(max-width: 300px) 100vw, 300px" /></noscript>						</a>
+					</div>
+				</div>
+				<div class="col-xs-6 col-sm-6 col-md-10 align">
+					
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="navbar-toggler" type="button" data-toggle="collapse" data-target="#collapsibleNavbar">
+        <div class="toggle_icon">
+            <span></span><span></span><span></span>
+        </div>
+    </div> 
+    
+    <div class="collapse navbar-collapse" id="collapsibleNavbar">
+        <div class="main_nav">
+            <ul class="navbar-nav nav-menu"><li id="menu-item-1476" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-1476"><a href="https://bartallaw.com/">Home</a></li>
+<li id="menu-item-20" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-20"><a href="https://bartallaw.com/about/">About</a></li>
+<li id="menu-item-4631" class="menu-item menu-item-type-custom menu-item-object-custom current-menu-ancestor current-menu-parent menu-item-has-children menu-item-4631"><a href="#">Services</a>
+<ul class="sub-menu">
+	<li id="menu-item-4488" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4488"><a href="https://bartallaw.com/wills-and-trusts-services-in-new-york/">Wills &#038; Trusts</a></li>
+	<li id="menu-item-4632" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4632"><a href="https://bartallaw.com/estate-planning-services-in-new-york/">Estate Planning</a></li>
+	<li id="menu-item-4598" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4598"><a href="https://bartallaw.com/nyc-asset-protection-lawyer-services/">Asset Protection</a></li>
+	<li id="menu-item-4622" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4622"><a href="https://bartallaw.com/healthcare-proxy/">Healthcare Proxy</a></li>
+	<li id="menu-item-4623" class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-4600 current_page_item menu-item-4623"><a href="https://bartallaw.com/power-of-attorney/" aria-current="page">Power of Attorney</a></li>
+	<li id="menu-item-4624" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-4624"><a href="https://bartallaw.com/medicaid-planning-services/">Medicaid Planning</a></li>
+	<li id="menu-item-4626" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-4626"><a href="https://bartallaw.com/business-succession-planning/">Business Succession Planning</a></li>
+	<li id="menu-item-4627" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-4627"><a href="#">Special Need Planning</a></li>
+	<li id="menu-item-4628" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-4628"><a href="https://bartallaw.com/probate-services/">Probate</a></li>
+	<li id="menu-item-4629" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-4629"><a href="https://bartallaw.com/guardianship-services/">Guardianship</a></li>
+</ul>
+</li>
+<li id="menu-item-23" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-23"><a href="https://bartallaw.com/news-links/">News &amp; Links</a></li>
+<li id="menu-item-21" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-21"><a href="https://bartallaw.com/contact-us/">Contact Us</a></li>
+</ul>	
+        </div>  
+        <div class="cross_logo" style="display:none;">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <div class="nav-button-mobile">
+            <div class="textwidget custom-html-widget"><ul>
+<li><a href="#" class="btn yellow-btn btn-default">Watch our Webinar</a></li>
+<li><a href="https://calendly.com/bartallaw/peace-of-mind-planning-session" class="yellow-btn btn btn-default">Book a Session</a></li>
+</ul></div>        </div>
+    </div>  
+</nav>
+
+							<div class="nav-button">
+						<div class="textwidget custom-html-widget"><ul>
+<li><a href="#" class="btn yellow-btn btn-default">Watch our Webinar</a></li>
+<li><a href="https://calendly.com/bartallaw/peace-of-mind-planning-session" class="yellow-btn btn btn-default">Book a Session</a></li>
+</ul></div>					</div>
+
+		    	</div>
+		    	
+			</div>
+		</div>
+	</div>
+</header>
+<div id="main" class="site-main">
+<div class="wp-block-uagb-container uagb-block-bait6h4v default uagb-is-root-container">
+<div class="wp-block-uagb-advanced-heading uagb-block-c7bbf2d7"><h2 class="uagb-heading-text"><strong>Power of Attorney in New York</strong></h2></div>
+
+
+
+<p class="has-text-align-center has-dark-gray-color has-text-color has-link-color wp-elements-1 wp-block-paragraph" style="font-size:22px">&#8220;<strong><em>We make a living by what we get, but we make a life by what we give</em></strong>&#8220;</p>
+
+
+
+<div class="wp-block-uagb-separator uagb-block-8e519494 wp-block-uagb-separator--icon"><div class="uagb-separator-spacing-wrapper"><div class="wp-block-uagb-separator__inner" style="--my-background-image:"><div class="wp-block-uagb-separator-element"><svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 640 512"><path d="M554.9 154.5c-17.62-35.25-68.12-35.38-85.87 0c-87 174.3-84.1 165.9-84.1 181.5c0 44.13 57.25 80 128 80s127.1-35.88 127.1-80C639.1 319.9 641.4 327.3 554.9 154.5zM439.1 320l71.96-144l72.17 144H439.1zM256 336c0-16.12 1.375-8.75-85.12-181.5c-17.62-35.25-68.12-35.38-85.87 0c-87 174.3-84.1 165.9-84.1 181.5c0 44.13 57.25 80 127.1 80S256 380.1 256 336zM127.9 176L200.1 320H55.96L127.9 176zM495.1 448h-143.1V153.3C375.5 143 393.1 121.8 398.4 96h113.6c17.67 0 31.1-14.33 31.1-32s-14.33-32-31.1-32h-128.4c-14.62-19.38-37.5-32-63.62-32S270.1 12.62 256.4 32H128C110.3 32 96 46.33 96 64S110.3 96 127.1 96h113.6c5.25 25.75 22.87 47 46.37 57.25V448H144c-26.51 0-48.01 21.49-48.01 48c0 8.836 7.165 16 16 16h416c8.836 0 16-7.164 16-16C544 469.5 522.5 448 495.1 448z"></path></svg></div></div></div></div>
+
+
+
+<div class="wp-block-uagb-info-box uagb-block-exuxobpv uagb-infobox__content-wrap  uagb-infobox-icon-above-title uagb-infobox-image-valign-top wp-block-uagb-info-box--has-margin"><div class="uagb-infobox-margin-wrapper"><div class="uagb-ifb-content"><div class="uagb-ifb-title-wrap"><p class="uagb-ifb-title"><strong>Bartal Law simplifies the process and provides peace of mind.</strong></p></div><div class="uagb-ifb-desc">
+<p class="wp-block-paragraph" style="font-size:18px">Explore how we can help you safeguard your rights and decisions with expert legal guidance.</p>
+</div><div class="uagb-ifb-button-wrapper wp-block-button"><a href="https://calendly.com/bartallaw/peace-of-mind-planning-session" class="uagb-infobox-cta-link wp-block-button__link" target="_self" rel="noopener noreferrer nofollow" onclick="return true;"><span class="uagb-inline-editing">Schedule Your Discounted Consultation</span><svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M504.3 273.6l-112.1 104c-6.992 6.484-17.18 8.218-25.94 4.406c-8.758-3.812-14.42-12.45-14.42-21.1L351.9 288H32C14.33 288 .0002 273.7 .0002 255.1S14.33 224 32 224h319.9l0-72c0-9.547 5.66-18.19 14.42-22c8.754-3.809 18.95-2.075 25.94 4.41l112.1 104C514.6 247.9 514.6 264.1 504.3 273.6z"></path></svg></a></div></div></div></div>
+
+
+
+<p class="wp-block-paragraph"></p>
+</div>
+
+
+
+<section class="wp-block-uagb-container uagb-block-a0eb33f3 alignfull uagb-is-root-container">
+<div data-aos= "fade-right" data-aos-duration="400" data-aos-delay="0" data-aos-easing="ease" data-aos-once="true" data-aos= "fade-left" data-aos-duration="400" data-aos-delay="0" data-aos-easing="ease" data-aos-once="true" class="wp-block-uagb-info-box uagb-block-4xajfbpx uagb-infobox__content-wrap  uagb-infobox-icon-above-title uagb-infobox-image-valign-top"><div class="uagb-ifb-content"><div class="uagb-ifb-title-wrap"><h2 class="uagb-ifb-title">What is a Power of Attorney and Why is it Important?</h2></div><p class="uagb-ifb-desc">A Power of Attorney (POA) is a crucial legal document that allows you to appoint someone you trust to make important decisions on your behalf. This could include managing financial assets, overseeing healthcare choices, or ensuring your affairs are handled if you cannot do so yourself. Having a POA in place ensures that your wishes are honored, protecting both your well-being and your loved ones.<br><br>At Bartal Law, we specialize in assisting individuals and families across New York with their Power of Attorney needs. With years of experience navigating New York state-specific requirements, we make the process seamless and stress-free. Whether you&#8217;re starting your estate planning or need urgent assistance, we’re here to guide you every step of the way.<br>Curious about how to get a Power of Attorney or the power of attorney definition? We’ve got you covered.</p></div></div>
+</section>
+
+
+
+<div data-aos= "fade-down" data-aos-duration="400" data-aos-delay="0" data-aos-easing="ease" data-aos-once="true" class="wp-block-uagb-container uagb-block-62133a03 alignfull uagb-is-root-container">
+<div data-aos= "fade-up" data-aos-duration="400" data-aos-delay="0" data-aos-easing="ease" data-aos-once="true" class="wp-block-uagb-advanced-heading uagb-block-4e4e25d2"><div class="uagb-heading-text">&#8220;<strong><em>Schedule Your Peace of Mind Session Today!<br>Take the first step in securing a brighter future for yourself and your loved ones. Complete the form below to schedule your personalized consultation.</em></strong>&#8220;</div></div>
+
+
+
+<div class="wp-block-uagb-buttons uagb-buttons__outer-wrap uagb-btn__default-btn uagb-btn-tablet__default-btn uagb-btn-mobile__default-btn uagb-block-4629a9c3"><div class="uagb-buttons__wrap uagb-buttons-layout-wrap ">
+<div class="wp-block-uagb-buttons-child uagb-buttons__outer-wrap uagb-block-4b8fdb2a wp-block-button"><div class="uagb-button__wrapper"><a class="uagb-buttons-repeater wp-block-button__link" aria-label="" href="https://calendly.com/bartallaw/peace-of-mind-planning-session" rel="follow noopener" target="_self" role="button"><div class="uagb-button__link">Schedule Your Peace-of-Mind Consultation Today</div></a></div></div>
+</div></div>
+</div>
+
+
+
+<div class="wp-block-uagb-container uagb-block-bsvrmgyj alignfull uagb-is-root-container">
+<div class="wp-block-uagb-advanced-heading uagb-block-5f07c0cd"><h2 class="uagb-heading-text">How Bartal Law Can Assist You with Power of Attorney</h2></div>
+
+
+
+<p class="has-text-align-center has-white-color has-text-color has-link-color wp-elements-2 wp-block-paragraph"><strong>Bartal Law offers comprehensive legal services tailored to your unique requirements. Below are the types of Power of Attorney we manage, each designed to address specific situations:</strong></p>
+
+
+
+<div class="wp-block-uagb-container uagb-layout-grid uagb-block-0ogbqqor">
+<div class="wp-block-uagb-container uagb-block-7ef7ba50">
+<div class="wp-block-uagb-info-box uagb-block-aebdcf9f uagb-infobox__content-wrap  uagb-infobox-icon-above-title uagb-infobox-image-valign-top"><div class="uagb-ifb-content"><div class="uagb-ifb-title-wrap"><h3 class="uagb-ifb-title">Durable Power of Attorney</h3></div><p class="uagb-ifb-desc">We’ll help you secure a durable Power of Attorney, which continues to remain valid even if you become incapacitated. This type of POA is perfect if you want to ensure your financial, legal, or property matters are always in capable hands.</p></div></div>
+</div>
+
+
+
+<div class="wp-block-uagb-container uagb-block-trjd2sni">
+<div class="wp-block-uagb-info-box uagb-block-wyjihznh uagb-infobox__content-wrap  uagb-infobox-icon-above-title uagb-infobox-image-valign-top"><div class="uagb-ifb-content"><div class="uagb-ifb-title-wrap"><h3 class="uagb-ifb-title">Medical Power of Attorney</h3></div><p class="uagb-ifb-desc">Also referred to as a Healthcare Power of Attorney, this legal document empowers someone you trust to make medical decisions for you if you’re unable to do so. We work with you to ensure your healthcare preferences are respected.</p></div></div>
+</div>
+
+
+
+<div class="wp-block-uagb-container uagb-block-acxxm60j">
+<div class="wp-block-uagb-info-box uagb-block-0stika18 uagb-infobox__content-wrap  uagb-infobox-icon-above-title uagb-infobox-image-valign-top"><div class="uagb-ifb-content"><div class="uagb-ifb-title-wrap"><h3 class="uagb-ifb-title">Financial Power of Attorney</h3></div><p class="uagb-ifb-desc">This allows your designated agent to manage your financial affairs, including paying bills, handling real estate transactions, or managing investments. Our team can guide you through the entire process, making it as straightforward as possible.</p></div></div>
+</div>
+
+
+
+<div class="wp-block-uagb-container uagb-block-4ec331cb">
+<div class="wp-block-uagb-info-box uagb-block-544ea752 uagb-infobox__content-wrap  uagb-infobox-icon-above-title uagb-infobox-image-valign-top"><div class="uagb-ifb-content"><div class="uagb-ifb-title-wrap"><h3 class="uagb-ifb-title"><strong>Lasting Power of Attorney</strong></h3></div><p class="uagb-ifb-desc">A lasting Power of Attorney provides long-term solutions for your financial or health decisions. When planning ahead for unforeseen events, we ensure every detail reflects your desires.<br>Our approachable team will clarify any complexities, ensuring you understand your options and feel confident about your choices.</p></div></div>
+</div>
+</div>
+</div>
+
+
+
+<div class="wp-block-uagb-container uagb-block-lcm4mvtl alignfull uagb-is-root-container"><div class="uagb-container-inner-blocks-wrap">
+<div class="wp-block-uagb-info-box uagb-block-wsbvr12l uagb-infobox__content-wrap  uagb-infobox-icon-above-title uagb-infobox-image-valign-top"><div class="uagb-ifb-content"><div class="uagb-ifb-title-wrap"><h2 class="uagb-ifb-title">Why Choose Bartal Law?</h2></div><p class="uagb-ifb-desc">We provide advanced, tailored solutions to meet your needs:</p></div></div>
+
+
+
+<div class="wp-block-uagb-container uagb-block-vhv4ub1w">
+<div class="wp-block-uagb-container uagb-block-7z6xzjlh">
+<div class="wp-block-uagb-info-box uagb-block-qke1wvqm uagb-infobox__content-wrap  uagb-infobox-icon-above-title uagb-infobox-image-valign-top"><div class="uagb-ifb-content"><div class="uagb-ifb-icon-wrap"><svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M438.6 105.4C451.1 117.9 451.1 138.1 438.6 150.6L182.6 406.6C170.1 419.1 149.9 419.1 137.4 406.6L9.372 278.6C-3.124 266.1-3.124 245.9 9.372 233.4C21.87 220.9 42.13 220.9 54.63 233.4L159.1 338.7L393.4 105.4C405.9 92.88 426.1 92.88 438.6 105.4H438.6z"></path></svg></div><div class="uagb-ifb-title-wrap"><h3 class="uagb-ifb-title">Personalized Guidance</h3></div><p class="uagb-ifb-desc">We understand that everyone’s situation is different. Whether you’re setting up a medical POA for a loved one or safeguarding your financial decisions, we tailor our guidance to your unique needs.</p></div></div>
+
+
+
+<div class="wp-block-uagb-buttons uagb-buttons__outer-wrap uagb-btn__default-btn uagb-btn-tablet__default-btn uagb-btn-mobile__default-btn uagb-block-ixrqchg7"><div class="uagb-buttons__wrap uagb-buttons-layout-wrap ">
+<div class="wp-block-uagb-buttons-child uagb-buttons__outer-wrap uagb-block-zmsyfwob wp-block-button"><div class="uagb-button__wrapper"><a class="uagb-buttons-repeater wp-block-button__link" aria-label="" href="#" rel="follow noopener" target="_self" role="button"><div class="uagb-button__link">Learn More</div><span class="uagb-button__icon uagb-button__icon-position-after"><svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 320 512" aria-hidden="true" focussable="false"><path d="M96 480c-8.188 0-16.38-3.125-22.62-9.375c-12.5-12.5-12.5-32.75 0-45.25L242.8 256L73.38 86.63c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0l192 192c12.5 12.5 12.5 32.75 0 45.25l-192 192C112.4 476.9 104.2 480 96 480z"></path></svg></span></a></div></div>
+</div></div>
+</div>
+
+
+
+<div class="wp-block-uagb-container uagb-block-yrh2sipr">
+<div class="wp-block-uagb-info-box uagb-block-gxocvwjv uagb-infobox__content-wrap  uagb-infobox-icon-above-title uagb-infobox-image-valign-top"><div class="uagb-ifb-content"><div class="uagb-ifb-icon-wrap"><svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M438.6 105.4C451.1 117.9 451.1 138.1 438.6 150.6L182.6 406.6C170.1 419.1 149.9 419.1 137.4 406.6L9.372 278.6C-3.124 266.1-3.124 245.9 9.372 233.4C21.87 220.9 42.13 220.9 54.63 233.4L159.1 338.7L393.4 105.4C405.9 92.88 426.1 92.88 438.6 105.4H438.6z"></path></svg></div><div class="uagb-ifb-title-wrap"><h3 class="uagb-ifb-title">New York Expertise</h3></div><p class="uagb-ifb-desc">Our deep understanding of New York’s Power of Attorney laws ensures that your documents are not only valid but also effective in protecting your rights.</p></div></div>
+
+
+
+<div class="wp-block-uagb-buttons uagb-buttons__outer-wrap uagb-btn__default-btn uagb-btn-tablet__default-btn uagb-btn-mobile__default-btn uagb-block-r19zuapd"><div class="uagb-buttons__wrap uagb-buttons-layout-wrap ">
+<div class="wp-block-uagb-buttons-child uagb-buttons__outer-wrap uagb-block-6c5xs2mp wp-block-button"><div class="uagb-button__wrapper"><a class="uagb-buttons-repeater wp-block-button__link" aria-label="" href="#" rel="follow noopener" target="_self" role="button"><div class="uagb-button__link">Learn More</div><span class="uagb-button__icon uagb-button__icon-position-after"><svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 320 512" aria-hidden="true" focussable="false"><path d="M96 480c-8.188 0-16.38-3.125-22.62-9.375c-12.5-12.5-12.5-32.75 0-45.25L242.8 256L73.38 86.63c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0l192 192c12.5 12.5 12.5 32.75 0 45.25l-192 192C112.4 476.9 104.2 480 96 480z"></path></svg></span></a></div></div>
+</div></div>
+</div>
+
+
+
+<div class="wp-block-uagb-container uagb-block-uluhr3dq">
+<div class="wp-block-uagb-info-box uagb-block-bblbx2qn uagb-infobox__content-wrap  uagb-infobox-icon-above-title uagb-infobox-image-valign-top"><div class="uagb-ifb-content"><div class="uagb-ifb-icon-wrap"><svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M438.6 105.4C451.1 117.9 451.1 138.1 438.6 150.6L182.6 406.6C170.1 419.1 149.9 419.1 137.4 406.6L9.372 278.6C-3.124 266.1-3.124 245.9 9.372 233.4C21.87 220.9 42.13 220.9 54.63 233.4L159.1 338.7L393.4 105.4C405.9 92.88 426.1 92.88 438.6 105.4H438.6z"></path></svg></div><div class="uagb-ifb-title-wrap"><h3 class="uagb-ifb-title">Peace of Mind Sessions</h3></div><p class="uagb-ifb-desc">Planning for the future can be overwhelming. That’s why we’ve created “Peace of Mind” sessions—customized consultations designed to walk you through estate planning and ensure all your concerns are addressed, step by step.</p></div></div>
+
+
+
+<div class="wp-block-uagb-buttons uagb-buttons__outer-wrap uagb-btn__default-btn uagb-btn-tablet__default-btn uagb-btn-mobile__default-btn uagb-block-7obdblof"><div class="uagb-buttons__wrap uagb-buttons-layout-wrap ">
+<div class="wp-block-uagb-buttons-child uagb-buttons__outer-wrap uagb-block-9llnssyo wp-block-button"><div class="uagb-button__wrapper"><a class="uagb-buttons-repeater wp-block-button__link" aria-label="" href="#" rel="follow noopener" target="_self" role="button"><div class="uagb-button__link">Learn More</div><span class="uagb-button__icon uagb-button__icon-position-after"><svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 320 512" aria-hidden="true" focussable="false"><path d="M96 480c-8.188 0-16.38-3.125-22.62-9.375c-12.5-12.5-12.5-32.75 0-45.25L242.8 256L73.38 86.63c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0l192 192c12.5 12.5 12.5 32.75 0 45.25l-192 192C112.4 476.9 104.2 480 96 480z"></path></svg></span></a></div></div>
+</div></div>
+</div>
+</div>
+</div></div>
+
+
+
+<div class="wp-block-uagb-container uagb-block-ea8c3fa0 alignfull uagb-is-root-container">
+<div class="wp-block-uagb-advanced-heading uagb-block-677df8e8"><h2 class="uagb-heading-text">Our Location In New York</h2></div>
+
+
+
+<p class="has-text-align-center has-medium-font-size wp-block-paragraph">Located in the heart of New York, Bartal Law proudly serves Long Island, Fresh Meadows, Suffolk County, and nearby areas. Our office is perfectly positioned to offer expert legal guidance close to home. Check out our map below to see how easily accessible we are from anywhere in these regions, making your journey to us straightforward and hassle-free. Plan your visit today!<br></p>
+
+
+
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3023.0428681415615!2d-73.79020822483167!3d40.73908223595853!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c261292bffdecd%3A0xec3fb3a0a2c1d66b!2sBartal%20Law%20Life%20%26%20Legacy%20Planning!5e0!3m2!1sen!2s!4v1737258493557!5m2!1sen!2s" width="800" height="350" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+
+
+
+<div class="wp-block-uagb-container uagb-block-3703652b alignfull uagb-is-root-container">
+<div class="wp-block-uagb-advanced-heading uagb-block-c4701ba1"><h2 class="uagb-heading-text">Bartal Law Insights</h2></div>
+
+
+
+<p class="has-text-align-center has-medium-font-size wp-block-paragraph">Discover expert advice and the latest updates on Power of Attorney with our blog. Dive into our articles to understand how you can better manage your legal rights and prepare for the future with confidence. Whether you&#8217;re new to estate planning or looking to update existing documents, our blog provides valuable information to help you make informed decisions.</p>
+
+
+
+			<div class="wp-block-uagb-post-grid uagb-post-grid  uagb-post__image-position-top uagb-post__image-enabled uagb-block-9685c595     uagb-post__items uagb-post__columns-2 is-grid uagb-post__columns-tablet-2 uagb-post__columns-mobile-1 uagb-post__equal-height" data-total="18" style="">
+
+												<article class="uagb-post__inner-wrap">								<div class='uagb-post__image'>
+									<a href="https://bartallaw.com/ops-property-or-co-ops-in-new-york/" target="_self" rel="bookmark noopener noreferrer" class="uagb-image-ratio-inherit"><img fetchpriority="high" decoding="async" width="1384" height="1040" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201384%201040'%3E%3C/svg%3E" class="attachment-full size-full" alt="Red-brick co-op building in New York" data-lazy-srcset="https://bartallaw.com/wp-content/uploads/2025/11/Co-ops-in-New-York.webp 1384w, https://bartallaw.com/wp-content/uploads/2025/11/Co-ops-in-New-York-300x225.webp 300w, https://bartallaw.com/wp-content/uploads/2025/11/Co-ops-in-New-York-1024x769.webp 1024w, https://bartallaw.com/wp-content/uploads/2025/11/Co-ops-in-New-York-768x577.webp 768w" data-lazy-sizes="(max-width: 1384px) 100vw, 1384px" data-lazy-src="https://bartallaw.com/wp-content/uploads/2025/11/Co-ops-in-New-York.webp" /><noscript><img fetchpriority="high" decoding="async" width="1384" height="1040" src="https://bartallaw.com/wp-content/uploads/2025/11/Co-ops-in-New-York.webp" class="attachment-full size-full" alt="Red-brick co-op building in New York" srcset="https://bartallaw.com/wp-content/uploads/2025/11/Co-ops-in-New-York.webp 1384w, https://bartallaw.com/wp-content/uploads/2025/11/Co-ops-in-New-York-300x225.webp 300w, https://bartallaw.com/wp-content/uploads/2025/11/Co-ops-in-New-York-1024x769.webp 1024w, https://bartallaw.com/wp-content/uploads/2025/11/Co-ops-in-New-York-768x577.webp 768w" sizes="(max-width: 1384px) 100vw, 1384px" /></noscript>					</a>
+							</div>
+						<h3 class="uagb-post__title uagb-post__text">
+				<a href="https://bartallaw.com/ops-property-or-co-ops-in-new-york/" target="_self" rel="bookmark noopener noreferrer">Ops Property or Co-ops in New York</a>
+			</h3>
+						<div class='uagb-post__text uagb-post-grid-byline'>
+								<time datetime="2025-11-23T21:57:49+00:00" class="uagb-post__date">
+				<span class="dashicons-calendar dashicons"></span>					November 23, 2025				</time>
+							<span class="uagb-post__comment">
+				<span class="dashicons-admin-comments dashicons"></span>					No Comments				</span>
+						</div>
+							<div class='uagb-post__text uagb-post__excerpt'>
+					<p>Ops Property or Co-ops in New York Ops Property or Co-ops in New York Fresh&#8230;				</div>
+						<div class="uagb-post__text uagb-post__cta wp-block-button">
+				<a class="wp-block-button__link uagb-text-link" style="" href="https://bartallaw.com/ops-property-or-co-ops-in-new-york/" target="_self" rel="bookmark noopener noreferrer">Read More</a>
+			</div>
+			
+									</article>
+																<article class="uagb-post__inner-wrap">								<div class='uagb-post__image'>
+									<a href="https://bartallaw.com/best-solicitors-for-lasting-power-of-attorney/" target="_self" rel="bookmark noopener noreferrer" class="uagb-image-ratio-inherit"><img decoding="async" width="1408" height="666" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201408%20666'%3E%3C/svg%3E" class="attachment-full size-full" alt="Courthouse exterior with solicitor services text" data-lazy-srcset="https://bartallaw.com/wp-content/uploads/2026/05/Best-Solicitors-for-Lasting-Power-of-Attorney.webp 1408w, https://bartallaw.com/wp-content/uploads/2026/05/Best-Solicitors-for-Lasting-Power-of-Attorney-300x142.webp 300w, https://bartallaw.com/wp-content/uploads/2026/05/Best-Solicitors-for-Lasting-Power-of-Attorney-1024x484.webp 1024w, https://bartallaw.com/wp-content/uploads/2026/05/Best-Solicitors-for-Lasting-Power-of-Attorney-768x363.webp 768w" data-lazy-sizes="(max-width: 1408px) 100vw, 1408px" data-lazy-src="https://bartallaw.com/wp-content/uploads/2026/05/Best-Solicitors-for-Lasting-Power-of-Attorney.webp" /><noscript><img decoding="async" width="1408" height="666" src="https://bartallaw.com/wp-content/uploads/2026/05/Best-Solicitors-for-Lasting-Power-of-Attorney.webp" class="attachment-full size-full" alt="Courthouse exterior with solicitor services text" srcset="https://bartallaw.com/wp-content/uploads/2026/05/Best-Solicitors-for-Lasting-Power-of-Attorney.webp 1408w, https://bartallaw.com/wp-content/uploads/2026/05/Best-Solicitors-for-Lasting-Power-of-Attorney-300x142.webp 300w, https://bartallaw.com/wp-content/uploads/2026/05/Best-Solicitors-for-Lasting-Power-of-Attorney-1024x484.webp 1024w, https://bartallaw.com/wp-content/uploads/2026/05/Best-Solicitors-for-Lasting-Power-of-Attorney-768x363.webp 768w" sizes="(max-width: 1408px) 100vw, 1408px" /></noscript>					</a>
+							</div>
+						<h3 class="uagb-post__title uagb-post__text">
+				<a href="https://bartallaw.com/best-solicitors-for-lasting-power-of-attorney/" target="_self" rel="bookmark noopener noreferrer">How to Find the Best Solicitors for Lasting Power of Attorney?</a>
+			</h3>
+						<div class='uagb-post__text uagb-post-grid-byline'>
+								<time datetime="2026-05-17T19:29:30+00:00" class="uagb-post__date">
+				<span class="dashicons-calendar dashicons"></span>					May 17, 2026				</time>
+							<span class="uagb-post__comment">
+				<span class="dashicons-admin-comments dashicons"></span>					No Comments				</span>
+						</div>
+							<div class='uagb-post__text uagb-post__excerpt'>
+					<p>How to Find the Best Solicitors for Lasting Power of Attorney? How to Find the&#8230;				</div>
+						<div class="uagb-post__text uagb-post__cta wp-block-button">
+				<a class="wp-block-button__link uagb-text-link" style="" href="https://bartallaw.com/best-solicitors-for-lasting-power-of-attorney/" target="_self" rel="bookmark noopener noreferrer">Read More</a>
+			</div>
+			
+									</article>
+																<article class="uagb-post__inner-wrap">								<div class='uagb-post__image'>
+									<a href="https://bartallaw.com/how-to-set-up-a-trust-fund-for-a-child/" target="_self" rel="bookmark noopener noreferrer" class="uagb-image-ratio-inherit"><img decoding="async" width="1024" height="1536" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201024%201536'%3E%3C/svg%3E" class="attachment-full size-full" alt="Parent and child reviewing trust paperwork together" data-lazy-srcset="https://bartallaw.com/wp-content/uploads/2026/06/Planning-a-child-trust-fund-in-New-York.webp 1024w, https://bartallaw.com/wp-content/uploads/2026/06/Planning-a-child-trust-fund-in-New-York-200x300.webp 200w, https://bartallaw.com/wp-content/uploads/2026/06/Planning-a-child-trust-fund-in-New-York-683x1024.webp 683w, https://bartallaw.com/wp-content/uploads/2026/06/Planning-a-child-trust-fund-in-New-York-768x1152.webp 768w" data-lazy-sizes="(max-width: 1024px) 100vw, 1024px" data-lazy-src="https://bartallaw.com/wp-content/uploads/2026/06/Planning-a-child-trust-fund-in-New-York.webp" /><noscript><img loading="lazy" decoding="async" width="1024" height="1536" src="https://bartallaw.com/wp-content/uploads/2026/06/Planning-a-child-trust-fund-in-New-York.webp" class="attachment-full size-full" alt="Parent and child reviewing trust paperwork together" srcset="https://bartallaw.com/wp-content/uploads/2026/06/Planning-a-child-trust-fund-in-New-York.webp 1024w, https://bartallaw.com/wp-content/uploads/2026/06/Planning-a-child-trust-fund-in-New-York-200x300.webp 200w, https://bartallaw.com/wp-content/uploads/2026/06/Planning-a-child-trust-fund-in-New-York-683x1024.webp 683w, https://bartallaw.com/wp-content/uploads/2026/06/Planning-a-child-trust-fund-in-New-York-768x1152.webp 768w" sizes="(max-width: 1024px) 100vw, 1024px" /></noscript>					</a>
+							</div>
+						<h3 class="uagb-post__title uagb-post__text">
+				<a href="https://bartallaw.com/how-to-set-up-a-trust-fund-for-a-child/" target="_self" rel="bookmark noopener noreferrer">How to Set Up a Trust Fund for a Child in New York</a>
+			</h3>
+						<div class='uagb-post__text uagb-post-grid-byline'>
+								<time datetime="2026-06-07T16:09:10+00:00" class="uagb-post__date">
+				<span class="dashicons-calendar dashicons"></span>					June 7, 2026				</time>
+							<span class="uagb-post__comment">
+				<span class="dashicons-admin-comments dashicons"></span>					No Comments				</span>
+						</div>
+							<div class='uagb-post__text uagb-post__excerpt'>
+					<p>How to Set Up a Trust Fund for a Child in New York How to&#8230;				</div>
+						<div class="uagb-post__text uagb-post__cta wp-block-button">
+				<a class="wp-block-button__link uagb-text-link" style="" href="https://bartallaw.com/how-to-set-up-a-trust-fund-for-a-child/" target="_self" rel="bookmark noopener noreferrer">Read More</a>
+			</div>
+			
+									</article>
+																<article class="uagb-post__inner-wrap">								<div class='uagb-post__image'>
+									<a href="https://bartallaw.com/lgbtq-estate-planning-for-same-sex-couples/" target="_self" rel="bookmark noopener noreferrer" class="uagb-image-ratio-inherit"><img decoding="async" width="870" height="580" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20870%20580'%3E%3C/svg%3E" class="attachment-full size-full" alt="LGBTQ couple signing legal documents" data-lazy-srcset="https://bartallaw.com/wp-content/uploads/2025/06/LGBTQ-couple-signing-legal-documents.webp 870w, https://bartallaw.com/wp-content/uploads/2025/06/LGBTQ-couple-signing-legal-documents-300x200.webp 300w, https://bartallaw.com/wp-content/uploads/2025/06/LGBTQ-couple-signing-legal-documents-768x512.webp 768w" data-lazy-sizes="(max-width: 870px) 100vw, 870px" data-lazy-src="https://bartallaw.com/wp-content/uploads/2025/06/LGBTQ-couple-signing-legal-documents.webp" /><noscript><img loading="lazy" decoding="async" width="870" height="580" src="https://bartallaw.com/wp-content/uploads/2025/06/LGBTQ-couple-signing-legal-documents.webp" class="attachment-full size-full" alt="LGBTQ couple signing legal documents" srcset="https://bartallaw.com/wp-content/uploads/2025/06/LGBTQ-couple-signing-legal-documents.webp 870w, https://bartallaw.com/wp-content/uploads/2025/06/LGBTQ-couple-signing-legal-documents-300x200.webp 300w, https://bartallaw.com/wp-content/uploads/2025/06/LGBTQ-couple-signing-legal-documents-768x512.webp 768w" sizes="(max-width: 870px) 100vw, 870px" /></noscript>					</a>
+							</div>
+						<h3 class="uagb-post__title uagb-post__text">
+				<a href="https://bartallaw.com/lgbtq-estate-planning-for-same-sex-couples/" target="_self" rel="bookmark noopener noreferrer">LGBTQ Estate Planning for Same-Sex Couples</a>
+			</h3>
+						<div class='uagb-post__text uagb-post-grid-byline'>
+								<time datetime="2025-06-18T15:05:29+00:00" class="uagb-post__date">
+				<span class="dashicons-calendar dashicons"></span>					June 18, 2025				</time>
+							<span class="uagb-post__comment">
+				<span class="dashicons-admin-comments dashicons"></span>					No Comments				</span>
+						</div>
+							<div class='uagb-post__text uagb-post__excerpt'>
+					<p>LGBTQ Estate Planning for Same-Sex Couples Even after the legalization of same-sex marriage in the&#8230;				</div>
+						<div class="uagb-post__text uagb-post__cta wp-block-button">
+				<a class="wp-block-button__link uagb-text-link" style="" href="https://bartallaw.com/lgbtq-estate-planning-for-same-sex-couples/" target="_self" rel="bookmark noopener noreferrer">Read More</a>
+			</div>
+			
+									</article>
+											</div>
+			</div>
+
+
+
+<div class="wp-block-uagb-container uagb-block-vazji649 alignfull uagb-is-root-container"><div class="uagb-container-inner-blocks-wrap">
+<div class="wp-block-uagb-info-box uagb-block-fm2p67lf uagb-infobox__content-wrap  uagb-infobox-icon-above-title uagb-infobox-image-valign-top"><div class="uagb-ifb-content"><div class="uagb-ifb-title-wrap"><h2 class="uagb-ifb-title">Protect Your Future, Secure Your Legacy</h2></div></div></div>
+
+
+
+<div class="wp-block-uagb-container uagb-block-0s20czmo">
+<div class="wp-block-uagb-info-box uagb-block-zmvgiedb uagb-infobox__content-wrap  uagb-infobox-icon-above-title uagb-infobox-image-valign-top"><div class="uagb-ifb-content"><div class="uagb-ifb-title-wrap"></div><p class="uagb-ifb-desc"><strong>Because your peace of mind deserves more than luck.<br><strong>At Bartal Law, our tailored asset protection plans safeguard your wealth and provide the financial security your family needs for generations to come.</strong></strong></p></div></div>
+
+
+
+<div class="wp-block-uagb-buttons uagb-buttons__outer-wrap uagb-btn__default-btn uagb-btn-tablet__default-btn uagb-btn-mobile__default-btn uagb-block-j2vplgjh"><div class="uagb-buttons__wrap uagb-buttons-layout-wrap ">
+<div class="wp-block-uagb-buttons-child uagb-buttons__outer-wrap uagb-block-nepiu9lm wp-block-button"><div class="uagb-button__wrapper"><a class="uagb-buttons-repeater wp-block-button__link" aria-label="" href="https://calendly.com/bartallaw/peace-of-mind-planning-session" rel="follow noopener" target="_self" role="button"><div class="uagb-button__link">Schedule Your Peace-of-Mind Consultation Today</div></a></div></div>
+</div></div>
+</div>
+</div></div>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+</div><!-- #main -->
+	<footer class="site-footer">
+
+    <div class="main-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-12 col-sm-12">
+                    <div class="footer-logo">
+                            <img width="263" height="87" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20263%2087'%3E%3C/svg%3E" class="image wp-image-18  attachment-full size-full" alt="Cropped Bartal law logo" style="max-width: 100%; height: auto;" decoding="async" data-lazy-src="https://bartallaw.com/wp-content/uploads/2023/07/footer-logo.webp" /><noscript><img width="263" height="87" src="https://bartallaw.com/wp-content/uploads/2023/07/footer-logo.webp" class="image wp-image-18  attachment-full size-full" alt="Cropped Bartal law logo" style="max-width: 100%; height: auto;" decoding="async" /></noscript>			<div class="textwidget"><p>At Bartal Law our core objective is to empower individuals and families, at all stages of life, to advocate for themselves and loved ones through proper planning for their present and future.</p>
+</div>
+					<div class="textwidget"><p><a href="https://bartallaw.com/about/">Learn More</a></p>
+</div>
+		                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 col-sm-12">
+                    <div class="footer-menu">
+                        <h3 class="widget-title">Pages</h3><nav class="menu-footer-menu-1-container" aria-label="Pages"><ul id="menu-footer-menu-1" class="menu"><li id="menu-item-58" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-58"><a href="https://bartallaw.com/">Home</a></li>
+<li id="menu-item-59" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-59"><a href="https://bartallaw.com/about/">About</a></li>
+<li id="menu-item-61" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-61"><a href="https://bartallaw.com/estate-planning-services-in-new-york/">Estate Planning Services</a></li>
+<li id="menu-item-60" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-60"><a href="https://bartallaw.com/contact-us/">Contact Us</a></li>
+</ul></nav>                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 col-sm-12">
+                    <div class="footer-icon">
+                        <h2>Connecting</h2><div class="textwidget custom-html-widget"><ul>
+<li>
+<a href="#">LinkedIn</a>
+</li>
+<li>
+<a href="https://www.instagram.com/bartal_law/?igshid=MzRlODBiNWFlZA%3D%3D" target="_blank">Instagram</a>
+</li>
+<li>
+<a href="https://www.facebook.com/profile.php?id=100095697904985&mibextid=b06tZ0" target="_blank">Facebook</a>
+</li>
+<li>
+<a href="https://bartallaw.com/#faq">FAQ</a>
+</li>
+</ul></div><div class="textwidget custom-html-widget"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3023.0428681415815!2d-73.79020822446678!3d40.73908223595793!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c261292bffdecd%3A0xec3fb3a0a2c1d66b!2sBartal%20Law%20Life%20%26%20Legacy%20Planning!5e0!3m2!1sen!2s!4v1728933482236!5m2!1sen!2s" width="400" height="250" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-12">
+                    <div class="footer-address">
+                        <h3 class="widget-title">Contact Us</h3><div class="textwidget custom-html-widget"><ul style="line-height:30px !important; color: white;">
+	<li>
+	<strong>Locations:</strong> 
+	</li>
+	<li>
+	<strong>Queens/Long Island Office:</strong>
+	</li>
+	<li>61-43 186th St., Suite 465, Fresh Meadows, NY 11365</li>
+		<br><li><strong>Manhattan/NYC Office</strong></li>
+	<li>43 West 43rd St., Suite 437, New York, NY 10036
+(By Appointments)</li>
+	<br><li><a href="mailto:support@bartallaw.com" style="text-decoration: underline !important;"><ul>support@bartallaw.com</ul></a></li>
+	<li><a href="tel:7184752115"><strong>718-475-2115</strong></a></li>
+	<li></li>
+</ul></div>                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+         <div class="container">
+             <div class="row">
+                <div class="col-md-12">
+                    <div class="info-content">
+                         <div class="textwidget custom-html-widget"><p class="span-yellow"><span>Disclaimer:</span> The information obtained on this website is for general information purposes only. Nothing on this site should be taken as legal advice for any individual case or situation. This information is not intended to create, and receipt or viewing does not constitute, an attorney-client relationship.<a href="/privacy-policy/"><span> Privacy Policy </span></a>.	It is my intent to make this website accessible to all visitors by following WCAG 2.1 Level AA guidelines. I appreciate your patience as this website is updated and revised. If you have any comments or suggestions on web accessibility issues relating to this website, please contact me at :- <a href="mailto:support@bartallaw.com">support@bartallaw.com</a>
+</p>
+</div>                    </div>
+                 </div>
+             </div>
+         </div>       
+    </div>	
+   	
+</footer><!-- #colophon -->
+<div class="footer-bottom-bar">
+    <div class="container">
+        <div class="row">
+           <div class="col-md-12">
+               <div class="copy-right">
+                    			<div class="textwidget"><p><a href="https://bartallaw.com/">Bartal Law</a> ® All Rights Reserved 2026</p>
+</div>
+		               </div>
+            </div>
+        </div>
+    </div>       
+</div>
+</div><!-- #page -->
+<!--  <a id="upScroll"><i class="fa fa-arrow-up"></i></a> -->
+
+<script type="rocketlazyloadscript">
+jQuery('.cross_logo').on('click', function(){
+    jQuery('.navbar-collapse').collapse('hide');
+});     
+</script>   
+	<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/Bartallaw-child/*","/wp-content/themes/Bartallaw/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+
+<!-- Consent Management powered by Complianz | GDPR/CCPA Cookie Consent https://wordpress.org/plugins/complianz-gdpr -->
+<div id="cmplz-cookiebanner-container"></div>
+					<div id="cmplz-manage-consent" data-nosnippet="true"></div>			<script type="rocketlazyloadscript">
+				( () => {
+					const lazyloadRunObserver = () => {
+						const lazyloadBackgrounds = document.querySelectorAll( `.e-con.e-parent:not(.e-lazyloaded)` );
+						const lazyloadBackgroundObserver = new IntersectionObserver( ( entries ) => {
+							entries.forEach( ( entry ) => {
+								if ( entry.isIntersecting ) {
+									let lazyloadBackground = entry.target;
+									if( lazyloadBackground ) {
+										lazyloadBackground.classList.add( 'e-lazyloaded' );
+									}
+									lazyloadBackgroundObserver.unobserve( entry.target );
+								}
+							});
+						}, { rootMargin: '200px 0px 200px 0px' } );
+						lazyloadBackgrounds.forEach( ( lazyloadBackground ) => {
+							lazyloadBackgroundObserver.observe( lazyloadBackground );
+						} );
+					};
+					const events = [
+						'DOMContentLoaded',
+						'elementor/lazyload/observe',
+					];
+					events.forEach( ( event ) => {
+						document.addEventListener( event, lazyloadRunObserver );
+					} );
+				} )();
+			</script>
+			<style id="core-block-supports-inline-css">
+.wp-elements-1 a:where(:not(.wp-element-button)){color:var(--wp--preset--color--dark-gray);}.wp-elements-2 a:where(:not(.wp-element-button)){color:var(--wp--preset--color--white);}
+/*# sourceURL=core-block-supports-inline-css */
+</style>
+<script id="fluentform-elementor-js-extra">
+var fluentformElementor = {"adminUrl":"https://bartallaw.com/wp-admin/admin.php"};
+//# sourceURL=fluentform-elementor-js-extra
+</script>
+<script type="rocketlazyloadscript" data-minify="1" id="fluentform-elementor-js" data-rocket-src="https://bartallaw.com/wp-content/cache/min/1/wp-content/plugins/fluentform/assets/js/fluent-forms-elementor-widget.js?ver=1779084437"></script>
+<script type="rocketlazyloadscript" id="wp-hooks-js" data-rocket-src="https://bartallaw.com/wp-includes/js/dist/hooks.min.js?ver=f0f188028580e8dc1255"></script>
+<script type="rocketlazyloadscript" id="wp-i18n-js" data-rocket-src="https://bartallaw.com/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216"></script>
+<script type="rocketlazyloadscript" id="wp-i18n-js-after">
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+//# sourceURL=wp-i18n-js-after
+</script>
+<script type="rocketlazyloadscript" data-minify="1" id="swv-js" data-rocket-src="https://bartallaw.com/wp-content/cache/min/1/wp-content/plugins/contact-form-7/includes/swv/js/index.js?ver=1779084437"></script>
+<script type="rocketlazyloadscript" id="contact-form-7-js-before">
+var wpcf7 = {
+    "api": {
+        "root": "https:\/\/bartallaw.com\/wp-json\/",
+        "namespace": "contact-form-7\/v1"
+    },
+    "cached": 1
+};
+//# sourceURL=contact-form-7-js-before
+</script>
+<script type="rocketlazyloadscript" data-minify="1" id="contact-form-7-js" data-rocket-src="https://bartallaw.com/wp-content/cache/min/1/wp-content/plugins/contact-form-7/includes/js/index.js?ver=1779084437"></script>
+<script type="rocketlazyloadscript" id="uagb-block-positioning-js-js" data-rocket-src="https://bartallaw.com/wp-content/plugins/ultimate-addons-for-gutenberg/assets/js/spectra-block-positioning.min.js?ver=2.20.7"></script>
+<script type="rocketlazyloadscript" id="uagb-aos-js-js" data-rocket-src="https://bartallaw.com/wp-content/plugins/ultimate-addons-for-gutenberg/assets/js/aos.min.js?ver=2.20.7"></script>
+<script type="rocketlazyloadscript" id="uagb-animation-js-js" data-rocket-src="https://bartallaw.com/wp-content/plugins/ultimate-addons-for-gutenberg/assets/js/spectra-animations.min.js?ver=2.20.7"></script>
+<script type="rocketlazyloadscript" id="uagb-button-child-js-js" data-rocket-src="https://bartallaw.com/wp-content/plugins/ultimate-addons-for-gutenberg/assets/js/uagb-button-child.min.js?ver=2.20.7"></script>
+<script id="uagb-post-js-js-extra">
+var uagb_data = {"ajax_url":"https://bartallaw.com/wp-admin/admin-ajax.php","uagb_masonry_ajax_nonce":"ac27dd1ea8"};
+var uagb_data = {"ajax_url":"https://bartallaw.com/wp-admin/admin-ajax.php","uagb_masonry_ajax_nonce":"ac27dd1ea8","uagb_grid_ajax_nonce":"3bb9283566"};
+//# sourceURL=uagb-post-js-js-extra
+</script>
+<script type="rocketlazyloadscript" id="uagb-post-js-js" data-rocket-src="https://bartallaw.com/wp-content/plugins/ultimate-addons-for-gutenberg/assets/js/post.min.js?ver=2.20.7"></script>
+<script type="rocketlazyloadscript" data-minify="1" id="uag-script-4600-js" data-rocket-src="https://bartallaw.com/wp-content/cache/min/1/wp-content/uploads/uag-plugin/assets/5000/uag-js-4600.js?ver=1779085358"></script>
+<script type="rocketlazyloadscript" data-minify="1" id="twentythirteen-script-js" data-rocket-src="https://bartallaw.com/wp-content/cache/min/1/wp-content/themes/Bartallaw/js/functions.js?ver=1779084437"></script>
+<script id="newsletter-js-extra">
+var newsletter_data = {"action_url":"https://bartallaw.com/wp-admin/admin-ajax.php"};
+//# sourceURL=newsletter-js-extra
+</script>
+<script type="rocketlazyloadscript" data-minify="1" id="newsletter-js" data-rocket-src="https://bartallaw.com/wp-content/cache/min/1/wp-content/plugins/newsletter/main.js?ver=1779084437"></script>
+<script id="newsletter-popup-js-extra">
+var newsletter_popup_data = {"test":"0","action":"https://bartallaw.com/wp-admin/admin-ajax.php?action=tnp&na=sa","url":"https://bartallaw.com/?na=popup&language="};
+//# sourceURL=newsletter-popup-js-extra
+</script>
+<script type="rocketlazyloadscript" data-minify="1" id="newsletter-popup-js" data-rocket-src="https://bartallaw.com/wp-content/cache/min/1/wp-content/plugins/newsletter/subscription/assets/popup.js?ver=1779084437"></script>
+<script type="rocketlazyloadscript" id="google-recaptcha-js" data-rocket-src="https://www.google.com/recaptcha/api.js?render=6Le0-3UpAAAAAMCMCcG0i8tHwScc2vuAXv-dwK43&#038;ver=3.0"></script>
+<script type="rocketlazyloadscript" id="wp-polyfill-js" data-rocket-src="https://bartallaw.com/wp-includes/js/dist/vendor/wp-polyfill.min.js?ver=3.15.0"></script>
+<script type="rocketlazyloadscript" id="wpcf7-recaptcha-js-before">
+var wpcf7_recaptcha = {
+    "sitekey": "6Le0-3UpAAAAAMCMCcG0i8tHwScc2vuAXv-dwK43",
+    "actions": {
+        "homepage": "homepage",
+        "contactform": "contactform"
+    }
+};
+//# sourceURL=wpcf7-recaptcha-js-before
+</script>
+<script type="rocketlazyloadscript" data-minify="1" id="wpcf7-recaptcha-js" data-rocket-src="https://bartallaw.com/wp-content/cache/min/1/wp-content/plugins/contact-form-7/modules/recaptcha/index.js?ver=1779084437"></script>
+<script type="rocketlazyloadscript" id="googlesitekit-events-provider-contact-form-7-js" data-rocket-src="https://bartallaw.com/wp-content/plugins/google-site-kit/dist/assets/js/googlesitekit-events-provider-contact-form-7-3ac287af84a753cfbaa5.js" defer></script>
+<script type="rocketlazyloadscript" id="googlesitekit-events-provider-content-events-js-before">
+window._googlesitekit = window._googlesitekit || {};
+window._googlesitekit.contentEvents = {"postID":4600,"isReadableSinglePost":false,"hasVimeoEmbed":false,"wordCount":0,"estimatedReadTimeSeconds":0,"isLastPageOfMultiPagePost":false,"readTimeThresholdPercent":85,"minimumReadTimeSeconds":5};
+//# sourceURL=googlesitekit-events-provider-content-events-js-before
+</script>
+<script type="rocketlazyloadscript" id="googlesitekit-events-provider-content-events-js" data-rocket-src="https://bartallaw.com/wp-content/plugins/google-site-kit/dist/assets/js/googlesitekit-events-provider-content-events-90bacb156ab34fa090db.js" defer></script>
+<script id="eael-general-js-extra">
+var localize = {"ajaxurl":"https://bartallaw.com/wp-admin/admin-ajax.php","nonce":"e527172046","i18n":{"added":"Added ","compare":"Compare","loading":"Loading..."},"eael_translate_text":{"required_text":"is a required field","invalid_text":"Invalid","billing_text":"Billing","shipping_text":"Shipping","fg_mfp_counter_text":"of"},"page_permalink":"https://bartallaw.com/power-of-attorney/","cart_redirectition":"","cart_page_url":"","el_breakpoints":{"mobile":{"label":"Mobile Portrait","value":767,"default_value":767,"direction":"max","is_enabled":true},"mobile_extra":{"label":"Mobile Landscape","value":880,"default_value":880,"direction":"max","is_enabled":false},"tablet":{"label":"Tablet Portrait","value":1024,"default_value":1024,"direction":"max","is_enabled":true},"tablet_extra":{"label":"Tablet Landscape","value":1200,"default_value":1200,"direction":"max","is_enabled":false},"laptop":{"label":"Laptop","value":1366,"default_value":1366,"direction":"max","is_enabled":true},"widescreen":{"label":"Widescreen","value":2400,"default_value":2400,"direction":"min","is_enabled":false}}};
+//# sourceURL=eael-general-js-extra
+</script>
+<script type="rocketlazyloadscript" id="eael-general-js" data-rocket-src="https://bartallaw.com/wp-content/plugins/essential-addons-for-elementor-lite/assets/front-end/js/view/general.min.js?ver=6.6.4"></script>
+<script id="cmplz-cookiebanner-js-extra">
+var complianz = {"prefix":"cmplz_","debug":"","user_banner_id":"1","set_cookies":[],"block_ajax_content":"","banner_version":"21","version":"7.5.9","store_consent":"","do_not_track_enabled":"","consenttype":"optout","region":"us","geoip":"","dismiss_timeout":"","disable_cookiebanner":"","soft_cookiewall":"","dismiss_on_scroll":"","cookie_expiry":"365","url":"https://bartallaw.com/wp-json/complianz/v1/","locale":"lang=en&locale=en_US","set_cookies_on_root":"","cookie_domain":"","current_policy_id":"3","cookie_path":"/","categories":{"statistics":"statistics","marketing":"marketing"},"tcf_active":"","placeholdertext":"Click to accept {category} cookies and enable this content","css_file":"https://bartallaw.com/wp-content/uploads/complianz/css/banner-{banner_id}-{type}.css?v=21","page_links":[],"tm_categories":"","forceEnableStats":"","preview":"","clean_cookies":"","aria_label":"Click to accept {category} cookies and enable this content","iapi_nav":"fallback","is_cookiepolicy_page":""};
+//# sourceURL=cmplz-cookiebanner-js-extra
+</script>
+<script type="rocketlazyloadscript" defer id="cmplz-cookiebanner-js" data-rocket-src="https://bartallaw.com/wp-content/plugins/complianz-gdpr/cookiebanner/js/complianz.min.js?ver=1795823530"></script>
+<script type="rocketlazyloadscript" id="cmplz-cookiebanner-js-after">
+		
+			function ensure_complianz_is_loaded() {
+				let timeout = 30000000; // 30 seconds
+				let start = Date.now();
+				return new Promise(wait_for_complianz);
+
+				function wait_for_complianz(resolve, reject) {
+					if (window.cmplz_get_cookie) // if complianz is loaded, resolve the promise
+						resolve(window.cmplz_get_cookie);
+					else if (timeout && (Date.now() - start) >= timeout)
+						reject(new Error("timeout"));
+					else
+						setTimeout(wait_for_complianz.bind(this, resolve, reject), 30);
+				}
+			}
+
+			// This runs the promise code
+			ensure_complianz_is_loaded().then(function(){
+
+							  		// cookieless tracking is disabled
+					document.addEventListener("cmplz_cookie_warning_loaded", function(consentData) {
+						let region = consentData.detail;
+						if (region !== 'uk') {
+							let scriptElements = document.querySelectorAll('script[data-service="burst"]');
+							scriptElements.forEach(obj => {
+								if (obj.classList.contains('cmplz-activated') || obj.getAttribute('type') === 'text/javascript') {
+									return;
+								}
+								obj.classList.add('cmplz-activated');
+								let src = obj.getAttribute('src');
+								if (src) {
+									obj.setAttribute('type', 'text/javascript');
+									cmplz_run_script(src, 'statistics', 'src');
+									obj.parentNode.removeChild(obj);
+								}
+							});
+						}
+					});
+					document.addEventListener("cmplz_run_after_all_scripts", cmplz_burst_fire_domContentLoadedEvent);
+
+					function cmplz_burst_fire_domContentLoadedEvent() {
+						let event = new CustomEvent('burst_fire_hit');
+						document.dispatchEvent(event);
+					}
+							});
+		
+		
+	
+		if ('undefined' != typeof window.jQuery) {
+			jQuery(document).ready(function ($) {
+				$(document).on('elementor/popup/show', () => {
+					let rev_cats = cmplz_categories.reverse();
+					for (let key in rev_cats) {
+						if (rev_cats.hasOwnProperty(key)) {
+							let category = cmplz_categories[key];
+							if (cmplz_has_consent(category)) {
+								document.querySelectorAll('[data-category="' + category + '"]').forEach(obj => {
+									cmplz_remove_placeholder(obj);
+								});
+							}
+						}
+					}
+
+					let services = cmplz_get_services_on_page();
+					for (let key in services) {
+						if (services.hasOwnProperty(key)) {
+							let service = services[key].service;
+							let category = services[key].category;
+							if (cmplz_has_service_consent(service, category)) {
+								document.querySelectorAll('[data-service="' + service + '"]').forEach(obj => {
+									cmplz_remove_placeholder(obj);
+								});
+							}
+						}
+					}
+				});
+			});
+		}
+	
+	
+//# sourceURL=cmplz-cookiebanner-js-after
+</script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://bartallaw.com/wp-includes/js/wp-emoji-release.min.js?ver=7.1.5"}}
+</script>
+<script type="rocketlazyloadscript" data-rocket-type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const r=JSON.parse(t.text),s=(window._wpemojiSettings=r,"wpEmojiSettingsSupports"),o=["flag","emoji"];function i(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function c(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function p(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\u1fac8")}return!1}function f(e,t,n,r){let a;const s=(a="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0}),o=(s.textBaseline="top",s.font="600 32px Arial",{});return e.forEach(e=>{o[e]=t(s,e,n,r)}),o}function a(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}r.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{let n=function(){try{var e=JSON.parse(sessionStorage.getItem(s));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(o),u.toString(),c.toString(),p.toString()].join(",")+"));",r=new Blob([e],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{i(n=e.data),a.terminate(),t(n)})}catch(e){}i(n=f(o,u,c,p))}t(n)}).then(e=>{for(const n in e)r.supports[n]=e[n],r.supports.everything=r.supports.everything&&r.supports[n],"flag"!==n&&(r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&r.supports[n]);var t;r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&!r.supports.flag,r.supports.everything||((t=r.source||{}).concatemoji?a(t.concatemoji):t.wpemoji&&t.twemoji&&(a(t.twemoji),a(t.wpemoji)))});
+//# sourceURL=https://bartallaw.com/wp-includes/js/wp-emoji-loader.min.js
+</script>
+        <div id="tnp-modal">
+            <div id="tnp-modal-content">
+                <div id="tnp-modal-close">&times;</div>
+                <div id="tnp-modal-body"></div>
+            </div>
+        </div>
+        
+					<script type="rocketlazyloadscript" data-rocket-type="text/javascript" id="9685c595">
+						( function() {
+							let elements = document.querySelectorAll( '.uagb-post-grid.uagb-block-9685c595 .uagb-post-pagination-wrap a' );
+							elements.forEach(function(element) {
+								element.addEventListener("click", function(event){
+									event.preventDefault();
+									const link = event.target.getAttribute('href').match( /\/page\/\d+\// )?.[0] || '';
+									const regex = /\d+/; // regular expression to match a number at the end of the string
+									const match = link.match( regex ) ? link.match( regex )[0] : 1; // match the regular expression with the link
+									const pageNumber = parseInt( match ); // extract the number and parse it to an integer
+									window.UAGBPostGrid._callAjax({"btnBorderStyle":"none","block_id":"9685c595","postsToShow":4,"imgSize":"full","columns":2,"align":"center","orderBy":"rand","rowGap":10,"columnGap":10,"bgColor":"#007272","titleColor":"#ffdf01","titleTag":"h3","metaColor":"#fff","excerptColor":"#fff","ctaColor":"#220e10","ctaBgColor":"#ffdf01","ctaHColor":"#007272","ctaBgHColor":"#fff","ctaFontWeight":"500","paddingTop":15,"paddingBottom":15,"paddingRight":15,"paddingLeft":15,"paginationMarkup":"empty","btnBorderLink":true,"btnBorderRadiusLink":true,"overallBorderLink":true,"overallBorderRadiusLink":true,"inheritFromTheme":true,"postType":"post","postDisplaytext":"No post found!","taxonomyType":"category","enableOffset":false,"postsOffset":0,"displayPostDate":true,"displayPostExcerpt":true,"excerptLength":15,"displayPostAuthor":false,"displayPostTitle":true,"displayPostComment":true,"displayPostTaxonomy":false,"hideTaxonomyIcon":true,"taxStyle":"default","displayPostTaxonomyAboveTitle":"withMeta","displayPostImage":true,"imgPosition":"top","bgOverlayColor":"#000000","overlayOpacity":"50","displayPostLink":true,"newTab":false,"ctaText":"Read More","inheritFromThemeBtn":false,"buttonType":"primary","btnHPadding":"","btnVPadding":"","tcolumns":2,"mcolumns":1,"width":"wide","order":"desc","rowGapTablet":20,"rowGapMobile":20,"bgType":"color","titleFontSize":"","titleFontSizeType":"px","titleFontFamily":"","titleLineHeightType":"em","titleLoadGoogleFonts":false,"highlightedTextColor":"#fff","highlightedTextBgColor":"#3182ce","metaFontSize":"","metaFontSizeType":"px","metaFontFamily":"","metaLineHeightType":"em","metaLoadGoogleFonts":false,"excerptFontSize":"","excerptFontSizeType":"px","excerptFontFamily":"","excerptLineHeightType":"em","excerptLoadGoogleFonts":false,"displayPostContentRadio":"excerpt","ctaBgType":"color","ctaBgHType":"color","ctaFontSize":"","ctaFontSizeType":"px","ctaFontFamily":"","ctaLineHeightType":"em","ctaLoadGoogleFonts":false,"contentPadding":20,"ctaBottomSpace":0,"ctaBottomSpaceTablet":0,"ctaBottomSpaceMobile":0,"imageBottomSpace":15,"titleBottomSpace":15,"metaBottomSpace":15,"excerptBottomSpace":25,"excludeCurrentPost":false,"contentPaddingUnit":"px","rowGapUnit":"px","columnGapUnit":"px","excerptBottomSpaceUnit":"px","paginationSpacingUnit":"px","imageBottomSpaceUnit":"px","taxonomyBottomSpaceUnit":"px","titleBottomSpaceUnit":"px","metaBottomSpaceUnit":"px","ctaBottomSpaceUnit":"px","paddingBtnUnit":"px","mobilePaddingBtnUnit":"px","tabletPaddingBtnUnit":"px","paddingUnit":"px","mobilePaddingUnit":"px","tabletPaddingUnit":"px","isPreview":false,"taxDivider":", ","titleLetterSpacing":"","titleLetterSpacingType":"px","metaLetterSpacing":"","metaLetterSpacingType":"px","ctaLetterSpacing":"","ctaLetterSpacingType":"px","excerptLetterSpacing":"","excerptLetterSpacingType":"px","useSeparateBoxShadows":true,"boxShadowColor":"#00000070","boxShadowHOffset":0,"boxShadowVOffset":0,"boxShadowBlur":"","boxShadowSpread":"","boxShadowPosition":"outset","boxShadowColorHover":"","boxShadowHOffsetHover":0,"boxShadowVOffsetHover":0,"boxShadowBlurHover":"","boxShadowSpreadHover":"","boxShadowPositionHover":"outset","borderWidth":"","borderStyle":"none","borderColor":"","borderRadius":"","blockName":"post-grid","equalHeight":true,"postPagination":false,"pageLimit":10,"paginationBgActiveColor":"#e4e4e4","paginationActiveColor":"#333333","paginationBgColor":"#e4e4e4","paginationColor":"#777777","paginationLayout":"filled","paginationBorderColor":"#888686","paginationBorderSize":1,"paginationSpacing":20,"paginationAlignment":"left","paginationPrevText":"\u00ab Previous","paginationNextText":"Next \u00bb","layoutConfig":[["uagb\/post-image"],["uagb\/post-taxonomy"],["uagb\/post-title"],["uagb\/post-meta"],["uagb\/post-excerpt"],["uagb\/post-button"]],"post_type":"grid","equalHeightInlineButtons":false,"imageRatio":"inherit","imgEqualHeight":false,"paginationType":"ajax","isLeftToRightLayout":false,"wrapperTopPadding":"","wrapperRightPadding":"","wrapperLeftPadding":"","wrapperBottomPadding":"","wrapperTopPaddingTablet":"","wrapperRightPaddingTablet":"","wrapperLeftPaddingTablet":"","wrapperBottomPaddingTablet":"","wrapperTopPaddingMobile":"","wrapperRightPaddingMobile":"","wrapperLeftPaddingMobile":"","wrapperBottomPaddingMobile":"","wrapperPaddingUnit":"px","wrapperPaddingUnitTablet":"px","wrapperPaddingUnitMobile":"px","wrapperPaddingLink":false,"wrapperAlign":"row","wrapperAlignPosition":"center"}, pageNumber, '9685c595');
+								});
+							});
+						} )();
+					</script>
+
+					<script>window.lazyLoadOptions=[{elements_selector:"img[data-lazy-src],.rocket-lazyload",data_src:"lazy-src",data_srcset:"lazy-srcset",data_sizes:"lazy-sizes",class_loading:"lazyloading",class_loaded:"lazyloaded",threshold:300,callback_loaded:function(element){if(element.tagName==="IFRAME"&&element.dataset.rocketLazyload=="fitvidscompatible"){if(element.classList.contains("lazyloaded")){if(typeof window.jQuery!="undefined"){if(jQuery.fn.fitVids){jQuery(element).parent().fitVids()}}}}}},{elements_selector:".rocket-lazyload",data_src:"lazy-src",data_srcset:"lazy-srcset",data_sizes:"lazy-sizes",class_loading:"lazyloading",class_loaded:"lazyloaded",threshold:300,}];window.addEventListener('LazyLoad::Initialized',function(e){var lazyLoadInstance=e.detail.instance;if(window.MutationObserver){var observer=new MutationObserver(function(mutations){var image_count=0;var iframe_count=0;var rocketlazy_count=0;mutations.forEach(function(mutation){for(var i=0;i<mutation.addedNodes.length;i++){if(typeof mutation.addedNodes[i].getElementsByTagName!=='function'){continue}
+if(typeof mutation.addedNodes[i].getElementsByClassName!=='function'){continue}
+images=mutation.addedNodes[i].getElementsByTagName('img');is_image=mutation.addedNodes[i].tagName=="IMG";iframes=mutation.addedNodes[i].getElementsByTagName('iframe');is_iframe=mutation.addedNodes[i].tagName=="IFRAME";rocket_lazy=mutation.addedNodes[i].getElementsByClassName('rocket-lazyload');image_count+=images.length;iframe_count+=iframes.length;rocketlazy_count+=rocket_lazy.length;if(is_image){image_count+=1}
+if(is_iframe){iframe_count+=1}}});if(image_count>0||iframe_count>0||rocketlazy_count>0){lazyLoadInstance.update()}});var b=document.getElementsByTagName("body")[0];var config={childList:!0,subtree:!0};observer.observe(b,config)}},!1)</script><script data-no-minify="1" async src="https://bartallaw.com/wp-content/plugins/wp-rocket/assets/js/lazyload/17.8.3/lazyload.min.js"></script>
+<script>class RocketElementorAnimation{constructor(){this.deviceMode=document.createElement("span"),this.deviceMode.id="elementor-device-mode",this.deviceMode.setAttribute("class","elementor-screen-only"),document.body.appendChild(this.deviceMode)}_detectAnimations(){let t=getComputedStyle(this.deviceMode,":after").content.replace(/"/g,"");this.animationSettingKeys=this._listAnimationSettingsKeys(t),document.querySelectorAll(".elementor-invisible[data-settings]").forEach(t=>{const e=t.getBoundingClientRect();if(e.bottom>=0&&e.top<=window.innerHeight)try{this._animateElement(t)}catch(t){}})}_animateElement(t){const e=JSON.parse(t.dataset.settings),i=e._animation_delay||e.animation_delay||0,n=e[this.animationSettingKeys.find(t=>e[t])];if("none"===n)return void t.classList.remove("elementor-invisible");t.classList.remove(n),this.currentAnimation&&t.classList.remove(this.currentAnimation),this.currentAnimation=n;let s=setTimeout(()=>{t.classList.remove("elementor-invisible"),t.classList.add("animated",n),this._removeAnimationSettings(t,e)},i);window.addEventListener("rocket-startLoading",function(){clearTimeout(s)})}_listAnimationSettingsKeys(t="mobile"){const e=[""];switch(t){case"mobile":e.unshift("_mobile");case"tablet":e.unshift("_tablet");case"desktop":e.unshift("_desktop")}const i=[];return["animation","_animation"].forEach(t=>{e.forEach(e=>{i.push(t+e)})}),i}_removeAnimationSettings(t,e){this._listAnimationSettingsKeys().forEach(t=>delete e[t]),t.dataset.settings=JSON.stringify(e)}static run(){const t=new RocketElementorAnimation;requestAnimationFrame(t._detectAnimations.bind(t))}}document.addEventListener("DOMContentLoaded",RocketElementorAnimation.run);</script></body>
+</html>
+
+
+<!-- This website is like a Rocket, isn't it? Performance optimized by WP Rocket. Learn more: https://wp-rocket.me -->

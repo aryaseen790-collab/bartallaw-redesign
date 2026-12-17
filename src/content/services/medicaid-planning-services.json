@@ -1,0 +1,195 @@
+{
+  "slug": "medicaid-planning-services",
+  "title": "Medicaid Planning Services",
+  "description": "Medicaid planning in New York: qualify for long-term care while protecting your home and savings. Book a Peace-of-Mind Planning Session with Bartal Law.",
+  "sections": [
+    {
+      "kind": "content",
+      "heading": "Medicaid Planning Services in New York",
+      "lead": "<p><strong>Comprehensive solutions to help you confidently navigate Medicaid’s complexities and protect what matters most.</strong></p><p><strong>Bartal Law simplifies the process and provides peace of mind.</strong></p><p>We help New York families qualify for long-term care coverage while protecting their home and savings.</p>",
+      "items": [],
+      "images": [],
+      "links": [
+        {
+          "href": "/book-a-session/",
+          "label": "Schedule Your Discounted Consultation"
+        }
+      ]
+    },
+    {
+      "kind": "content",
+      "heading": "What is Medicaid Planning?",
+      "lead": "<p>Navigating Medicaid can feel overwhelming with its intricate rules and regulations. Medicaid planning helps individuals and families secure access to essential healthcare services, protect their assets, and ensure their futures. Whether you’re planning ahead or facing an urgent need, professional Medicaid planning provides clarity and security during uncertain times.</p>",
+      "items": [],
+      "images": [],
+      "links": []
+    },
+    {
+      "kind": "content",
+      "heading": "Understanding Medicaid Planning",
+      "lead": "<p>Medicaid planning doesn’t have to be overwhelming. Our experts simplify the process, helping you protect your assets, ensure eligibility for long-term care, and integrate healthcare proxies seamlessly into your estate plan. Whether you’re planning for yourself or a loved one, our tailored solutions provide clarity and confidence.</p>",
+      "items": [],
+      "images": [],
+      "links": [
+        {
+          "href": "/book-a-session/",
+          "label": "Schedule Your Peace-of-Mind Consultation Today"
+        }
+      ]
+    },
+    {
+      "kind": "content",
+      "heading": "Why Medicaid Planning Is Essential",
+      "lead": "<ul> <li><strong>Protect Your Assets</strong> – Minimize the financial burden while qualifying for Medicaid benefits.</li> <li><strong>Ensure Eligibility</strong> – Avoid costly mistakes by understanding and meeting Medicaid regulations.</li> <li><strong>Plan for Long-Term Care</strong> – Secure essential healthcare coverage for yourself or loved ones.</li> <li><strong>Protect Your Spouse</strong> – Plan so the spouse who stays at home keeps a secure place to live and enough to live on.</li> </ul>",
+      "items": [],
+      "images": [],
+      "links": []
+    },
+    {
+      "kind": "content",
+      "heading": "Why Choose Bartal Law for Medicaid Planning?",
+      "lead": "",
+      "items": [
+        {
+          "title": "Expert Guidance",
+          "html": "<p>Navigating Medicaid planning and Healthcare Proxy setup is complicated—we make it simple with professional, state-specific advice. </p>"
+        },
+        {
+          "title": "Comprehensive Services",
+          "html": "<p>From protecting assets to choosing the right medical representative, we offer holistic planning tailored to your needs. </p>"
+        },
+        {
+          "title": "Easy Access",
+          "html": "<p>Meet with us on Zoom from home, with clear explanations at every step and documents ready for you to review.</p>"
+        },
+        {
+          "title": "Personalized Consultations",
+          "html": "<p>One-on-one support tailored to your unique circumstances.</p>"
+        },
+        {
+          "title": "Family Support",
+          "html": "<p>We work with your whole family when planning care for an aging parent or spouse, and explain every step clearly.</p>"
+        },
+        {
+          "title": "Educational Resources",
+          "html": "<p>Access blogs, FAQs, and workshops to stay informed.</p>"
+        }
+      ],
+      "images": [],
+      "links": []
+    },
+    {
+      "kind": "content",
+      "heading": "Services We Offer",
+      "lead": "",
+      "items": [
+        {
+          "title": "Comprehensive Medicaid Planning",
+          "html": "<p>Plan for the future with confidence. We help you tackle Medicaid eligibility requirements, optimize your assets, and ensure a secure financial plan.</p>"
+        },
+        {
+          "title": "Crisis Management & Emergency Planning",
+          "html": "<p>Facing an urgent healthcare situation or unexpected eligibility changes? Our team specializes in crisis intervention to help you regain control quickly.</p>"
+        },
+        {
+          "title": "Asset Protection Strategies",
+          "html": "<p>Protect your hard-earned assets while maximizing your eligibility for Medicaid benefits.</p>"
+        },
+        {
+          "title": "Home Care & Nursing-Home Medicaid",
+          "html": "<p>Guidance on applying for Medicaid coverage of home care or nursing-home care, and on getting the paperwork right the first time.</p>"
+        },
+        {
+          "title": "Estate Planning and Long-Term Care",
+          "html": "<p>Secure your family’s future. From estate planning to long-term care arrangements, we ensure you and your loved ones are covered.</p>"
+        }
+      ],
+      "images": [],
+      "links": []
+    },
+    {
+      "kind": "location",
+      "heading": "Our Location In New York"
+    },
+    {
+      "kind": "insights",
+      "heading": "Bartal Law Insights"
+    },
+    {
+      "kind": "content",
+      "heading": "How It Works",
+      "lead": "<p>Every family’s situation is different. This is how we guide you from first questions to a plan in place.</p>",
+      "items": [
+        {
+          "title": "Peace-of-Mind Planning Session",
+          "html": "<p>We meet by Zoom or phone to understand your family, your health and care needs, and your assets and income, and explain your options.</p>"
+        },
+        {
+          "title": "Your Medicaid Strategy",
+          "html": "<p>We design a plan that fits the rules and your goals, such as the right trust, protections for a spouse at home, and the right timing.</p>"
+        },
+        {
+          "title": "Putting the Plan in Place",
+          "html": "<p>You sign your documents, and we guide you through retitling assets and updating your power of attorney and healthcare proxy.</p>"
+        },
+        {
+          "title": "When Care Is Needed",
+          "html": "<p>We guide you and your family through the Medicaid application, so the paperwork is complete and correct.</p>"
+        },
+        {
+          "title": "Ongoing Support",
+          "html": "<p>We review your plan as your health, your family and the rules change.</p>"
+        }
+      ],
+      "images": [],
+      "links": []
+    },
+    {
+      "kind": "faq",
+      "heading": "Frequently Asked Questions",
+      "items": [
+        {
+          "q": "What is Medicaid planning, and why do I need it?",
+          "a": "<p>Medicaid planning involves organizing your finances and assets to ensure eligibility for Medicaid benefits while protecting as much of your estate as possible. It’s essential for those looking to secure long-term healthcare without depleting their savings.</p>"
+        },
+        {
+          "q": "How long does the Medicaid planning process take?",
+          "a": "<p>It depends on your individual circumstances. During your Peace-of-Mind Planning Session, we’ll outline a tailored timeline for your needs.</p>"
+        },
+        {
+          "q": "Should Medicaid planning be part of my estate plan?",
+          "a": "<p>Yes. Medicaid planning works best alongside your will, trusts, power of attorney and healthcare proxy, so your plan covers both long-term care and what you leave to your family.</p>"
+        },
+        {
+          "q": "Can you help if we have an urgent Medicaid issue?",
+          "a": "<p>Yes, we specialize in crisis management and can assist with immediate healthcare coverage needs and sudden eligibility changes.</p>"
+        },
+        {
+          "q": "What is the Medicaid look-back period?",
+          "a": "<p>When you apply for Medicaid to pay for nursing-home care in New York, Medicaid reviews gifts and transfers you made during the previous five years (60 months). Transfers made in that period can delay your coverage, which is why planning early makes such a difference.</p>"
+        },
+        {
+          "q": "Can I keep my home and still qualify for Medicaid?",
+          "a": "<p>In many cases, yes, especially when a spouse or a dependent family member still lives there. The rules on the home are detailed and depend on your circumstances, so it’s best to plan before care is needed.</p>"
+        },
+        {
+          "q": "Do I have to spend all my savings before Medicaid will pay?",
+          "a": "<p>Not necessarily. With proper planning, tools such as irrevocable trusts and spousal protections can preserve a meaningful part of your savings within Medicaid’s rules.</p>"
+        }
+      ]
+    },
+    {
+      "kind": "content",
+      "heading": "Secure Your Family’s Future Today!",
+      "lead": "<p><strong>Because your peace of mind deserves more than luck.</strong></p><p>Don’t leave your Medicaid planning to chance. Book a Peace-of-Mind Planning Session with Bartal Law today to create a comprehensive plan tailored to your family’s unique needs.</p>",
+      "items": [],
+      "images": [],
+      "links": [
+        {
+          "href": "/book-a-session/",
+          "label": "Schedule Your Peace-of-Mind Consultation Today"
+        }
+      ]
+    }
+  ]
+}

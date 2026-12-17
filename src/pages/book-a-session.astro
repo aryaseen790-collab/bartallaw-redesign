@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { site } from '../data/site';
+import { googleProfile, featuredReviews } from '../data/reviews';
+
+const quote = featuredReviews.find((r) => r.text.length > 120 && r.text.length < 320) ?? featuredReviews[0];
+const steps = [
+  { t: 'Send your request', d: 'Two minutes. Tell us what you need and when suits you.' },
+  { t: 'We get in touch', d: 'Usually within one business day, by your preferred method.' },
+  { t: 'Your session', d: 'Over Zoom, by phone or in person, at a time that works for you.' },
+];
+---
+<Base
+  title="Request a Peace-of-Mind Planning Session | Bartal Law"
+  description="Request a Peace-of-Mind Planning Session or a free 15-minute call with Bartal Law, estate planning attorneys in Queens and Manhattan. We usually reply within one business day."
+>
+  <PageHero
+    eyebrow="Book a session"
+    title="Let’s plan for the people you love"
+    lead="Tell us a little about what you need and we’ll be in touch, usually within one business day."
+    crumbs={[{ label: 'Book a Session' }]}
+    compact
+  />
+
+  <section class="section book-page">
+    <div class="container book-grid">
+      <div class="book-form" data-reveal="up">
+        <div class="book-form__card">
+          <LeadForm variant="booking" />
+        </div>
+      </div>
+
+      <aside class="book-side" aria-label="What to expect">
+        <div class="side-card side-card--steps" data-reveal="up">
+          <p class="eyebrow">What happens next</p>
+          <ol class="mini-steps">
+            {steps.map((s, i) => (
+              <li><span class="mini-steps__n">{i + 1}</span><span><strong>{s.t}</strong>{s.d}</span></li>
+            ))}
+          </ol>
+        </div>
+
+        <div class="side-card side-card--review" data-reveal="up" data-reveal-delay="120">
+          <a class="rating" href={googleProfile.url} target="_blank" rel="noopener">
+            <span class="rating__score">{googleProfile.rating.toFixed(1)}</span>
+            <span><span class="rating__stars" aria-hidden="true">★★★★★</span><span class="rating__count">{googleProfile.count} Google reviews</span></span>
+          </a>
+          {quote && (
+            <blockquote>
+              <p>“{quote.text.length > 260 ? `${quote.text.slice(0, 257).replace(/\s+\S*$/, '')}…` : quote.text}”</p>
+              <footer>{quote.name} · Google review</footer>
+            </blockquote>
+          )}
+        </div>
+
+        <div class="side-card side-card--call" data-reveal="up" data-reveal-delay="220">
+          <p class="eyebrow eyebrow--light">Prefer to talk?</p>
+          <a class="side-call" href={site.phoneHref}>{site.phone}</a>
+          <a class="side-mail" href={`mailto:${site.email}`}>{site.email}</a>
+          <p>Flat-fee pricing · Virtual-first · Offices in Queens and Manhattan</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .book-page { padding-top: clamp(2.5rem, 5vw, 4rem); }
+  .book-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+  .book-form__card { padding: clamp(1.25rem, 3.5vw, 2.5rem); border-radius: 28px; background: var(--white); border: 1px solid var(--line); box-shadow: 0 50px 100px -60px rgba(8,40,52,.55); }
+  .book-side { position: sticky; top: 104px; display: grid; gap: 1rem; }
+  .side-card { padding: 1.4rem; border-radius: 22px; background: var(--white); border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .side-card .eyebrow { margin-bottom: .75rem; }
+  .mini-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; }
+  .mini-steps li { display: grid; grid-template-columns: 32px 1fr; gap: .75rem; font-size: .9rem; color: var(--text-muted); line-height: 1.45; }
+  .mini-steps strong { display: block; color: var(--blue-teal); font-family: var(--font-display); font-size: .95rem; }
+  .mini-steps__n { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--turquoise-tint); color: var(--blue-teal); font-family: var(--font-display); font-weight: 800; }
+  .rating { display: flex; align-items: center; gap: .75rem; text-decoration: none; color: var(--text); margin-bottom: .75rem; }
+  .rating__score { font-family: var(--font-display); font-weight: 800; font-size: 2.2rem; color: var(--blue-teal); line-height: 1; }
+  .rating__stars { display: block; color: #F4B400; letter-spacing: .1em; }
+  .rating__count { font-size: .85rem; color: var(--text-muted); }
+  .side-card--review blockquote { margin: 0; }
+  .side-card--review p { margin: 0 0 .5rem; font-size: .92rem; font-style: italic; color: var(--text); }
+  .side-card--review footer { font-weight: 700; font-size: .85rem; color: var(--blue-teal); }
+  .side-card--call { border: 0; color: rgba(255,255,255,.85); background: radial-gradient(circle at 100% 0, rgba(41,213,197,.4), transparent 55%), linear-gradient(150deg, #073E4F, var(--blue-teal)); }
+  .side-card--call p { margin: .75rem 0 0; font-size: .85rem; }
+  .side-call { display: block; font-family: var(--font-display); font-weight: 800; font-size: 1.45rem; color: var(--white); text-decoration: none; }
+  .side-mail { color: var(--turquoise); font-size: .92rem; }
+  .eyebrow--light { color: var(--turquoise); }
+  @media (max-width: 980px) { .book-grid { grid-template-columns: 1fr; } .book-side { position: static; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } }
+</style>

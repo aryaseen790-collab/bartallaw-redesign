@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import FaqList from '../components/FaqList.astro';
+import { faqs } from '../data/faq';
+import { site } from '../data/site';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim() },
+  })),
+}];
+---
+<Base
+  title="Estate Planning FAQ | Bartal Law Life & Legacy"
+  description="Answers to common estate planning questions: costs, timelines, wills vs. trusts, probate, guardianship and how our flat-fee process works in New York."
+  schema={schema}
+>
+  <PageHero
+    eyebrow="Answers"
+    title="Frequently asked questions"
+    lead={`Everything people usually ask before booking a session. Still have a question? <a href="mailto:${site.email}">Email us</a> or call <a href="${site.phoneHref}">${site.phone}</a>.`}
+    crumbs={[{ label: 'FAQ' }]}
+    compact
+  />
+  <section class="section section--grey">
+    <div class="container faq-page">
+      <div data-reveal="up"><FaqList items={faqs} openFirst /></div>
+      <div class="faq-page__cta">
+        <a href="/book-a-session/" class="btn btn--dark">Book a Peace-of-Mind Planning Session</a>
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+
+<style>
+  .faq-page { max-width: 860px; }
+  .faq-page__cta { margin-top: 2.5rem; text-align: center; }
+</style>

@@ -13,7 +13,7 @@ Changes go live about **2–5 minutes** after you press **Save**.
 
 | In the editor | What it changes on the website |
 |---|---|
-| **Pages & sections → Homepage** | The hero at the top (the two big words, button labels, and its three slides: photo, headline and text), the white cards under it, and every section of the homepage |
+| **Pages & sections → Homepage** | The top slider (headlines, text, photos), the white cards under it, and every section of the homepage |
 | **Pages & sections → About page** | Everything on the About page, including your bio, Greg’s bio and the photos |
 | **Pages & sections → FAQ** | The questions and answers. Turn on **Show on the homepage** for the ones the homepage should show |
 | **Pages & sections → Promo pop-up** | The pop-up that offers the free 15-minute call: its wording, photo, how many seconds before it appears, or switch it off |
@@ -54,9 +54,9 @@ ever lost for good.
 
 - Click a picture field, then **Upload** to add one from your computer, or choose one already on the site.
 - Pictures are shrunk and converted automatically so the site stays fast. Large photos are fine.
-- For the homepage hero, wide photos (landscape, at least 1920 pixels across) work best; it is shown with a
-  teal tint, so a bright, natural photo looks right. **Photo focus point** decides which part of the photo
-  stays in view: `50% 50%` is the centre, `50% 30%` keeps faces near the top in view.
+- For the homepage slider, wide photos (landscape, at least 1920 pixels across) work best. **Photo focus
+  point** decides which part of the photo stays in view: `50% 50%` is the centre, `80% 30%` is right and
+  near the top.
 
 ## Capital letters
 

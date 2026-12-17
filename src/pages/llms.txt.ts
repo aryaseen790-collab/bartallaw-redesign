@@ -13,7 +13,7 @@ export const GET: APIRoute = async ({ site }) => {
 
   const body = `# ${firm.legalName} (${firm.name})
 
-> Flat-fee estate planning law firm in New York, led by Daphne Bartal, Esq., Tax LL.M. Wills, trusts, powers of attorney, health care proxies, Medicaid planning, asset protection, guardianship, probate and business succession, for individuals and families. Offices in Queens and Manhattan; meetings on Zoom, by phone or in person.
+> Flat-fee estate planning law firm in New York, led by Daphne Bartal, Esq., Tax LL.M. Wills, trusts, powers of attorney, health care proxies, Medicaid planning, asset protection, guardianship, probate, business succession and cross-border / international planning, for individuals and families. Offices in Queens and Manhattan; meetings on Zoom, by phone or in person.
 
 - Phone: ${firm.phone}
 - Email: ${firm.email}

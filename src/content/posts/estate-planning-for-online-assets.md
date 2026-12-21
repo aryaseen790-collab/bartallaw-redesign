@@ -11,6 +11,7 @@ readingMinutes: 1
   <h2>Table of Contents</h2>
  <h2>Taking Stock of Your Digital Assets</h2>
  <p>From social media accounts and email addresses to digital currency and online subscriptions, it is essential to create a detailed inventory that includes login credentials and specific instructions for each digital asset. Regularly updating this inventory ensures that your digital assets are accounted for and can be easily managed by your beneficiaries.</p>
+ <p>Note which phone number or email receives each account’s verification code, too. Here is <a href="/two-factor-authentication-after-death/">why a verification code can lock out your executor</a>.</p>
  <h2>Understanding Digital Platform Policies</h2>
  <p>Every digital platform or service provider has its own rules for accessing digital assets after a user’s death. Understanding these terms of service can make it easier for your loved ones to access or transfer your online assets when the time comes.</p>
  <p>Let’s say you have a significant amount of money in a PayPal account. After your passing, PayPal has specific rules in place for how your account can be accessed or closed. Without understanding these rules, your loved ones might face delays or even lose access to those funds entirely.</p>

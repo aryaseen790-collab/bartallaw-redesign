@@ -222,7 +222,7 @@
     "badgeText": "years of service",
     "badge2Bold": "Tax LL.M.",
     "badge2Text": "Wills & trusts",
-    "body": "<p>Hi, I’m Daphne: wills and trusts attorney, busy mom, and singer and music lover. For over 20 years I’ve focused on estate, trust, elder, family and legacy planning, serving families across Queens, Manhattan, Brooklyn, the Bronx and Long Island.</p><p>As a mom to children of different ages and needs, and part of the sandwich generation, I know how personal family planning is. Our boutique firm takes on a select number of clients each month, so every family gets individual attention at family-friendly rates.</p>",
+    "body": "<p>Hi, I’m Daphne: Wills and Trusts Attorney, busy mom, and singer and music lover. For over 20 years I’ve focused on estate, trust, elder, family and legacy planning, serving families across Queens, Manhattan, Brooklyn, the Bronx and Long Island.</p><p>As a mom to children of different ages and needs, and part of the sandwich generation, I know how personal family planning is. Our boutique firm takes on a select number of clients each month, so every family gets individual attention at family-friendly rates.</p>",
     "chips": [
       "20+ years of service",
       "Tax LL.M.",
@@ -255,7 +255,7 @@
     ]
   },
   "booking": {
-    "eyebrow": "Start your estate plan today",
+    "eyebrow": "Start your Estate Plan today",
     "heading": "Your Peace-of-Mind Planning Session",
     "intro": "During our 60-minute Zoom, here’s my commitment to you:",
     "button": "Book Your Session",
@@ -284,7 +284,7 @@
   },
   "articles": {
     "eyebrow": "News & insights",
-    "heading": "Plain-English guides to planning in New York",
+    "heading": "Plain-English Guides to Family Estate Planning in New York",
     "button": "All articles"
   },
   "faq": {
@@ -293,6 +293,6 @@
     "lead": "The questions people ask most before booking a session.",
     "linkText": "See all questions",
     "askTitle": "Still have a question?",
-    "askText": "Ask Daphne directly. We usually reply within one business day."
+    "askText": "Ask Attorney Daphne directly. We usually reply within one business day."
   }
 }

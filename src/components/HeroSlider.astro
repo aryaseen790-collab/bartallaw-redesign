@@ -127,7 +127,7 @@ const AMP = 'M770 48Q770 19 738 19Q672 19 608.5 88Q545 157 494 271Q631 203 700 1
 <style>
   .hs {
     /* Warm cream look (Daphne, Dec 2026): bright and hopeful, photo on the right, dark text on cream. */
-    --hs-cream: #FBF3E4; --hs-cream-rgb: 251, 243, 228; --hs-ink: #163A4A; --hs-muted: #4A5860;
+    --hs-cream: #FBF3E4; --hs-cream-rgb: 251, 243, 228; --hs-ink: #1E3FAE; --hs-muted: #2C3D78; /* royal blue + deep royal blue for body text */
     position: relative; isolation: isolate; overflow: hidden; color: var(--hs-ink);
     min-height: clamp(600px, 88vh, 820px); display: flex; flex-direction: column; justify-content: center;
     background: radial-gradient(120% 90% at 0% 0%, #FFF9EE 0%, var(--hs-cream) 55%, #F7EAD2 100%);
@@ -239,7 +239,7 @@ const AMP = 'M770 48Q770 19 738 19Q672 19 608.5 88Q545 157 494 271Q631 203 700 1
   .hs__tabs { flex: 1; display: grid; grid-template-columns: repeat(var(--hs-count, 3), minmax(0, 1fr)); gap: 1.25rem; }
   .hs__tab {
     display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: .15rem .6rem; text-align: left;
-    background: none; border: 0; padding: .5rem 0 0; color: rgba(22, 58, 74, .62); cursor: pointer; font: inherit;
+    background: none; border: 0; padding: .5rem 0 0; color: rgba(30, 63, 174, .6); cursor: pointer; font: inherit;
     transition: color .3s;
   }
   .hs__tab:hover, .hs__tab.is-active { color: var(--hs-ink); }

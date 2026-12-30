@@ -9,6 +9,7 @@ import BookingModal from '../components/BookingModal.astro';
 import PromoPopup from '../components/PromoPopup.astro';
 import { site } from '../data/site';
 import promo from '../data/cms/promo.json';
+import NewsletterLoader from '../components/NewsletterLoader.astro';
 
 interface Props {
   title: string;
@@ -102,7 +103,6 @@ const firm = {
       import '../scripts/attribution';
       (window as any).__motionReady = true;
     </script>
-    <!-- EmailOctopus newsletter form (requested by Daphne for her newsletter) -->
-    <script is:inline async src="https://eomail6.com/form/594c6f18-ffdf-11f1-835b-a50fb7fd4d38.js" data-form="594c6f18-ffdf-11f1-835b-a50fb7fd4d38"></script>
+    <NewsletterLoader />
   </body>
 </html>

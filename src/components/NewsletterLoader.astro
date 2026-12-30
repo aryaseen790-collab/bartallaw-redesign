@@ -1,0 +1,63 @@
+---
+// Loads Daphne's EmailOctopus newsletter pop-up, timed so it never collides with the
+// site's own "Free 15-minute call" pop-up (PromoPopup) or the booking form:
+//  - never while any pop-up is open, the visitor is typing, or the tab is in the background
+//  - waits while the call pop-up is still due to appear on this page
+//  - at least FIRST_MS after the page opens, and GAP_MS after any site pop-up was last open
+//    (remembered across pages for the visit, so changing page doesn't reset the gap)
+// Add ?newsletter=1 to any URL to load it straight away for testing.
+const FORM_ID = '594c6f18-ffdf-11f1-835b-a50fb7fd4d38';
+---
+<script is:inline define:vars={{ FORM_ID }}>
+  (function () {
+    var FIRST_MS = 20000; // earliest, counted from when the page opened
+    var GAP_MS = 45000;   // quiet time after the call pop-up or booking form closes
+    var KEY = 'bl_popup_last_open';
+    var test = /[?&]newsletter=1\b/.test(location.search);
+    var promo = document.querySelector('[data-promo]');
+    var promoDelay = Number(promo && promo.dataset.delay) || 6000;
+    // The call pop-up stops retrying about 30 s after its delay; allow a margin past that.
+    var promoGiveUp = promoDelay + 45000;
+    var bookingOpen = false;
+    var done = false;
+
+    addEventListener('booking-modal', function (e) { bookingOpen = !!(e.detail && e.detail.open); });
+
+    function get(store, k) { try { return store.getItem(k); } catch (e) { return null; } }
+    function mark() { try { sessionStorage.setItem(KEY, String(Date.now())); } catch (e) {} }
+    function lastOpen() { return Number(get(sessionStorage, KEY) || 0); }
+
+    function promoPending() {
+      if (!promo || promo.open || /[?&]promo=0\b/.test(location.search)) return false;
+      if (get(sessionStorage, 'bl_promo_seen') || get(sessionStorage, 'bl_lead')) return false;
+      if (Date.now() <= Number(get(localStorage, 'bl_promo_until') || 0)) return false;
+      return performance.now() < promoGiveUp;
+    }
+
+    function busy() {
+      var el = document.activeElement;
+      return document.hidden || bookingOpen || !!document.querySelector('dialog[open]') ||
+        (!!el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+    }
+
+    function load() {
+      done = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://eomail6.com/form/' + FORM_ID + '.js';
+      s.setAttribute('data-form', FORM_ID);
+      document.body.appendChild(s);
+    }
+
+    function tick() {
+      if (done) return;
+      if (document.querySelector('dialog[open]') || bookingOpen) mark();
+      var ready = test
+        ? !busy()
+        : !promoPending() && performance.now() >= FIRST_MS && Date.now() >= lastOpen() + GAP_MS && !busy();
+      if (ready) load(); else setTimeout(tick, 2000);
+    }
+
+    if (document.readyState === 'complete') tick(); else addEventListener('load', tick, { once: true });
+  })();
+</script>

@@ -5,8 +5,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 ---
 <div class="topbar">
   <div class="container topbar__inner">
-    <span>Start your estate plan today</span>
-    <a href="/book-a-session/" data-cta="header-topbar">Book a Peace-of-Mind Planning Session →</a>
+    <a href="/book-a-session/" data-cta="header-topbar">Book Your Family Estate Planning Session Today!</a>
   </div>
 </div>
 
@@ -66,9 +65,9 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 <style>
   .topbar { background: var(--turquoise); color: #06323F; font-size: .9rem; font-weight: 500; }
   .topbar__inner { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; padding: .45rem 0; text-align: center; }
-  .topbar a { color: #06323F; font-weight: 700; text-decoration: none; }
+  .topbar a { color: #1E3FAE; font-weight: 700; text-decoration: none; } /* royal blue */
   .topbar a:hover { text-decoration: underline; }
-  @media (max-width: 640px) { .topbar span { display: none; } }
+  @media (max-width: 380px) { .topbar { font-size: .8rem; } }
 
   .site-header { position: sticky; top: 0; z-index: 50; background: var(--blue-teal); transition: box-shadow .2s; }
   .site-header.is-scrolled { box-shadow: 0 6px 20px rgba(4, 40, 52, .25); }
